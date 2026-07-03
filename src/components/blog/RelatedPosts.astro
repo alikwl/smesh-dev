@@ -1,0 +1,61 @@
+---
+interface Props {
+  relatedPosts: Array<{
+    slug: string;
+    title: string;
+    content: string;
+    cover_image?: string;
+    category?: string;
+    reading_time?: number;
+  }>;
+}
+
+const { relatedPosts } = Astro.props;
+
+const estimateReadTime = (body: string) => {
+  const words = (body || '').trim().split(/\s+/).length;
+  return Math.ceil(words / 220);
+};
+---
+
+{relatedPosts.length > 0 && (
+  <section class="mt-16 pt-12 border-t border-[color:var(--line)] font-sans" aria-label="Related Articles">
+    <h3 class="text-xs uppercase font-bold tracking-wider text-[color:var(--meta)] mb-6 font-sans">Related Blueprints & Guides</h3>
+    <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {relatedPosts.map((rPost) => {
+        const rSlug = rPost.slug;
+        const rImage = rPost.cover_image || '/assets/images/placeholder.webp';
+        const rReadTime = rPost.reading_time || estimateReadTime(rPost.content);
+        return (
+          <div class="group relative flex flex-col justify-between p-5 rounded-2xl border border-[color:var(--line)] hover:border-slate-350 hover:shadow-sm transition bg-[color:var(--surface-strong)]">
+            <div class="space-y-4">
+              <div class="aspect-[16/9] w-full rounded-xl overflow-hidden bg-[color:var(--bg-soft)] border border-[color:var(--line)]">
+                <img 
+                  src={rImage} 
+                  alt="" 
+                  class="w-full h-full object-cover group-hover:scale-102 transition duration-500"
+                />
+              </div>
+              <div class="space-y-1">
+                <span class="chip bg-[color:var(--bg-soft)] text-[color:var(--muted)] px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider inline-block">
+                  {rPost.category || 'Article'}
+                </span>
+                <h4 class="text-sm font-bold text-[color:var(--ink)] leading-snug group-hover:text-[color:var(--accent-strong)] transition font-display">
+                  <a href={`/blog/${rSlug}/`} class="after:absolute after:inset-0">
+                    {rPost.title}
+                  </a>
+                </h4>
+              </div>
+            </div>
+            <div class="flex items-center justify-between pt-4 mt-4 border-t border-[color:var(--line)] text-[10px] text-[color:var(--meta)] font-sans">
+              <span>{rReadTime} min read</span>
+              <span class="font-bold group-hover:translate-x-0.5 transition duration-200 inline-flex items-center gap-0.5 text-[color:var(--accent-strong)]">
+                Read Article &rarr;
+              </span>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  </section>
+)}

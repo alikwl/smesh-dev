@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { isBare = false, isPopup = false } = Astro.props;
-const uniqueId = Math.random().toString(36).substring(2, 8);
+const uniqueId = isPopup ? 'popup' : 'inline';
 const wrapperClass = isBare ? '' : 'surface-card rounded-[32px] p-6 md:p-8 border border-[color:var(--line)] bg-[color:var(--surface)]/60 shadow-sm';
 const whatsappPrefillDefault = `${site.whatsappLink}?text=${encodeURIComponent('Hi Haider, I want to discuss a website / automation project.')}`;
 ---
