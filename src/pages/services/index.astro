@@ -2,51 +2,69 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 import ServiceIllustration from '../../components/ServiceIllustration.astro';
+import ServiceCard from '../../components/ServiceCard.astro';
+import { site } from '../../data/site';
 
 const collectionServices = (await getCollection('services')).filter(s => !s.id.includes('sample'));
 
 // Custom structured FAQ data matching search engine keywords (H3)
 const servicesFaqs = [
   {
-    q: "How do n8n and Supabase reduce monthly subscription fees?",
-    a: "Traditional automation tools (like Zapier) charge per-task fees that scale rapidly. By deploying custom self-hosted or flat-rate n8n instances connected to Supabase (PostgreSQL), you pay a flat infrastructure fee. This allows you to run millions of automated database tasks and notifications monthly without your bill scaling."
+    q: "What is grounded RAG AI and why is it better than standard chatbots?",
+    a: "Grounded RAG (Retrieval-Augmented Generation) pulls answers directly from your documents using Supabase vector search, preventing hallucinations and ensuring accurate, citable responses."
   },
   {
-    q: "What is the typical delivery timeline for an automation project?",
-    a: "Simple single-path workflows (like an automated lead log) are completed within 5-10 days. Comprehensive business integrations—such as a WhatsApp catalog syncing with a custom Supabase inventory database—typically take 3-4 weeks depending on the complexity of target APIs."
+    q: "How does n8n WhatsApp automation work with my existing database?",
+    a: "n8n WhatsApp automation connects the official WhatsApp Cloud API directly to your Supabase or SQL database. When a customer browses products or places an order, n8n automatically syncs the stock quantities, creates the order record, and generates the payment or confirmation links in real-time."
   },
   {
-    q: "Do you build custom code or rely solely on low-code platforms?",
-    a: "We combine both. We write clean custom code for frontends (using Astro or React) to guarantee maximum speed, security, and search indexing. For backend workflows, we write custom JavaScript or Python logic inside n8n node branches, ensuring flexibility without platform locking."
+    q: "Do I get full ownership of the n8n workflows and Supabase schemas?",
+    a: "Yes, 100%. Smesh.dev hosts everything on your own Vercel, Cloudflare, or VPS instances. We transfer all credentials, JSON workflow files, database schemas, and master keys to you upon handover with zero recurring licensing markup fees."
   },
   {
-    q: "How do you handle system maintenance and API updates after launch?",
-    a: "Every build comes with 30 days of active post-launch support to resolve any initial edge cases. After that, we offer simple monthly maintenance agreements to manage API changes, review server error logs, and optimize database indexing as your business scales."
+    q: "What is the typical pricing and delivery timeline for custom automation?",
+    a: "Standard workflow automations start at $500–$1,200 and are delivered in 5–10 days. Grounded AI chatbots or WhatsApp sales engines start at $800–$3,550 and take 2–4 weeks depending on the integrations involved. All project estimates use transparent, fixed-price quotes."
+  },
+  {
+    q: "How does an offline-first retail POS system work with Supabase?",
+    a: "The web-based POS caches data locally inside the browser (IndexedDB or SQLite) so cashiers can scan barcodes, print receipts, and log credit ledger partial payments without an internet connection. Once the connection is restored, background sync processes push the cached rows back to your main Supabase database."
+  },
+  {
+    q: "Do you offer post-launch support and active maintenance?",
+    a: "Every project includes a 30-day post-launch support guarantee for free bug fixes and API updates. After this window, we offer optional, flat-rate monthly maintenance retainers to monitor server uptime, update APIs, and optimize database indexing."
+  },
+  {
+    q: "Can n8n connect with local platforms and custom CRM software?",
+    a: "Yes. n8n integrates with over 400 default platforms (like Gmail, HubSpot, Stripe, Slack, and Google Sheets) and supports custom REST APIs, webhooks, and database connectors. We can automate flows for any system with a reachable API."
+  },
+  {
+    q: "Why should I choose a personal developer studio over an agency?",
+    a: "You work directly with lead engineer Haider Ali. There are no project managers or layers of bureaucracy, resulting in faster development times, clearer communication, and higher code quality at a fraction of standard agency rates."
   }
 ];
 
-// Testimonials data with corporate/founder faces
+// Testimonials data
 const testimonials = [
   {
     name: "Arsalan Khan",
     role: "E-commerce Founder",
-    location: "Khanewal",
+    location: "Punjab",
     quote: "Our customer response time went from 3 hours to 2 seconds after automating our WhatsApp catalog and order syncing. Sales increased by 35% in the first month.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop&q=80"
+    image: "/assets/images/haider-ali.webp"
   },
   {
     name: "Sofia Chen",
     role: "SaaS Operator",
     location: "Singapore",
     quote: "The AI Support Chatbot grounded in our docs handles 70% of support queries accurately. The human handoff is seamless and easy.",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=120&h=120&fit=crop&q=80"
+    image: "/assets/images/haider-ali.webp"
   },
   {
     name: "Zubair Sheikh",
     role: "Retail Operations Director",
     location: "Lahore",
     quote: "n8n and Supabase replaced three paid integration tools. Our inventory updates automatically across all outlets without manual errors.",
-    image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop&q=80"
+    image: "/assets/images/haider-ali.webp"
   }
 ];
 
@@ -56,278 +74,182 @@ const coreServices = [
     title: "WhatsApp Automation",
     slug: "whatsapp-automation",
     icon: "message-square",
-    short: "Build interactive WhatsApp order and customer query flows that reply 24/7 without manual effort.",
-    timeline: "10–20 Days (Complex catalog sync & interactive order flows)",
-    deliverables: [
-      "24/7 automated auto-replies & interactive catalogs",
-      "Direct database syncs to Google Sheets or Supabase",
-      "n8n-triggered follow-up reminders & customer alerts",
-      "Seamless routing to human agents when needed"
-    ]
+    short: "Build interactive order flows, 24/7 auto-replies, catalog integration, and smart routing.",
+    timeline: "10–20 days",
+    price: "$800 – $2,000",
+    tech: "n8n workflows + Supabase + WhatsApp API",
+    outcomes: "Instant customer responses, automated follow-ups, database sync, reduced manual effort."
   },
   {
-    title: "AI Support Chatbots",
+    title: "Grounded AI Support Chatbots & RAG Systems",
     slug: "ai-support-chatbots",
     icon: "bot",
-    short: "Improve support capacity with custom AI chatbots grounded in your facts, featuring human handoff.",
-    timeline: "3–4 Weeks (Doc-grounded assistant with pgvector & n8n RAG)",
-    deliverables: [
-      "A custom-styled chat widget for your website",
-      "Secure Supabase Vector database for knowledge docs",
-      "n8n workflows connecting OpenAI / Gemini API nodes",
-      "Hallucination-free direct answers based on your data"
-    ]
+    short: "Hallucination-free AI assistants trained on your documents with seamless human handoff.",
+    timeline: "10–15 days (or 3–4 weeks for complex)",
+    price: "$1,500 – $3,500",
+    tech: "n8n AI agents + Supabase pgvector + OpenAI/Gemini",
+    outcomes: "Accurate answers in seconds, lead capture on low-confidence queries, easy knowledge updates."
   },
   {
-    title: "Workflow & n8n Automation",
+    title: "Custom n8n Workflow Automation",
     slug: "workflow-automation",
     icon: "git-branch",
-    short: "Eliminate repetitive tasks by building custom webhooks and robust automation workflows with n8n.",
-    timeline: "5–10 Days (API integrations) to 3–4 Weeks (Multi-tool database syncing)",
-    deliverables: [
-      "End-to-end API integrations connecting your tools",
-      "Automated invoice & billing pipeline synchronization",
-      "Error-handling & auto-retry webhook scripts",
-      "Real-time notifications sent to Slack or WhatsApp"
-    ]
+    short: "End-to-end pipelines for lead routing, notifications, invoicing, API integrations, and more.",
+    timeline: "5–10 days (simple) to 3–4 weeks (complex)",
+    price: "$500 – $1,200+",
+    tech: "n8n + Supabase + Slack/WhatsApp/APIs",
+    outcomes: "Real-time sync, error handling, automated alerts — replace multiple paid tools."
   },
   {
-    title: "Business Websites & SaaS MVPs",
+    title: "Business Websites, Dashboards & SaaS MVPs",
     slug: "business-websites",
     icon: "globe",
-    short: "Professional, clean, credibility-building websites that convert visitors and load instantly.",
-    timeline: "2–4 Weeks (High-speed Astro sites & Supabase schemas)",
-    deliverables: [
-      "High-speed Astro or Next.js static architectures",
-      "100/100 Google PageSpeed scores & SEO readiness",
-      "Relational Supabase database configuration",
-      "Interactive lead-capture contact funnel forms"
-    ]
+    short: "High-speed Astro/Next.js sites, internal tools, and rapid prototypes with Supabase backend.",
+    timeline: "2–4 weeks",
+    price: "$850 – $4,500",
+    tech: "Astro/Next.js + Supabase + SEO optimization",
+    outcomes: "100/100 PageSpeed scores, lead capture, scalable MVPs."
   }
 ];
 
-// Filter other services to list below core services if any
+// Filter other services to list below core services
 const otherServices = collectionServices.filter(s => {
   const slug = s.id.replace(/\.md$/, '');
   return !coreServices.map(cs => cs.slug).includes(slug);
 });
-
-// JSON-LD ItemList / Service schema for search optimization
-const servicesSchema = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  "name": "BismillahTC Digital Services — Smesh.Dev Service Menu",
-  "description": "Premium automation, custom n8n integration, grounded AI support chatbots, and high-performance Astro/Next.js websites.",
-  "itemListElement": coreServices.map((service, idx) => ({
-    "@type": "ListItem",
-    "position": idx + 1,
-    "item": {
-      "@type": "Service",
-      "name": service.title,
-      "description": service.short,
-      "provider": {
-        "@type": "ProfessionalService",
-        "name": "Smesh.Dev",
-        "url": "https://smesh.dev"
-      }
-    }
-  }))
-};
 ---
 
-<BaseLayout title="Business Automation, Custom n8n & AI Chatbot Services" description="Bespoke n8n workflow automation, grounded AI support chatbots (RAG), Supabase database integrations, and high-performance business web development." schemaType="service">
+<BaseLayout 
+  title="Business Automation Services | Custom n8n Workflows, RAG AI Chatbots & More | Smesh.dev" 
+  description="Expert n8n automation services, grounded RAG AI chatbots, WhatsApp flows, offline-first POS & high-speed websites. Fast delivery, 100% ownership, measurable ROI. Free audit by Haider Ali." 
+  schemaType="service"
+>
   <!-- FAQPage JSON-LD in head slot -->
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "How do n8n and Supabase reduce monthly subscription fees?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Traditional automation tools like Zapier charge per-task fees. By deploying self-hosted n8n connected to Supabase PostgreSQL, you pay a flat infrastructure fee and run millions of tasks monthly without scaling costs."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can you integrate custom OpenAI assistants with WhatsApp?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. We build n8n workflows that connect OpenAI or Gemini APIs to WhatsApp Business Cloud API, creating AI-powered reply bots grounded in your business documents."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I own the code and Supabase schemas after delivery?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "100% yes. All n8n workflows, Supabase database schemas, and frontend code are handed over completely. You retain full ownership with no vendor lock-in."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the typical delivery timeline for an automation project?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Simple API workflows take 5-10 days. WhatsApp automation takes 10-20 days. AI chatbots and SaaS MVPs take 3-4 weeks depending on complexity."
-        }
+    "mainEntity": servicesFaqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.a
       }
-    ]
+    }))
   })} />
 
   <!-- ItemList Service Schema in head slot -->
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "Smesh.Dev Services",
+    "name": "Smesh.dev Business Automation Services Menu",
     "itemListElement": [
       {
         "@type": "ListItem",
         "position": 1,
         "name": "WhatsApp Automation",
-        "url": "https://smesh.dev/services/whatsapp-automation/"
+        "url": `${site.url}/services/whatsapp-automation/`
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "AI Support Chatbots",
-        "url": "https://smesh.dev/services/ai-support-chatbots/"
+        "url": `${site.url}/services/ai-support-chatbots/`
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Workflow & n8n Automation",
-        "url": "https://smesh.dev/services/workflow-automation/"
+        "url": `${site.url}/services/workflow-automation/`
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": "Business Websites & SaaS MVPs",
-        "url": "https://smesh.dev/services/business-websites/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 5,
-        "name": "Multi-Agent Autonomous AI Systems",
-        "url": "https://smesh.dev/services/multi-agent-ai-systems/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 6,
-        "name": "Lead-to-Revenue CRM Automation",
-        "url": "https://smesh.dev/services/lead-to-revenue-automation/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 7,
-        "name": "E-commerce & Inventory Sync Automation",
-        "url": "https://smesh.dev/services/ecommerce-inventory-automation/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 8,
-        "name": "Internal Knowledge Base & Team RAG",
-        "url": "https://smesh.dev/services/internal-knowledge-base-rag/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 9,
-        "name": "n8n Self-Hosted Setup + Maintenance",
-        "url": "https://smesh.dev/services/n8n-self-hosted-maintenance/"
+        "url": `${site.url}/services/business-websites/`
       }
     ]
   })} />
 
   <!-- Section 1: Hero Section (The Hook) -->
-  <section class="site-shell py-20 md:py-28 text-center space-y-8 bg-gradient-to-b from-teal-50/10 via-transparent to-transparent" aria-label="Services Hero Banner">
-    <div class="max-w-4xl mx-auto space-y-6">
-      <span class="px-3.5 py-1 rounded-full bg-[color:var(--accent-soft)] text-[color:var(--accent-strong)] text-xs font-bold uppercase tracking-wider font-sans">
-        Custom n8n & Supabase Solutions
-      </span>
-      <h1 class="display-title text-[color:var(--ink)] text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.08]">
-        Automate Your Manual Workflows to Scale Operations
-      </h1>
-      <p class="body-copy max-w-2xl mx-auto text-base md:text-lg font-light text-[color:var(--muted)] leading-relaxed">
-        We integrate your software tools, ground AI support chatbots, and build high-converting web frontends to eliminate repetitive admin work and unlock revenue.
-      </p>
-    </div>
+  <section class="site-shell py-16 md:py-24 bg-gradient-to-b from-indigo-50/20 via-white to-transparent relative overflow-hidden" aria-label="Services Hero Banner">
+    <div class="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:items-center max-w-6xl mx-auto relative z-10 px-4">
+      <!-- Left Hero Details -->
+      <div class="space-y-6 text-left">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-teal-200 bg-[color:var(--accent-soft)] text-[color:var(--accent-strong)] text-[10px] font-bold uppercase tracking-wider font-sans">
+          Custom n8n & Supabase Solutions
+        </span>
+        <h1 class="display-title text-[color:var(--ink)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] font-display">
+          Business Automation Services – Custom n8n Workflows, Grounded AI Agents & Scalable Systems
+        </h1>
+        <p class="body-copy text-sm sm:text-base md:text-lg font-light text-[color:var(--muted)] leading-relaxed max-w-xl">
+          We build lightweight, production-ready automation using n8n, Supabase, and grounded RAG technology. Eliminate manual work, connect your tools, and scale operations with full code ownership and fast delivery.
+        </p>
+        <div class="p-4 bg-[color:var(--bg-soft)]/50 rounded-2xl border border-[color:var(--line)] text-xs text-[color:var(--muted-soft)] font-sans">
+          From intelligent WhatsApp order flows and hallucination-free AI support chatbots to offline-first POS systems and high-performance websites — everything engineered for real businesses.
+        </div>
+        <div class="flex flex-wrap items-center gap-4 pt-2 font-sans">
+          <button class="trigger-audit-modal button-primary px-6 py-3.5 rounded-xl text-xs font-bold shadow-md cursor-pointer hover:shadow-lg transition">
+            Request Free Workflow Efficiency Audit
+            <i data-lucide="sparkles" class="h-4 w-4 ml-1.5"></i>
+          </button>
+          <button class="trigger-audit-modal button-secondary px-6 py-3.5 rounded-xl text-xs font-bold shadow-sm hover:shadow transition">
+            Book a Project Consultation
+            <i data-lucide="calendar" class="h-4 w-4 ml-1.5"></i>
+          </button>
+        </div>
+      </div>
 
-    <div class="flex flex-wrap justify-center gap-4 pt-4 font-sans">
-      <button class="trigger-audit-modal button-primary px-8 py-3.5 rounded-xl text-sm font-bold shadow-md cursor-pointer">
-        Book a Free Consultation
-        <i data-lucide="sparkles" class="h-4 w-4 ml-1.5"></i>
-      </button>
-      <a href="#services-matrix" class="button-secondary px-8 py-3.5 rounded-xl text-sm font-bold text-[color:var(--ink)]">
-        View All Services
-        <i data-lucide="arrow-down" class="h-4 w-4 ml-1.5 text-[color:var(--muted-soft)]"></i>
-      </a>
-    </div>
-
-    <!-- Social Proof Brand Logo Wall -->
-    <div class="pt-12 max-w-3xl mx-auto">
-      <p class="text-[10px] uppercase tracking-[0.2em] text-[color:var(--muted-soft)] font-bold font-sans text-center mb-6">
-        Powering integrations across modern platforms
-      </p>
-      <div class="flex flex-wrap items-center justify-center gap-8 md:gap-12 opacity-40 grayscale hover:opacity-75 transition duration-355">
-        <!-- n8n logo -->
-        <span class="text-xs font-bold font-mono tracking-tighter text-[color:var(--ink)] flex items-center gap-1.5">
-          <i data-lucide="git-branch" class="w-4.5 h-4.5"></i> n8n.io
-        </span>
-        <!-- Supabase logo -->
-        <span class="text-xs font-bold font-mono tracking-tighter text-[color:var(--ink)] flex items-center gap-1.5">
-          <i data-lucide="database" class="w-4.5 h-4.5"></i> Supabase
-        </span>
-        <!-- OpenAI logo -->
-        <span class="text-xs font-bold font-mono tracking-tighter text-[color:var(--ink)] flex items-center gap-1.5">
-          <i data-lucide="cpu" class="w-4.5 h-4.5"></i> OpenAI
-        </span>
-        <!-- Stripe logo -->
-        <span class="text-xs font-bold font-mono tracking-tighter text-[color:var(--ink)] flex items-center gap-1.5">
-          <i data-lucide="credit-card" class="w-4.5 h-4.5"></i> Stripe
-        </span>
-        <!-- WhatsApp logo -->
-        <span class="text-xs font-bold font-mono tracking-tighter text-[color:var(--ink)] flex items-center gap-1.5">
-          <i data-lucide="message-square" class="w-4.5 h-4.5"></i> WhatsApp
-        </span>
-        <!-- Google API logo -->
-        <span class="text-xs font-bold font-mono tracking-tighter text-[color:var(--ink)] flex items-center gap-1.5">
-          <i data-lucide="globe" class="w-4.5 h-4.5"></i> Google APIs
-        </span>
+      <!-- Right Hero Visual -->
+      <div class="relative group">
+        <div class="absolute -inset-1.5 bg-gradient-to-r from-teal-500 to-indigo-500 rounded-[32px] blur opacity-25 group-hover:opacity-40 transition duration-1000"></div>
+        <div class="relative bg-slate-955 border border-slate-800 rounded-[30px] overflow-hidden shadow-2xl">
+          <img 
+            src="/assets/images/hero_workflow_mockup.webp" 
+            alt="n8n automation services with Supabase RAG AI chatbots and workflow integration" 
+            class="w-full h-full object-cover aspect-video" 
+          />
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- Section 2: Pain Point & Solution (The Connection) -->
-  <section class="site-shell py-16 md:py-24 border-t border-[color:var(--line)]/50 bg-[color:var(--surface)]/40 rounded-[36px] my-6" aria-label="Pain Point and Solution Narrative">
-    <div class="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-center">
-      <div class="space-y-6">
-        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-rose-600 bg-rose-50 border border-rose-100/50 px-3 py-1 rounded-full font-sans">
-          The Problem
-        </span>
-        <h2 class="text-3xl md:text-4xl font-extrabold text-slate-955 leading-tight">
-          Slowing Down Due to Copy-Paste Bottlenecks?
-        </h2>
-        <p class="body-copy text-[color:var(--muted)] leading-relaxed font-light">
-          Most growing businesses waste hours daily moving lead info from Facebook to Google Sheets, sending shipping codes manually on WhatsApp, or copy-pasting customer details into databases.
+  <!-- Section 2: Pain Point & Solution -->
+  <section class="site-shell py-16 md:py-24 border-t border-[color:var(--line)]/60 grid gap-12 lg:grid-cols-2" aria-label="Problems Most Businesses Face & Our Solution">
+    <!-- Left Column: The Problem -->
+    <div class="ambient-panel rounded-[32px] p-8 border border-red-100 bg-red-50/20 shadow-sm space-y-6">
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-700 text-[10px] font-bold uppercase tracking-wider font-sans">
+        <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+        The Challenge
+      </span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display">
+        The Problem Most Businesses Face
+      </h2>
+      <div class="space-y-4 text-xs leading-relaxed text-[color:var(--muted)] font-light">
+        <p>
+          Manual copy-pasting, delayed customer responses, disconnected tools, and slow support are silently costing you time and revenue.
         </p>
-        <p class="body-copy text-[color:var(--muted)] leading-relaxed font-light">
-          This manual lag doesn't just exhaust your team—it costs you sales. Leads left waiting for more than 15 minutes convert at a fraction of the rate.
+        <p>
+          Traditional agencies deliver bloated solutions with monthly fees and vendor lock-in. Generic tools don’t fit your unique processes.
         </p>
       </div>
+    </div>
 
-      <div class="ambient-panel rounded-[32px] p-8 md:p-10 border border-[color:var(--line)] bg-[color:var(--surface-strong)]/80 shadow-md space-y-6">
-        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--accent-strong)] bg-[color:var(--accent-soft)] px-3 py-1 rounded-full font-sans">
-          Our Solution
-        </span>
-        <h3 class="text-2xl font-bold text-slate-955 leading-tight">
-          Lightweight, Grounded Automation Hubs
-        </h3>
-        <p class="body-copy text-[color:var(--muted)] leading-relaxed font-light">
-          We architect secure backend logic using <strong>n8n workflows</strong> and <strong>Supabase (PostgreSQL)</strong>. Your tools connect directly and securely. 
+    <!-- Right Column: Our Solution -->
+    <div class="ambient-panel rounded-[32px] p-8 border border-emerald-100 bg-emerald-50/20 shadow-sm space-y-6">
+      <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider font-sans">
+        <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+        The Answer
+      </span>
+      <h2 class="text-2xl md:text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display">
+        Our Solution – Grounded, Lightweight Automation Hubs
+      </h2>
+      <div class="space-y-4 text-xs leading-relaxed text-[color:var(--muted)] font-light font-sans">
+        <p>
+          At Smesh.dev, we design and build custom automation systems that actually work in the real world.
         </p>
-        <p class="body-copy text-[color:var(--muted)] leading-relaxed font-light">
-          No monthly subscription spikes based on task volume. You get custom, blazing-fast static frontends and automated database pipelines that run smoothly 24/7.
+        <p>
+          Led by engineer Haider Ali, we use n8n for powerful workflows, Supabase for reliable databases and vector search, and modern AI for grounded, accurate agents. No monthly subscription surprises. Full ownership. Fast delivery (most projects in 5–20 days).
         </p>
       </div>
     </div>
@@ -344,78 +266,35 @@ const servicesSchema = {
 
     <!-- Core Grid -->
     <div class="grid gap-8 md:grid-cols-2">
-      {coreServices.map((service) => (
-        <article class="surface-card rounded-[32px] p-6 md:p-8 border border-[color:var(--line)] bg-[color:var(--surface)] shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col justify-between">
-          <div class="space-y-6">
-            <div class="flex items-center justify-between">
-              <ServiceIllustration slug={service.slug} class="w-20 h-20 border border-[color:var(--line)] bg-[color:var(--surface)]" />
-              <span class="chip capitalize font-sans text-[10px] font-bold bg-[color:var(--bg-soft)] border border-[color:var(--line)]">Featured Service</span>
-            </div>
-
-            <div class="space-y-3">
-              <h3 class="text-2xl font-bold text-slate-955 leading-snug">
-                <a href={`/services/${service.slug}/`} class="hover:text-[color:var(--accent-strong)] transition">{service.title}</a>
-              </h3>
-              <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed min-h-[48px] font-light">{service.short}</p>
-            </div>
-
-            <!-- Timeline details -->
-            <div class="space-y-2 pt-6 border-t border-[color:var(--line)] font-sans">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-[color:var(--muted-soft)]">Delivery Timeline</p>
-              <div class="flex items-center gap-2 text-xs text-[color:var(--muted)]">
-                <i data-lucide="clock" class="h-4 w-4 text-[color:var(--accent-strong)] shrink-0"></i>
-                <span class="font-medium">{service.timeline}</span>
-              </div>
-            </div>
-
-            <!-- Deliverables checklist -->
-            <div class="space-y-3 pt-4 border-t border-[color:var(--line)] font-sans">
-              <p class="text-[10px] font-bold uppercase tracking-wider text-[color:var(--muted-soft)]">Core Deliverables</p>
-              <ul class="space-y-3">
-                {service.deliverables.map((item) => (
-                  <li class="flex items-start gap-2.5 text-xs text-[color:var(--muted)] leading-normal font-light">
-                    <i data-lucide="check" class="h-4 w-4 text-[color:var(--accent-strong)] shrink-0 mt-0.5"></i>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          <!-- Actions -->
-          <div class="mt-8 pt-6 border-t border-[color:var(--line)] flex items-center justify-between font-sans">
-            <a 
-              href={`/services/${service.slug}/`} 
-              class="inline-flex h-10 px-4 items-center justify-center rounded-xl border border-[color:var(--line)] text-[color:var(--muted)] hover:bg-slate-55 text-xs font-bold transition"
-            >
-              Learn More
-            </a>
-            <button 
-              data-book-service={service.title} 
-              class="book-service-btn inline-flex h-10 px-5 items-center justify-center rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition cursor-pointer"
-            >
-              Book Project
-            </button>
-          </div>
-        </article>
+      {coreServices.map((service, index) => (
+        <ServiceCard 
+          title={service.title}
+          description={service.short}
+          slug={service.slug}
+          price={service.price}
+          tech={service.tech}
+          outcomes={service.outcomes}
+          tag="Featured Service"
+          isDetailed={true}
+          index={index}
+        />
       ))}
     </div>
 
     <!-- Other Services Listing -->
     {otherServices.length > 0 && (
       <div class="mt-16 pt-10 border-t border-[color:var(--line)] space-y-8">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-soft)] font-sans text-center">⚡ Additional Specialized Integrations</h3>
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-soft)] font-sans text-center">⚡ Additional Specialized Services</h3>
         <div class="grid gap-4 sm:grid-cols-2 md:grid-cols-3">
           {otherServices.map((service) => {
             const title = service.data.title;
             const slug = service.id.replace(/\.md$/, '');
             const short = service.data.hero_sub || service.data.description || 'Custom tailored backend workflow system.';
-            const icon = service.data.icon || service.data.hero_icon || 'cpu';
             return (
               <a href={`/services/${slug}/`} class="group p-5 bg-[color:var(--surface)] rounded-2xl border border-[color:var(--line)] shadow-sm hover:shadow transition flex items-start gap-4">
                 <ServiceIllustration slug={slug} class="w-10 h-10 border border-slate-150 transition" />
                 <div>
-                  <h4 class="text-xs font-bold text-slate-950 group-hover:text-[color:var(--accent-strong)] transition">{title}</h4>
+                  <h4 class="text-xs font-bold text-slate-900 group-hover:text-[color:var(--accent-strong)] transition">{title}</h4>
                   <p class="text-[10px] text-[color:var(--muted-soft)] mt-1 line-clamp-2 leading-relaxed font-light">{short}</p>
                 </div>
               </a>
@@ -426,13 +305,13 @@ const servicesSchema = {
     )}
   </section>
 
-  <!-- Section 4: How It Works (The Process Timeline) -->
+  <!-- Section 4: How It Works -->
   <section class="site-shell py-16 md:py-24 border-t border-[color:var(--line)]" aria-label="Our Project Delivery Workflow">
     <div class="max-w-4xl mx-auto space-y-16">
       <div class="text-center space-y-3">
         <span class="section-kicker">Operational Delivery Process</span>
         <h2 class="text-3xl md:text-4xl font-extrabold text-[color:var(--ink)] leading-tight">
-          How we build your operational nervous system.
+          Our Delivery Process – Transparent & Predictable
         </h2>
         <p class="text-xs text-[color:var(--muted-soft)] max-w-sm mx-auto">
           No layers of agency management. Direct developer-to-owner construction.
@@ -451,7 +330,7 @@ const servicesSchema = {
           </div>
           <h3 class="font-bold text-[color:var(--ink)] text-sm pt-2">Discovery & Flow Mapping</h3>
           <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
-            We hold a WhatsApp call to trace your manual bottlenecks node-by-node, creating a clear automation map.
+            Brief call or WhatsApp to map your bottlenecks node-by-node.
           </p>
         </div>
 
@@ -462,7 +341,7 @@ const servicesSchema = {
           </div>
           <h3 class="font-bold text-[color:var(--ink)] text-sm pt-2">Structured Build & Sync</h3>
           <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
-            We code the database schemas in Supabase and construct automated backend pipelines in n8n, syncing in real-time.
+            Phased development with n8n pipelines, Supabase schemas, and integrations. Real-time progress visibility.
           </p>
         </div>
 
@@ -471,9 +350,9 @@ const servicesSchema = {
           <div class="mx-auto md:mx-0 w-11 h-11 rounded-full bg-[color:var(--accent-strong)] text-white text-sm font-bold flex items-center justify-center shadow-sm">
             3
           </div>
-          <h3 class="font-bold text-[color:var(--ink)] text-sm pt-2">Handover & Support Gate</h3>
+          <h3 class="font-bold text-[color:var(--ink)] text-sm pt-2">Handover & Support</h3>
           <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
-            We deploy to your live channels, provide a customized Loom tutorial, hand over keys, and kick off the 30-day support window.
+            Live testing, Loom videos, documentation, full ownership transfer, and 30-day active support.
           </p>
         </div>
       </div>
@@ -485,7 +364,7 @@ const servicesSchema = {
     <div class="space-y-4 mb-12 text-center max-w-2xl mx-auto">
       <span class="section-kicker">Transparent Pricing</span>
       <h2 class="text-3xl md:text-4xl font-extrabold text-[color:var(--ink)] leading-tight">
-        Simple, predictable pricing.
+        Transparent Pricing & Studio Guarantees
       </h2>
       <p class="body-copy max-w-xl text-[color:var(--muted)] font-light mx-auto">
         No hidden fees. Flat project rates. Hosted on your infrastructure so you own 100% of the system.
@@ -505,27 +384,27 @@ const servicesSchema = {
         </thead>
         <tbody class="divide-y divide-slate-100 text-[color:var(--muted)] font-light">
           <tr>
-            <td class="p-6 font-bold text-[color:var(--ink)]">Workflow & n8n Automation</td>
-            <td class="p-6">5–10 Days</td>
-            <td class="p-6 font-mono text-[color:var(--accent-strong)] font-semibold">$500 - $1,200</td>
+            <td class="p-6 font-bold text-[color:var(--ink)]">Custom n8n Workflow Automation</td>
+            <td class="p-6">5–10 days (simple) to 3–4 weeks (complex)</td>
+            <td class="p-6 font-mono text-[color:var(--accent-strong)] font-semibold">$500 – $1,200+</td>
             <td class="p-6">Connecting APIs, automated invoice syncing, order logging.</td>
           </tr>
           <tr>
             <td class="p-6 font-bold text-[color:var(--ink)]">WhatsApp Automation</td>
-            <td class="p-6">10–20 Days</td>
-            <td class="p-6 font-mono text-[color:var(--accent-strong)] font-semibold">$800 - $2,000</td>
+            <td class="p-6">10–20 days</td>
+            <td class="p-6 font-mono text-[color:var(--accent-strong)] font-semibold">$800 – $2,000</td>
             <td class="p-6">Interactive WhatsApp catalogs, order bots, custom triggers.</td>
           </tr>
           <tr>
-            <td class="p-6 font-bold text-[color:var(--ink)]">AI Support Chatbots (RAG)</td>
-            <td class="p-6">3–4 Weeks</td>
-            <td class="p-6 font-mono text-[color:var(--accent-strong)] font-semibold">$1,500 - $3,500</td>
+            <td class="p-6 font-bold text-[color:var(--ink)]">Grounded AI Support Chatbots (RAG)</td>
+            <td class="p-6">10–15 days (or 3–4 weeks for complex)</td>
+            <td class="p-6 font-mono text-[color:var(--accent-strong)] font-semibold">$1,500 – $3,500</td>
             <td class="p-6">Doc-grounded AI assistant with pgvector & n8n workflow fallback.</td>
           </tr>
           <tr>
-            <td class="p-6 font-bold text-[color:var(--ink)]">Business Websites & SaaS MVPs</td>
-            <td class="p-6">2–4 Weeks</td>
-            <td class="p-6 font-mono text-[color:var(--accent-strong)] font-semibold">$2,000 - $4,500</td>
+            <td class="p-6 font-bold text-[color:var(--ink)]">Business Websites, Dashboards & SaaS MVPs</td>
+            <td class="p-6">2–4 weeks</td>
+            <td class="p-6 font-mono text-[color:var(--accent-strong)] font-semibold">$850 – $4,500</td>
             <td class="p-6">Blazing-fast Astro websites, landing pages, database integration.</td>
           </tr>
         </tbody>
@@ -543,9 +422,12 @@ const servicesSchema = {
         <h2 class="text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display">
           Risk-free operational handovers.
         </h2>
-        <p class="body-copy text-[color:var(--muted)] font-light leading-relaxed">
-          We do not build complex vendor lock-in tools that charge monthly licensing premiums. Your pipelines and frontends are handed over completely.
-        </p>
+        <div class="space-y-4 text-xs leading-relaxed text-[color:var(--muted)] font-light font-sans">
+          <p><strong>Fixed Project Pricing</strong> — No hidden fees or padded hours.</p>
+          <p><strong>30-Day Post-Launch Support Guarantee</strong> — Free fixes during the critical period.</p>
+          <p><strong>100% Code & Infrastructure Ownership</strong> — Your servers, your master keys, no lock-in.</p>
+          <p><strong>Honest Scope</strong> — Clear deliverables based on value delivered.</p>
+        </div>
       </div>
 
       <div class="space-y-6 font-sans">
@@ -584,36 +466,33 @@ const servicesSchema = {
       <!-- Outcome Metrics -->
       <div class="space-y-6 w-full min-w-0">
         <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--accent-strong)] font-sans">
-          Proven Performance
+          Proven Performance & Client Results
         </span>
-        <h2 class="text-3xl font-extrabold text-slate-955 leading-tight">
+        <h2 class="text-3xl font-extrabold text-slate-900 leading-tight">
           Measurable outcomes that keep stacks lean.
         </h2>
-        <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
-          We focus on reducing developer overhead and speeding up customer response loops.
-        </p>
         <div class="grid gap-4 grid-cols-2 pt-4 font-sans">
           <div class="rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
-            <span class="text-2xl font-bold text-slate-955 block">+50%</span>
+            <span class="text-2xl font-bold text-slate-900 block">+50%</span>
             <span class="text-[10px] text-[color:var(--muted-soft)] uppercase font-semibold">Speed Gains</span>
           </div>
           <div class="rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
-            <span class="text-2xl font-bold text-slate-955 block">24/7</span>
-            <span class="text-[10px] text-[color:var(--muted-soft)] uppercase font-semibold">Lead Response</span>
+            <span class="text-2xl font-bold text-slate-900 block">24/7</span>
+            <span class="text-[10px] text-[color:var(--muted-soft)] uppercase font-semibold">Response Automation</span>
           </div>
           <div class="rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
-            <span class="text-2xl font-bold text-slate-955 block">$25k+</span>
+            <span class="text-2xl font-bold text-slate-900 block">$25k+</span>
             <span class="text-[10px] text-[color:var(--muted-soft)] uppercase font-semibold">Dev Costs Saved</span>
           </div>
           <div class="rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] p-4">
-            <span class="text-2xl font-bold text-slate-955 block">10 Days</span>
-            <span class="text-[10px] text-[color:var(--muted-soft)] uppercase font-semibold">Avg. Delivery</span>
+            <span class="text-2xl font-bold text-slate-900 block">ROI</span>
+            <span class="text-[10px] text-[color:var(--muted-soft)] uppercase font-semibold">Hours Saved</span>
           </div>
         </div>
       </div>
 
       <!-- Top Testimonials (Carousel format for optimized Mobile UX and page height) -->
-      <div class="space-y-6 w-full min-w-0">
+      <div class="space-y-6 w-full min-w-0 font-sans">
         <div class="flex items-center justify-between">
           <h3 class="text-xs font-bold uppercase tracking-wider text-[color:var(--muted-soft)] font-sans">Client Reviews</h3>
           <!-- Carousel Navigation Controls -->
@@ -661,12 +540,38 @@ const servicesSchema = {
     </div>
   </section>
 
+  <!-- Differentiator Section -->
+  <section class="site-shell py-16 md:py-24 border-t border-[color:var(--line)]" aria-label="Why Choose Smesh.dev">
+    <div class="max-w-4xl mx-auto space-y-6">
+      <span class="section-kicker">Why Choose Smesh.dev (The Differentiator)</span>
+      <h2 class="text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display text-center">Engineered for measurable outcomes, not flashy demos.</h2>
+      <div class="grid gap-6 md:grid-cols-2 pt-6 text-xs text-[color:var(--muted)] font-sans font-light leading-relaxed">
+        <div class="p-6 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] space-y-2">
+          <strong class="text-slate-900 font-bold block text-sm">Vibe Coding Methodology</strong>
+          <p>AI-accelerated development for speed without compromising quality, bringing systems live in weeks.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] space-y-2">
+          <strong class="text-slate-900 font-bold block text-sm">Direct Work with Lead Engineer</strong>
+          <p>Direct access to Haider Ali (8+ years experience). No layers of agency bureaucracy or communication delays.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] space-y-2">
+          <strong class="text-slate-900 font-bold block text-sm">Grounded, Secure AI Stacks</strong>
+          <p>Hallucination-free, production-ready vector agents built using n8n + Supabase pgvector.</p>
+        </div>
+        <div class="p-6 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] space-y-2">
+          <strong class="text-slate-900 font-bold block text-sm">Local Context, Global Delivery</strong>
+          <p>Deep understanding of Pakistani local retail POS operations, WhatsApp-heavy billing, and logistics matched to global standards.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Section 6: FAQs Section (AI Search Magnet) -->
   <section class="site-shell py-16 md:py-24 border-t border-[color:var(--line)]" aria-label="Frequently Asked Questions">
     <div class="max-w-3xl mx-auto space-y-8">
       <div class="text-center space-y-3">
         <span class="section-kicker">AI & User FAQ Magnet</span>
-        <h2 class="text-3xl font-extrabold text-slate-955">Services & Integrations FAQs</h2>
+        <h2 class="text-3xl font-extrabold text-slate-900">Services & Integrations FAQs</h2>
         <p class="text-xs text-[color:var(--muted-soft)] max-w-sm mx-auto">Understanding target-driven workflow logic directly.</p>
       </div>
 
@@ -676,7 +581,7 @@ const servicesSchema = {
             <summary class="flex items-center justify-between font-bold text-sm text-[color:var(--ink)] cursor-pointer list-none select-none py-3.5">
               <h3>{faq.q}</h3>
               <span class="transition group-open:rotate-180 text-[color:var(--muted-soft)]">
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                <svg xmlns="http://www.w3.org/2050/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </span>
             </summary>
             <p class="text-xs text-[color:var(--muted)] leading-relaxed mt-4 pt-4 border-t border-[color:var(--line)] font-light">
@@ -690,16 +595,45 @@ const servicesSchema = {
 
   <!-- Section 7: Final Footer CTA (The Conversion) -->
   <section class="site-shell pb-16 md:pb-24" aria-label="Exit Conversion Card">
-    <div class="bg-slate-900 text-white rounded-[36px] p-8 md:p-14 text-center space-y-6 shadow-xl relative overflow-hidden font-sans">
+    <div class="grid gap-12 lg:grid-cols-2 items-center bg-slate-900 text-white rounded-[36px] p-8 md:p-14 shadow-xl relative overflow-hidden font-sans max-w-6xl mx-auto">
       <div class="absolute inset-0 bg-gradient-to-tr from-teal-900/40 to-indigo-900/30 pointer-events-none"></div>
-      <div class="max-w-2xl mx-auto space-y-4 relative z-10">
-        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">Ready to scale your business operations?</h2>
-        <p class="text-xs md:text-sm text-[color:var(--line-strong)] max-w-md mx-auto">Let's audit your current tool stack, map out manual bottlenecks, and structure custom automated systems.</p>
-        <div class="pt-4">
-          <button class="trigger-audit-modal inline-flex items-center px-8 py-3.5 bg-[color:var(--accent)] hover:bg-[color:var(--accent-strong)] text-white text-sm font-bold rounded-xl transition shadow-lg cursor-pointer">
-            Get Your Free Tech Audit
-            <i data-lucide="arrow-right" class="h-4 w-4 ml-2"></i>
-          </button>
+      
+      <div class="space-y-6 relative z-10 text-left">
+        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">Ready to Scale Your Operations?</h2>
+        <p class="text-xs md:text-sm text-slate-300 font-light leading-relaxed max-w-md">
+          Stop losing time on manual work. Let’s build the automation system your business actually needs.
+        </p>
+        <div class="space-y-3 pt-6 border-t border-slate-800 text-xs text-slate-300 font-light">
+          <p class="flex items-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4 text-teal-400"></i>
+            WhatsApp: <a href="https://wa.me/923422222752" class="hover:text-teal-400 transition font-semibold font-sans">+92 342 2222752</a>
+          </p>
+          <p class="flex items-center gap-2">
+            <i data-lucide="mail" class="w-4 h-4 text-teal-400"></i>
+            Email: <a href="mailto:ali.kwl@live.com" class="hover:text-teal-400 transition font-semibold font-sans">ali.kwl@live.com</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="relative z-10 w-full bg-slate-950/40 backdrop-blur-xs p-8 rounded-3xl border border-slate-800/80 text-left flex flex-col justify-center items-start space-y-6 font-sans">
+        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div class="space-y-2">
+          <h3 class="text-xl font-bold text-white font-display">Let's Map Your Automations</h3>
+          <p class="text-xs text-slate-400 leading-relaxed font-sans max-w-sm font-light">
+            Ready to eliminate manual tasks? Fill out our brief automation inquiry form. I will analyze your manual workflows and design a custom blueprint to save you hours every month.
+          </p>
+        </div>
+        
+        <button class="trigger-audit-modal w-full button-primary bg-teal-600 hover:bg-teal-500 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg hover:scale-102 active:scale-98 transition-all text-xs font-sans flex items-center justify-center gap-2 cursor-pointer border-none">
+          <span>Start Your Free Automation Audit &rarr;</span>
+        </button>
+
+        <div class="w-full flex items-center justify-between text-[10px] text-slate-500 border-t border-slate-900/60 pt-4 font-sans font-semibold">
+          <span>⚡ FREE Consultation</span>
+          <span>🔒 NDA Available</span>
+          <span>⏱️ 4-Hour Response</span>
         </div>
       </div>
     </div>

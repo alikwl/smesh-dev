@@ -27,26 +27,26 @@ const companyLinks = [
 ];
 ---
 
-<footer class="border-t border-[color:var(--line)] bg-[color:var(--bg-soft)]/50 py-12 md:py-16">
+<footer class="border-t border-[var(--line)] bg-[var(--bg-soft)] py-16 md:py-24">
   <div class="site-shell">
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-12">
       <!-- Brand & Entity details -->
       <div class="lg:col-span-3 space-y-4">
         <a href="/" class="flex items-center gap-3">
-          <img src="/assets/logo.webp" alt="Smesh.Dev logo" class="h-9 w-9 object-contain" width="36" height="36" />
+          <img loading="lazy" src="/assets/logo.webp" alt="Smesh.Dev logo" class="h-9 w-9 object-contain" width="36" height="36" />
           <div>
             <div class="text-lg font-bold text-[color:var(--ink)] leading-none">Smesh.Dev</div>
             <div class="mt-0.5 text-[9px] uppercase tracking-[0.2em] text-[color:var(--muted-soft)] font-semibold font-sans">Automation Studio</div>
           </div>
         </a>
 
-        <p class="text-xs leading-relaxed text-[color:var(--muted)] max-w-sm">
+        <p class="text-xs leading-relaxed text-[color:var(--muted)] max-w-sm font-sans font-light">
           Smesh.dev is a personal automation studio by <strong>BismillahTC Digital Services</strong>, Khanewal, Pakistan. Managed by lead developer <strong>Haider Ali</strong>, we build custom digital nervous systems for businesses using n8n and Supabase.
         </p>
 
         <div class="text-[11px] text-[color:var(--muted-soft)] space-y-1 font-sans">
-          <div><strong>WhatsApp:</strong> <a href="https://wa.me/923422222752" target="_blank" rel="noopener" class="hover:text-[color:var(--ink)] transition">+92 342 2222752</a></div>
-          <div><strong>Email:</strong> <a href={`mailto:${site.email}`} class="hover:text-[color:var(--ink)] transition">{site.email}</a></div>
+          <div><strong>WhatsApp:</strong> <a href="https://wa.me/923422222752" target="_blank" rel="noopener" class="hover:text-[color:var(--ink)] transition font-medium font-sans">+92 342 2222752</a></div>
+          <div><strong>Email:</strong> <a href={`mailto:${site.email}`} class="hover:text-[color:var(--ink)] transition font-medium font-sans">{site.email}</a></div>
         </div>
 
         <!-- SEO Social Graph Anchors -->
@@ -57,7 +57,7 @@ const companyLinks = [
               <path d="M9 18c-4.51 2-5-2-7-2" />
             </svg>
           </a>
-          <a href="https://wa.me/923422222752" target="_blank" rel="noopener" class="text-[color:var(--meta)] hover:text-emerald-600 transition" aria-label="WhatsApp Business Contact">
+          <a href="https://wa.me/923422222752" target="_blank" rel="noopener" class="text-[color:var(--muted-soft)] hover:text-emerald-600 transition" aria-label="WhatsApp Business Contact">
             <i data-lucide="phone-call" class="w-4 h-4"></i>
           </a>
           <!-- developer email is current site.email (ali.kwl@live.com), suggestion: hello@smesh.dev for branding -->
@@ -68,7 +68,7 @@ const companyLinks = [
       </div>
 
       <!-- Links Grid -->
-      <div class="grid grid-cols-2 gap-6 sm:grid-cols-4 lg:col-span-6 font-sans">
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 lg:col-span-6 font-sans">
         <div>
           <div class="text-[10px] font-bold uppercase tracking-[0.2em] text-[color:var(--muted-soft)]">Services</div>
           <ul class="mt-4 space-y-2.5">

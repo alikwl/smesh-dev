@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ContactForm from '../components/ContactForm.astro';
 import SmartImage from '../components/SmartImage.astro';
+import ServiceCard from '../components/ServiceCard.astro';
 import { getCollection } from 'astro:content';
 import { testimonials } from '../data/testimonials';
 import ServiceIllustration from '../components/ServiceIllustration.astro';
@@ -9,6 +10,32 @@ import { getAllBlogPosts } from '../lib/supabase';
 import { site } from '../data/site';
 
 const services = (await getCollection('services')).filter(s => !s.id.includes('sample'));
+
+const coreSlugs = [
+  'workflow-automation',
+  'ai-support-chatbots',
+  'whatsapp-automation',
+  'pos-inventory-systems',
+  'saas-mvp-development',
+  'business-websites',
+  'social-media-lead-automation'
+];
+
+const sortedServices = [...services].sort((a, b) => {
+  const aSlug = a.id.replace(/\.md$/, '');
+  const bSlug = b.id.replace(/\.md$/, '');
+  const aIndex = coreSlugs.indexOf(aSlug);
+  const bIndex = coreSlugs.indexOf(bSlug);
+  
+  if (aIndex !== -1 && bIndex !== -1) {
+    return aIndex - bIndex;
+  }
+  if (aIndex !== -1) return -1;
+  if (bIndex !== -1) return 1;
+  
+  return a.data.title.localeCompare(b.data.title);
+});
+
 const portfolio = (await getCollection('portfolio')).filter(p => !p.id.includes('sample'));
 const demos = (await getCollection('demos')).filter(d => !d.id.includes('sample'));
 const resources = (await getCollection('resources')).filter(r => !r.id.includes('sample'));
@@ -47,28 +74,28 @@ const getCategoryBadgeClass = (category: string) => {
 // FAQs matching user intent (AEO/GEO target)
 const homepageFaqs = [
   {
-    q: "How to automate dev workflow with n8n and Supabase?",
-    a: "To automate your dev workflow, you can connect your database triggers in Supabase to n8n workflow nodes. Smesh.dev helps you integrate these systems, allowing you to automate lead captures, webhook parsing, and multi-channel notifications in minutes instead of manual vibe coding."
+    q: "How do grounded RAG AI chatbots work with n8n and Supabase?",
+    a: "Grounded RAG (Retrieval-Augmented Generation) chatbots work by querying a secure Supabase pgvector database to find relevant facts from your documentation whenever a customer asks a question. n8n orchestrates this process—handling the document ingestion, trigger webhooks, vector similarity matching, and system prompt routing. If no relevant match is found, n8n safely escalates the query to a human agent, preventing hallucinations."
   },
   {
-    q: "What tools does Smesh.dev provide?",
-    a: "Smesh.dev provides production-ready n8n workflows, offline-first local POS sync guides, custom AI support agent prompts (with RAG), and pre-built Supabase schemas to scale your operations rapidly."
+    q: "What is WhatsApp automation and how does it integrate with my database?",
+    a: "WhatsApp automation connects the official WhatsApp Business Cloud API to a centralized Supabase database via n8n. This lets customers browse your interactive product catalog, add items to a cart, check out, and receive instant invoices and delivery alerts inside WhatsApp. Any changes in stock or order status sync automatically with your database in real-time."
   },
   {
-    q: "How does n8n automation scale business operations?",
-    a: "n8n connects your sales triggers (like a POS transaction) directly to your delivery channels (WhatsApp, logistics APIs, SMS) and databases (Supabase). This eliminates manual copy-pasting, automates shipping notifications, and sends alerts to inventory managers the second stock falls below a critical threshold."
+    q: "How fast can I get a custom n8n workflow live?",
+    a: "Standard n8n workflows for lead routing, invoicing, or simple integrations typically take 5 to 10 days to build, test, and hand over. More complex multi-agent systems, deep CRM pipelines, or custom database configurations take between 2 to 4 weeks depending on the number of systems involved."
   },
   {
-    q: "What is an offline-first POS structure?",
-    a: "An offline-first POS structure ensures that your sales checkout system continues running locally (using local databases like SQLite or browser IndexedDB) even if internet access drops. Once connection is restored, the local transactions are automatically synced back to your centralized Supabase database without data loss."
+    q: "Why choose offline-first POS systems?",
+    a: "Offline-first POS systems are engineered to continue running checkouts, printing receipts, and caching sales locally in the browser (using IndexedDB or SQLite) even if your internet connection goes down. Once the connection is restored, n8n workflows automatically sync the cached transactions back to your main Supabase database, ensuring zero downtime or data loss for retail shops."
   },
   {
-    q: "Why do you use Supabase instead of traditional SQL servers?",
-    a: "Supabase offers PostgreSQL speed and reliability coupled with built-in user authentication, real-time sync, and Row Level Security (RLS) policies. For AI features, its pgvector extension allows us to build semantic vector search engines directly within your relational database, keeping hosting costs close to zero."
+    q: "Do I own the code and data after delivery?",
+    a: "Yes, 100%. We build your workflows and databases directly on your own infrastructure (such as Vercel, Cloudflare, or a VPS). Smesh.dev provides full code handovers, JSON schema exports, and database access controls with absolutely zero vendor lock-in or recurring studio fees."
   },
   {
-    q: "What is Vibe Coding and how does it speed up MVP launches?",
-    a: "Vibe Coding focuses on shipping functional layouts and backend logic at maximum speed by utilizing high-context AI agent code generation tools (like Gemini/Claude) coupled with pre-integrated boilerplates. This reduces standard MVP development cycles from months to weeks."
+    q: "What results can I expect from business workflow automation?",
+    a: "Most clients experience a 70%+ reduction in manual operations admin time, deflecting 80-95% of repetitive FAQs, and saving between 10 to 60+ hours per month. By responding to inbound leads or orders within seconds instead of hours, conversion rates typically improve by 30% to 60%."
   }
 ];
 
@@ -91,7 +118,7 @@ const borderColors = [
 ];
 ---
 
-<BaseLayout title="Smesh.dev | Custom n8n Automation & AI Systems for Businesses" description="Smesh.dev is a custom automation studio building secure n8n automation, Supabase integrations, and AI-powered workflows to optimize global business process automation." schemaType="home">
+<BaseLayout title="Custom n8n Automation & AI Agents | Workflow Systems by Haider Ali | Smesh.dev" description="Engineer-built n8n workflows, grounded RAG AI chatbots, WhatsApp automation & offline-first systems. Cut manual work 30%+. 100% ownership + 30-day support. Free workflow audit by Haider Ali. Fast delivery from Pakistan." schemaType="home">
   <!-- FAQ Structured Schema for AEO/GEO discovery -->
   <script slot="head" type="application/ld+json" set:html={JSON.stringify({
     "@context": "https://schema.org",
@@ -105,10 +132,8 @@ const borderColors = [
       }
     }))
   })} />
-  
-  <header>
-    <!-- Section 1: The Hero Engine -->
-    <section class="site-shell py-16 md:py-28 text-center space-y-8 bg-gradient-to-b from-indigo-50/20 via-white to-transparent relative overflow-hidden">
+    <header>    <!-- Section 1: The Hero Engine -->
+    <section class="site-shell pt-20 pb-20 md:pt-28 md:pb-28 bg-gradient-to-b from-indigo-50/15 via-white to-transparent relative overflow-hidden">
       <!-- Background Glow Orbs -->
       <div class="absolute -top-12 left-1/4 w-72 h-72 bg-teal-500/5 rounded-full blur-3xl pointer-events-none"></div>
       <div class="absolute top-1/4 -right-12 w-96 h-96 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none"></div>
@@ -125,47 +150,80 @@ const borderColors = [
       <div class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-[color:var(--line)]/50 bg-[color:var(--surface)]/70 backdrop-blur-xs text-[10px] font-semibold text-orange-700 shadow-sm absolute top-24 right-6 lg:right-28 animate-float-3">
         <i data-lucide="database" class="w-3.5 h-3.5 text-orange-600"></i>
         Supabase DB Engine
-      </div>
- 
-      <div class="max-w-3xl mx-auto relative z-10 px-4 text-center">
-        <!-- Text Copy & Call-to-actions -->
-        <div class="space-y-6">
-          <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full border border-teal-200 bg-[color:var(--accent-soft)] text-[color:var(--accent-strong)] text-xs font-bold uppercase tracking-wider font-sans animate-fade-slide-down mx-auto">
+      </div>      <div class="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-center max-w-6xl mx-auto relative z-10 px-4">
+        <!-- Left Hero Details -->
+        <div class="space-y-6 text-left">
+          <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-teal-200 bg-[color:var(--accent-soft)] text-[color:var(--accent-strong)] text-[10px] font-bold uppercase tracking-wider font-sans animate-fade-slide-down shadow-xs">
             <i data-lucide="sparkles" class="h-3.5 w-3.5 text-[color:var(--accent)] animate-pulse"></i>
-            Smesh.Dev // Personal Automation Studio // Built by Haider Ali
+            Smesh.dev &middot; Professional Operations Automation Studio
           </span>
-          <h1 class="display-title text-[color:var(--ink)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.1] font-display">
-            Automate your business workflows by 30%
+          <h1 class="display-title text-[color:var(--ink)] text-3xl sm:text-4xl md:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight leading-[1.1] font-display">
+            Custom n8n Automation & Grounded AI Agents Built by Engineer Haider Ali
           </h1>
-          <p class="body-copy text-sm sm:text-base md:text-lg font-light text-[color:var(--muted)] leading-relaxed max-w-2xl mx-auto">
-            I build custom n8n workflows, Supabase databases, multi-agent autonomous AI systems, lead-to-revenue CRM automations, e-commerce inventory sync, internal RAG knowledge bases, self-hosted n8n infrastructure, and grounded AI support chatbots to automate your business operations and eliminate manual copy-pasting—giving you reliable, agency-free execution.
+          <p class="body-copy text-sm sm:text-base md:text-lg font-light text-[color:var(--muted)] leading-relaxed max-w-xl">
+            Lightweight, high-ROI workflow hubs using n8n and Supabase that eliminate manual copy-paste work, connect your tools, and scale operations with absolute code ownership.
           </p>
-          <div class="flex flex-wrap items-center justify-center gap-4 pt-2 font-sans">
-            <button id="hero-audit-btn" class="trigger-audit-modal button-primary px-8 py-3.5 rounded-xl text-sm font-bold shadow-md cursor-pointer hover:shadow-lg transition focus:ring-2 focus:ring-slate-900 focus:outline-none" aria-label="Request a free technology audit modal trigger">
-              Request Free Audit
-              <i data-lucide="sparkles" class="h-4 w-4 ml-1.5"></i>
-            </button>
-            <a href="/resources/" class="button-secondary px-8 py-3.5 rounded-xl text-sm font-bold shadow-sm hover:shadow transition focus:ring-2 focus:ring-slate-400 focus:outline-none" aria-label="Browse free blueprints and guides">
-              Free Resources
-              <i data-lucide="folder-open" class="h-4 w-4 ml-1.5"></i>
-            </a>
-          </div>
+          
+          <!-- Bento ROI + CTA card widget -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-xl bg-[color:var(--bg-soft)]/60 p-5 rounded-2xl border border-[color:var(--line)]/65 font-sans">
+            <div class="space-y-1">
+              <span class="text-[9px] font-bold uppercase tracking-wider text-[color:var(--muted-soft)]">ROI Target</span>
+              <p class="text-sm font-bold text-[color:var(--ink)]">30%+ Operational Savings</p>
+              <p class="text-[11px] text-[color:var(--muted-soft)] font-light leading-relaxed">Deflect manual admin tasks and sync system tools efficiently.</p>
+            </div>
+            <div class="flex flex-col justify-center">
+              <button class="trigger-audit-modal w-full bg-[var(--accent-strong)] hover:bg-black text-white text-[11px] font-bold py-3 px-4 rounded-xl shadow-xs hover:shadow active:scale-98 transition flex items-center justify-center gap-1.5 cursor-pointer border-none min-h-[44px]">
+                <span>Get a Free Audit</span>
+                <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
         </div>
       </div>
 
-      <!-- Section 1.5: Workflow Integrations Logo Ticker (Banner Style) -->
-      <div class="w-full bg-[color:var(--bg-soft)]/60 border-y border-[color:var(--line)] py-6 mt-14 mb-4">
-        <div class="max-w-5xl mx-auto px-4">
+      <!-- Right Hero Visual (Mockup with glow and elevation animations) -->
+      <div class="relative group animate-fade-slide-up lg:mt-0 mt-8">
+        <div class="absolute -inset-4 bg-gradient-to-r from-teal-500/10 to-indigo-500/10 rounded-[40px] blur-2xl opacity-75 group-hover:opacity-100 transition duration-500 pointer-events-none"></div>
+        <div class="relative bg-[color:var(--surface)] border border-[color:var(--line)] rounded-[32px] p-2.5 shadow-2xl hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] hover:-translate-y-1 transition-all duration-300 ease-out overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-tr from-white/0 via-white/5 to-white/0 pointer-events-none z-10"></div>
+          <div class="relative rounded-[22px] overflow-hidden bg-slate-950 aspect-[16/10.5]">
+            <SmartImage 
+              src="/assets/images/hero_workflow_mockup.webp" 
+              alt="Custom n8n automation workflow with Supabase RAG and WhatsApp integration built by Haider Ali" 
+              class="w-full h-full object-cover object-center group-hover:scale-101 transition duration-500" 
+              loading="eager"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+      <!-- Section 1.5: Workflow Integrations Logo Ticker (Banner Style with Marquee and Fade Overlays) -->
+      <div class="w-full bg-[color:var(--bg-soft)]/60 border-y border-[color:var(--line)] py-6 mt-14 mb-4 overflow-hidden relative">
+        <!-- Fade Overlays -->
+        <div class="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-[color:var(--surface)] to-transparent pointer-events-none z-10"></div>
+        <div class="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-[color:var(--surface)] to-transparent pointer-events-none z-10"></div>
+        
+        <div class="max-w-6xl mx-auto">
           <span class="text-[9px] font-bold text-[color:var(--muted-soft)] uppercase tracking-widest text-center block mb-4">
-            Custom Built Workflows
+            Supported Integrations & Tech Ecosystem
           </span>
-          <div class="flex items-center justify-center gap-x-8 md:gap-x-16 overflow-x-auto no-scrollbar py-2">
-            <img src="/assets/images/logos/n8n.svg" alt="n8n" class="h-5 md:h-6 object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
-            <img src="/assets/images/logos/make.avif" alt="Make" class="h-5 md:h-6 object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
-            <img src="/assets/images/logos/hubspot.avif" alt="HubSpot" class="h-5 md:h-6 object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="88" height="24" />
-            <img src="/assets/images/logos/airtable.avif" alt="Airtable" class="h-5 md:h-6 object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
-            <img src="/assets/images/logos/slack.avif" alt="Slack" class="h-5 md:h-6 object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
-            <img src="/assets/images/logos/notion.svg" alt="Notion" class="h-5 md:h-6 object-contain grayscale opacity-50 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="80" height="24" />
+          <div class="relative w-full overflow-hidden">
+            <div class="animate-marquee flex items-center gap-12 md:gap-20">
+              <!-- First set -->
+              <img loading="lazy" src="/assets/images/logos/n8n.svg" alt="n8n" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
+              <img loading="lazy" src="/assets/images/logos/make.avif" alt="Make" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
+              <img loading="lazy" src="/assets/images/logos/hubspot.avif" alt="HubSpot" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="88" height="24" />
+              <img loading="lazy" src="/assets/images/logos/airtable.avif" alt="Airtable" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
+              <img loading="lazy" src="/assets/images/logos/slack.avif" alt="Slack" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
+              <img loading="lazy" src="/assets/images/logos/notion.svg" alt="Notion" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="80" height="24" />
+              
+              <!-- Second identical set for seamless looping -->
+              <img loading="lazy" src="/assets/images/logos/n8n.svg" alt="n8n" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
+              <img loading="lazy" src="/assets/images/logos/make.avif" alt="Make" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
+              <img loading="lazy" src="/assets/images/logos/hubspot.avif" alt="HubSpot" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="88" height="24" />
+              <img loading="lazy" src="/assets/images/logos/airtable.avif" alt="Airtable" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
+              <img loading="lazy" src="/assets/images/logos/slack.avif" alt="Slack" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="96" height="24" />
+              <img loading="lazy" src="/assets/images/logos/notion.svg" alt="Notion" class="h-6 object-contain grayscale opacity-55 hover:grayscale-0 hover:opacity-100 transition duration-300 shrink-0" width="80" height="24" />
+            </div>
           </div>
         </div>
       </div>
@@ -206,6 +264,111 @@ const borderColors = [
           <p class="text-xs italic text-[color:var(--muted)] font-medium leading-relaxed">
             "AI must not only be implemented, it must be measurable."
           </p>
+        </div>
+    </section>
+
+    <!-- Section 2.2: Problem & Solution -->
+    <section class="site-shell py-16 md:py-24 border-t border-[color:var(--line)]/60 grid gap-12 lg:grid-cols-2" aria-label="Problems We Solve & Our Solution">
+      <!-- Left Column: The Problem -->
+      <div class="ambient-panel rounded-[32px] p-8 border border-red-100 bg-red-50/20 shadow-sm space-y-6">
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-red-700 text-[10px] font-bold uppercase tracking-wider font-sans">
+          <i data-lucide="alert-triangle" class="w-3.5 h-3.5"></i>
+          The Daily Drain
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display">
+          The Hidden Cost of Manual Workflows
+        </h2>
+        <div class="space-y-4 text-xs leading-relaxed text-[color:var(--muted)] font-light">
+          <p>
+            Most businesses waste hours every week on repetitive tasks — manual data entry, delayed follow-ups, scattered customer queries, and slow support.
+          </p>
+          <p>
+            Off-the-shelf tools don’t fit your exact processes. Traditional agencies are slow, bureaucratic, and extremely expensive. You end up with complex vendor lock-in and hidden monthly SaaS bills that scale with your volume.
+          </p>
+        </div>
+      </div>
+
+      <!-- Right Column: Our Solution -->
+      <div class="ambient-panel rounded-[32px] p-8 border border-emerald-100 bg-emerald-50/20 shadow-sm space-y-6">
+        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider font-sans">
+          <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>
+          The Engineering Way
+        </span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display">
+          Lightweight, Grounded Automation Hubs
+        </h2>
+        <div class="space-y-4 text-xs leading-relaxed text-[color:var(--muted)] font-light">
+          <p>
+            We build custom n8n workflows, Supabase-powered databases, grounded RAG AI chatbots, WhatsApp automation, offline-first POS systems, and high-performance websites.
+          </p>
+          <p>
+            Everything is engineered for real-world use, delivered fast, and handed over with 100% ownership so you stay in control without ongoing licensing markup fees.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2.4: E-E-A-T Personal Studio Focus -->
+    <section class="site-shell py-16 md:py-24 border-t border-[color:var(--line)]/60" aria-label="Why Work With Haider Ali">
+      <div class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] items-center">
+        <!-- Left Side: Professional Portrait & Credentials -->
+        <div class="relative group max-w-sm mx-auto">
+          <div class="absolute -inset-1 bg-gradient-to-r from-teal-500 to-indigo-500 rounded-[32px] blur opacity-20 group-hover:opacity-35 transition"></div>
+          <div class="relative bg-[color:var(--surface)] border border-[color:var(--line)] rounded-[30px] p-6 shadow-md text-center space-y-4">
+            <div class="w-32 h-32 rounded-full overflow-hidden mx-auto border-2 border-[color:var(--accent)] shadow-sm bg-white">
+              <SmartImage src="/assets/images/haider-ali.webp" alt="Haider Ali - Smesh.dev Founder" class="w-full h-full object-cover scale-[1.3] origin-bottom" />
+            </div>
+            <div>
+              <h3 class="font-extrabold text-slate-955 font-display">Haider Ali</h3>
+              <p class="text-[10px] text-[color:var(--muted-soft)] uppercase tracking-wider font-sans font-semibold mt-0.5">Principal Automation Engineer</p>
+            </div>
+            <!-- Social Links with brand colors on hover -->
+            <div class="flex items-center justify-center gap-4 pt-1">
+              <a href="https://www.linkedin.com/in/rao-haiderali/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#0a66c2] hover:scale-110 transition duration-200" aria-label="LinkedIn Profile">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </a>
+              <a href="https://www.facebook.com/ali.kwlx" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#1877f2] hover:scale-110 transition duration-200" aria-label="Facebook Profile">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+              <a href="https://x.com/Haider_Aly1" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-black hover:scale-110 transition duration-200" aria-label="X Profile">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+              </a>
+              <a href="https://www.instagram.com/haidr_aly" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#e1306c] hover:scale-110 transition duration-200" aria-label="Instagram Profile">
+                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-xs font-semibold text-[color:var(--accent-strong)] font-sans bg-[color:var(--accent-soft)] py-2 rounded-xl border border-[color:var(--accent)]/10">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[color:var(--accent)]"></i>
+              8+ Years Experience
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: The Value Proposition -->
+        <div class="space-y-6">
+          <span class="section-kicker">
+            <i data-lucide="user" class="w-3 h-3 text-[color:var(--accent-strong)]"></i>
+            Personal Studio Model
+          </span>
+          <h2 class="text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display">
+            Why Work Directly with Haider Ali
+          </h2>
+          <div class="space-y-4 text-xs leading-relaxed text-[color:var(--muted)] font-light font-sans">
+            <p>
+              I’m Haider Ali, lead engineer and founder of Smesh.dev (a personal automation studio under BismillahTC Digital Services). With 8+ years building production automation systems, I launched this studio using modern AI agents and tooling — proving that high-quality, reliable systems can be delivered in days or weeks instead of months.
+            </p>
+            <p>
+              You don’t get account managers or layers of bureaucracy. You work directly with the person who maps your bottlenecks, writes the workflows, and stands behind every guarantee. This direct, engineer-led approach is why clients across IT, logistics, consulting, retail, and SaaS trust us with their critical operations.
+            </p>
+          </div>
         </div>
       </div>
     </section>
@@ -594,38 +757,21 @@ const borderColors = [
       </div>
 
       <div class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {services.slice(0, 6).map((service, index) => {
+        {sortedServices.map((service, index) => {
           const title = service.data.title;
           const desc = service.data.description || service.data.headline || '';
           const price = service.data.price || service.data.starting_price || 'Custom Scope';
-          const icon = service.data.icon || service.data.hero_icon || 'cpu';
           const tag = service.data.tag || '';
           const slug = service.id.replace(/\.md$/, '');
-          const topBorderClass = borderColors[index % borderColors.length];
           return (
-            <article class={`surface-card rounded-[30px] p-6 border border-[color:var(--line)]/80 bg-[color:var(--surface)]/50 flex flex-col justify-between hover:-translate-y-1 hover:shadow-lg hover:border-[color:var(--line-strong)] transition-all duration-300 border-t-4 ${topBorderClass}`}>
-              <div class="space-y-4">
-                <div class="flex items-center justify-between">
-                  <ServiceIllustration slug={slug} class="w-20 h-20 border border-[color:var(--line)] bg-[color:var(--surface)]" />
-                  {tag && <span class="chip capitalize font-sans">{tag}</span>}
-                </div>
-
-                <div>
-                  <h3 class="text-xl font-bold text-slate-955 leading-snug">{title}</h3>
-                  <p class="mt-2.5 text-xs leading-relaxed text-[color:var(--muted)] line-clamp-3 font-light">{desc}</p>
-                </div>
-              </div>
-
-              <div class="mt-6 pt-6 border-t border-[color:var(--line)] flex items-center justify-between font-sans">
-                <div>
-                  <span class="text-[9px] uppercase tracking-wider text-[color:var(--muted)] block font-semibold">Starting at</span>
-                  <span class="text-sm font-bold text-[color:var(--ink)]">{price}</span>
-                </div>
-                <a href={`/services/${slug}/`} class="inline-flex h-8 px-3.5 items-center justify-center rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition" aria-label={`Scope details for ${title}`}>
-                  Scope
-                </a>
-              </div>
-            </article>
+            <ServiceCard 
+              title={title}
+              description={desc}
+              slug={slug}
+              price={price}
+              tag={tag}
+              index={index}
+            />
           );
         })}
       </div>
@@ -804,7 +950,7 @@ const borderColors = [
                   "{t.quote}"
                 </p>
                 <div class="flex items-center pt-2 border-t border-[color:var(--line)]/50">
-                  <img src={t.avatar} alt={t.name} class="w-8 h-8 rounded-full object-cover mr-2.5 border border-[color:var(--line)]" width="32" height="32" />
+                  <img loading="lazy" src={t.avatar} alt={t.name} class="w-8 h-8 rounded-full object-cover mr-2.5 border border-[color:var(--line)]" width="32" height="32" />
                   <div>
                     <div class="text-[11px] font-bold text-[color:var(--ink)] font-sans">{t.name}</div>
                     <p class="text-[9px] text-[color:var(--muted-soft)] font-light">{t.role} | {t.company}</p>
@@ -1028,44 +1174,45 @@ const borderColors = [
 
     <!-- Section 11: Unlock Hidden Growth with Smart Automation -->
     <section class="site-shell py-16 md:py-24 border-t border-[color:var(--line)]" aria-label="Unlock Hidden Growth">
-      <div class="max-w-4xl mx-auto bg-[color:var(--bg-soft)]/50 border border-[color:var(--line)] rounded-[32px] p-8 md:p-12 shadow-sm hover:shadow-md transition duration-300 space-y-8 font-sans">
-        
-        <div class="text-center space-y-4 max-w-2xl mx-auto">
-          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-teal-200 bg-teal-50/80 text-[color:var(--accent-strong)] text-[10px] font-bold uppercase tracking-wider">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[color:var(--accent)]"></i>
+      <div class="max-w-4xl mx-auto bg-[linear-gradient(135deg,#093028,#237A57)] text-white rounded-[32px] p-8 md:p-12 shadow-xl hover:shadow-2xl transition duration-300 space-y-8 font-sans border-none relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-tr from-teal-900/20 to-indigo-900/10 pointer-events-none"></div>
+
+        <div class="text-center space-y-4 max-w-2xl mx-auto relative z-10">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-teal-500/20 bg-teal-500/10 text-teal-300 text-[10px] font-bold uppercase tracking-wider">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#a3e635]"></i>
             Optimization Engine
           </span>
-          <h2 class="text-3xl md:text-4xl font-extrabold text-[color:var(--ink)] leading-tight font-display">
+          <h2 class="text-3xl md:text-4xl font-extrabold text-white leading-tight font-display">
             Unlock Hidden Growth with Smart Automation
           </h2>
-          <p class="text-xs sm:text-sm text-[color:var(--muted-soft)] leading-relaxed font-light">
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed font-light">
             We analyze your current manual workflows, document databases, and custom processes to provide a clear, step-by-step roadmap pointing out high-ROI automation opportunities that scale without increasing overhead.
           </p>
         </div>
 
         <!-- Guarantee Box & Social Proof Grid -->
-        <div class="grid gap-6 md:grid-cols-2">
+        <div class="grid gap-6 md:grid-cols-2 relative z-10">
           <!-- Guarantee Box -->
-          <div class="bg-[color:var(--surface)] border border-[color:var(--line)] rounded-2xl p-6 flex gap-4 items-start shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
-            <div class="shrink-0 w-8 h-8 rounded-lg bg-teal-50 text-[color:var(--accent-strong)] flex items-center justify-center">
-              <i data-lucide="shield-check" class="w-4 h-4 text-[color:var(--accent)]"></i>
+          <div class="bg-slate-950/30 border border-teal-500/10 rounded-2xl p-6 flex gap-4 items-start shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+            <div class="shrink-0 w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 text-[#a3e635] flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-4 h-4 text-[#a3e635]"></i>
             </div>
             <div class="space-y-1">
-              <h3 class="text-[11px] font-bold text-[color:var(--ink)] uppercase tracking-wider">Zero Risk Guarantee</h3>
-              <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
+              <h3 class="text-[11px] font-bold text-[#a3e635] uppercase tracking-wider">Zero Risk Guarantee</h3>
+              <p class="text-xs text-slate-200 leading-relaxed font-light">
                 If we can’t identify at least 5 high-ROI automation opportunities, your assessment fee is refunded.
               </p>
             </div>
           </div>
 
           <!-- Social Proof Box -->
-          <div class="bg-[color:var(--surface)] border border-[color:var(--line)] rounded-2xl p-6 flex gap-4 items-start shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
-            <div class="shrink-0 w-8 h-8 rounded-lg bg-teal-50 text-[color:var(--accent-strong)] flex items-center justify-center">
-              <i data-lucide="check-circle" class="w-4 h-4 text-[color:var(--accent)]"></i>
+          <div class="bg-slate-950/30 border border-teal-500/10 rounded-2xl p-6 flex gap-4 items-start shadow-xs hover:-translate-y-0.5 hover:shadow-md transition-all duration-300">
+            <div class="shrink-0 w-8 h-8 rounded-lg bg-teal-500/10 border border-teal-500/20 text-[#a3e635] flex items-center justify-center">
+              <i data-lucide="check-circle" class="w-4 h-4 text-[#a3e635]"></i>
             </div>
             <div class="space-y-1">
-              <h3 class="text-[11px] font-bold text-[color:var(--ink)] uppercase tracking-wider">Proven Track Record</h3>
-              <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
+              <h3 class="text-[11px] font-bold text-[#a3e635] uppercase tracking-wider">Proven Track Record</h3>
+              <p class="text-xs text-slate-200 leading-relaxed font-light">
                 Our clients save an average of 180+ hours annually with measurable ROI within 60–90 days.
               </p>
             </div>
@@ -1073,31 +1220,31 @@ const borderColors = [
         </div>
 
         <!-- Action Row -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-          <button class="trigger-audit-modal w-full sm:w-auto inline-flex h-12 px-8 items-center justify-center rounded-xl bg-teal-700 hover:bg-teal-800 text-white text-xs font-bold transition shadow cursor-pointer gap-2 focus:ring-2 focus:ring-teal-500 focus:outline-none" aria-label="Book your free automation audit modal trigger">
-            <i data-lucide="calendar" class="w-4 h-4"></i>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4 relative z-10">
+          <button class="trigger-audit-modal w-full sm:w-auto inline-flex h-12 px-8 items-center justify-center rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition shadow cursor-pointer gap-2 focus:ring-2 focus:ring-teal-500 focus:outline-none border-none" aria-label="Book your free automation audit modal trigger">
+            <i data-lucide="calendar" class="w-4 h-4 text-white"></i>
             Book Your Free Automation Audit
           </button>
-          <a href="/services/" class="w-full sm:w-auto inline-flex h-12 px-8 items-center justify-center rounded-xl border border-[color:var(--line-strong)] bg-[color:var(--surface)] hover:bg-[color:var(--bg-soft)] text-[color:var(--muted)] text-xs font-bold transition shadow-xs gap-2 focus:ring-2 focus:ring-slate-400 focus:outline-none" aria-label="Explore our custom automation services">
+          <a href="/services/" class="w-full sm:w-auto inline-flex h-12 px-8 items-center justify-center rounded-xl bg-white/5 border border-white/20 hover:bg-white/10 text-white text-xs font-bold transition shadow-xs gap-2 focus:ring-2 focus:ring-slate-400 focus:outline-none" aria-label="Explore our custom automation services">
             Explore Our Services
-            <i data-lucide="arrow-right" class="w-4 h-4 text-[color:var(--muted-soft)]"></i>
+            <i data-lucide="arrow-right" class="w-4 h-4 text-slate-300"></i>
           </a>
         </div>
 
         <!-- Trust Signals at Bottom -->
-        <div class="border-t border-[color:var(--line)]/80 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-[color:var(--muted-soft)] font-semibold font-sans">
+        <div class="border-t border-slate-800 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-slate-300 font-semibold font-sans relative z-10">
           <div class="flex items-center gap-4">
             <span class="flex items-center gap-1">
-              <i data-lucide="check" class="w-3.5 h-3.5 text-[color:var(--accent)]"></i>
+              <i data-lucide="check" class="w-3.5 h-3.5 text-[#a3e635]"></i>
               GDPR Compliant
             </span>
             <span class="flex items-center gap-1">
-              <i data-lucide="lock" class="w-3.5 h-3.5 text-[color:var(--accent)]"></i>
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-[#a3e635]"></i>
               NDA Available
             </span>
           </div>
           <div>
-            Need direct help? <a href={`https://wa.me/${site.whatsapp}`} class="text-[color:var(--accent-strong)] hover:underline">Chat on WhatsApp &rarr;</a>
+            Need direct help? <a href={`https://wa.me/${site.whatsapp}`} class="text-[#a3e635] hover:underline hover:text-[#a3e635]/80 transition">Chat on WhatsApp &rarr;</a>
           </div>
         </div>
 

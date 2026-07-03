@@ -5,27 +5,57 @@
 @tailwind utilities;
 
 :root {
+  /* Backgrounds */
   --bg: #ffffff;
   --bg-soft: #f5f5f7;
-  --surface: #f5f5f7;
-  --surface-warm: #fbfbfd;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #fafafa;
+  --surface-warm: #f5f5f7;
   --surface-strong: #ffffff;
-  --line: #e8e8ed;
-  --line-strong: #d2d2d7;
-  --border: #d2d2d7;
-  --border-soft: #e8e8ed;
+
+  /* Text */
   --ink: #1d1d1f;
-  --muted: #424245;
-  --muted-soft: #6e6e73;
-  --meta: #86868b;
+  --muted: #6e6e73;
+  --muted-soft: #86868b;
+
+  /* Borders */
+  --line: #e5e5ea;
+  --line-strong: #d2d2d7;
+
+  /* Core accent (primary CTA / links) */
   --accent: #0071e3;
-  --accent-strong: #0066cc;
+  --accent-hover: #0077ed;
+  --accent-strong: #0a0a0a;
   --accent-soft: rgba(0, 113, 227, 0.08);
   --accent-on: #ffffff;
-  --accent-hover: #0077ed;
   --accent-active: #0066cc;
-  --shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
-  --radius-lg: 18px;
+
+  /* Domain accents (service-specific, used ONLY as border-t / icon color / badge, never as full backgrounds) */
+  --accent-teal: #0d9488;
+  --accent-teal-light: #14b8a6;
+  --accent-indigo: #4f46e5;
+  --accent-orange: #ea580c;
+
+  /* Exit / dark banner */
+  --exit-grad-start: #093028;
+  --exit-grad-end: #237a57;
+  --exit-accent: #a3e635;
+
+  /* Semantic */
+  --success: #16a34a;
+  --warning: #d97706;
+  --error: #dc2626;
+
+  /* Focus ring */
+  --ring: #4f46e5;
+
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.04);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+
+  --radius-lg: 16px;
   --radius-md: 12px;
   --radius-sm: 8px;
   --radius-pill: 980px;
@@ -468,4 +498,24 @@ body {
   textarea {
     min-height: 44px;
   }
+}
+
+/* Logo Ticker Scrolling Marquee Keyframes */
+@keyframes scroll-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: scroll-marquee 30s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
 }
