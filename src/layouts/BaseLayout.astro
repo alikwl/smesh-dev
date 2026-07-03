@@ -5,6 +5,7 @@ import Schema from '../components/Schema.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import ChatWidget from '../components/ChatWidget.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -106,6 +107,9 @@ const { title, description, image, type, schemaType = 'other', distractionFree =
 
   <!-- Chat Widget -->
   {!distractionFree && <ChatWidget />}
+
+  <!-- Cookie Consent Banner -->
+  <CookieConsent />
 
   <button id="back-to-top" type="button" class="back-to-top" aria-label="Back to top">
     <i data-lucide="arrow-up" class="h-4 w-4"></i>

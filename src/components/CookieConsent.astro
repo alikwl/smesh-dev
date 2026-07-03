@@ -1,0 +1,85 @@
+---
+// CookieConsent.astro
+// Reusable cookie consent banner with clean premium theme styling and accessible properties.
+---
+
+<div 
+  id="cookie-consent-banner" 
+  role="region" 
+  aria-label="Cookie consent banner" 
+  class="fixed bottom-4 right-4 left-4 md:left-auto md:max-w-md z-50 bg-white/95 backdrop-blur-md border border-[color:var(--line)] rounded-2xl p-5 shadow-lg transform translate-y-10 opacity-0 pointer-events-none transition-all duration-500 ease-out font-sans"
+>
+  <div class="space-y-4">
+    <!-- Icon + Text details -->
+    <div class="flex items-start gap-3">
+      <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[color:var(--accent-soft)] text-[color:var(--accent)] shrink-0 mt-0.5">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
+          <path d="M8.5 8.5v.01" />
+          <path d="M16 15.5v.01" />
+          <path d="M12 12v.01" />
+          <path d="M11 17v.01" />
+          <path d="M7 14v.01" />
+        </svg>
+      </div>
+      <div class="space-y-1">
+        <h4 class="text-xs font-bold text-[color:var(--ink)]">Cookie Settings</h4>
+        <p class="text-[11px] leading-relaxed text-[color:var(--muted)] font-light">
+          We use essential cookies and local storage to improve your experience and remember your unlocked resources. We do not use tracking cookies.
+        </p>
+      </div>
+    </div>
+
+    <!-- Buttons block -->
+    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 text-xs pt-1">
+      <a 
+        href="/cookie-policy/" 
+        class="text-[10px] font-medium text-[color:var(--muted-soft)] hover:text-[color:var(--ink)] text-center sm:text-left py-2 px-3 hover:underline"
+        aria-label="Read our full cookie policy page"
+      >
+        Learn More
+      </a>
+      <button 
+        id="btn-reject-cookies" 
+        class="px-3.5 py-2 rounded-lg border border-[color:var(--line)] bg-[color:var(--surface)] hover:bg-[color:var(--bg-soft)] text-[color:var(--muted)] hover:text-[color:var(--ink)] font-semibold transition active:scale-[0.98] cursor-pointer"
+        aria-label="Reject non-essential cookies"
+      >
+        Reject Non-Essential
+      </button>
+      <button 
+        id="btn-accept-cookies" 
+        class="px-3.5 py-2 rounded-lg bg-[color:var(--accent-strong)] hover:bg-black text-white font-semibold transition active:scale-[0.98] cursor-pointer"
+        aria-label="Accept essential cookies"
+      >
+        Accept Essential Cookies
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const banner = document.getElementById('cookie-consent-banner');
+    const acceptBtn = document.getElementById('btn-accept-cookies');
+    const rejectBtn = document.getElementById('btn-reject-cookies');
+
+    if (banner && acceptBtn && rejectBtn) {
+      const consent = localStorage.getItem('smesh_cookie_consent');
+      
+      if (!consent) {
+        // Small delay for premium entry transition
+        setTimeout(() => {
+          banner.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+        }, 1200);
+      }
+
+      const dismissBanner = (choice: string) => {
+        localStorage.setItem('smesh_cookie_consent', choice);
+        banner.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+      };
+
+      acceptBtn.addEventListener('click', () => dismissBanner('essential'));
+      rejectBtn.addEventListener('click', () => dismissBanner('rejected'));
+    }
+  });
+</script>
