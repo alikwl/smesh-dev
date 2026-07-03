@@ -57,8 +57,16 @@ window.enhanceMarkdownContent = (container) => {
 
   // 3. Heading Anchors for H2 and H3
   root.querySelectorAll('h2, h3').forEach((h) => {
-    // Avoid widgets, navigation, sidebar cards
-    if (h.closest('header') || h.closest('footer') || h.closest('.unlock-card-container') || h.closest('#mockup-gated-overlay') || h.closest('.site-navigation')) return;
+    // Avoid widgets, navigation, sidebar cards, or explicit no-anchor headings
+    if (
+      h.closest('header') ||
+      h.closest('footer') ||
+      h.closest('.unlock-card-container') ||
+      h.closest('#mockup-gated-overlay') ||
+      h.closest('.site-navigation') ||
+      h.classList.contains('no-anchor') ||
+      h.closest('.no-anchor')
+    ) return;
 
     // Auto-generate slug ID if not present
     if (!h.id) {
