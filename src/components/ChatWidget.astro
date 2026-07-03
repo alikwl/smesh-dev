@@ -1,91 +1,140 @@
-<!-- Smesh.Dev Floating Chat Widget -->
-<div class="fixed bottom-4 right-4 z-50 hidden items-end lg:flex">
-  
+---
+// src/components/ChatWidget.astro
+// Ask Smesh.Dev Floating AI Chat Widget with Grounded RAG & Streaming Support.
+---
+
+<div class="fixed bottom-0 right-0 sm:bottom-6 sm:right-6 z-50 flex items-end justify-end">
+  <!-- Chat Button Trigger -->
+  <button 
+    id="smesh-chat-trigger" 
+    class="flex items-center space-x-2 rounded-full bg-indigo-600 px-5 py-3 text-white shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl active:scale-95 mr-4 mb-4 sm:mr-0 sm:mb-0 cursor-pointer"
+    aria-label="Open Ask Smesh.Dev Chat"
+  >
+    <div class="relative flex h-3.5 w-3.5 items-center justify-center">
+      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+      <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+    </div>
+    <span class="text-xs font-bold font-display uppercase tracking-wider">Ask Smesh.Dev</span>
+  </button>
+
   <!-- Chat Panel -->
-  <div id="smesh-chat-panel" class="mb-3 hidden w-[340px] rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface-strong)] shadow-2xl opacity-0 transition-all duration-300 origin-bottom-right scale-95 flex-col overflow-hidden">
+  <div 
+    id="smesh-chat-panel" 
+    class="fixed inset-0 sm:absolute sm:inset-auto sm:bottom-16 sm:right-0 w-full sm:w-[360px] h-[100dvh] sm:h-[500px] sm:max-h-[85vh] rounded-none sm:rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface-strong)] shadow-2xl flex flex-col overflow-hidden hidden transform translate-y-4 sm:translate-y-0 opacity-0 transition-all duration-300 origin-bottom-right"
+  >
     <!-- Header -->
-    <div class="bg-indigo-600 p-4 text-white flex items-center justify-between">
-      <div class="flex items-center space-x-2">
-        <div class="w-8 h-8 rounded-full bg-[color:var(--surface)]/20 flex items-center justify-center font-bold text-sm">S</div>
+    <div class="bg-slate-900 border-b border-slate-800 p-4 text-white flex items-center justify-between shrink-0">
+      <div class="flex items-center space-x-2.5">
+        <div class="relative">
+          <div class="w-8 h-8 rounded-full bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center font-bold text-sm">🤖</div>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-slate-900 animate-pulse"></span>
+        </div>
         <div>
           <h4 class="text-xs font-bold font-display">Ask Smesh.Dev</h4>
-          <p class="text-[10px] text-white/80">AI Assistant / Operator</p>
+          <p class="text-[9px] text-teal-400 font-mono uppercase tracking-wider font-semibold">Grounded AI Operator</p>
         </div>
       </div>
-      <button id="smesh-close-chat" class="p-1 hover:bg-[color:var(--surface)]/10 rounded transition-colors" aria-label="Close Chat">
-        <i data-lucide="x" class="w-4 h-4"></i>
+      <button 
+        id="smesh-close-chat" 
+        class="p-2 hover:bg-slate-800 rounded-lg transition-colors cursor-pointer text-slate-400 hover:text-white" 
+        aria-label="Close Chat"
+      >
+        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
       </button>
     </div>
 
     <!-- Message Area -->
-    <div id="smesh-chat-messages" class="flex-grow p-4 h-64 overflow-y-auto space-y-3 bg-[color:var(--bg-soft)] text-xs">
+    <div 
+      id="smesh-chat-messages" 
+      class="flex-grow p-4 overflow-y-auto space-y-4 bg-slate-50/50 text-[11px] font-sans leading-relaxed"
+    >
       <!-- Bot Greeting -->
-      <div class="flex items-start space-x-2">
-        <div class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center flex-shrink-0 text-[10px] font-bold">S</div>
-        <div class="bg-[color:var(--surface-strong)] p-3 rounded-lg border border-[color:var(--line)] text-[color:var(--ink)] shadow-sm max-w-[80%]">
-          Hi! Tell me what you want to build or choose an option below.
+      <div class="flex items-start space-x-2.5">
+        <div class="w-6.5 h-6.5 rounded-full bg-indigo-50 text-indigo-650 flex items-center justify-center flex-shrink-0 text-[10px] font-bold border border-indigo-100">🤖</div>
+        <div class="bg-white border border-[color:var(--line)] p-3.5 rounded-2xl rounded-tl-none text-[color:var(--ink)] shadow-sm max-w-[85%]">
+          <p class="font-semibold text-slate-800 mb-1">Assalam-o-Alaikum! I'm Smesh AI. 👋</p>
+          <p class="font-light text-slate-650">Ask me anything about custom websites, WhatsApp bots, n8n automations, or pricing!</p>
         </div>
       </div>
       
       <!-- Quick Options Panel -->
-      <div id="smesh-chat-quick-options" class="flex flex-wrap gap-2 pl-8 pt-1">
-        <button class="smesh-quick-btn px-2.5 py-1.5 rounded-full bg-[color:var(--surface-strong)] border border-[color:var(--line)] text-[color:var(--muted)] hover:border-indigo-600 hover:text-indigo-600 transition-colors">Website</button>
-        <button class="smesh-quick-btn px-2.5 py-1.5 rounded-full bg-[color:var(--surface-strong)] border border-[color:var(--line)] text-[color:var(--muted)] hover:border-indigo-600 hover:text-indigo-600 transition-colors">WhatsApp Bot</button>
-        <button class="smesh-quick-btn px-2.5 py-1.5 rounded-full bg-[color:var(--surface-strong)] border border-[color:var(--line)] text-[color:var(--muted)] hover:border-indigo-600 hover:text-indigo-600 transition-colors">AI Chatbot</button>
-        <button class="smesh-quick-btn px-2.5 py-1.5 rounded-full bg-[color:var(--surface-strong)] border border-[color:var(--line)] text-[color:var(--muted)] hover:border-indigo-600 hover:text-indigo-600 transition-colors">n8n Automation</button>
-        <button class="smesh-quick-btn px-2.5 py-1.5 rounded-full bg-[color:var(--surface-strong)] border border-[color:var(--line)] text-[color:var(--muted)] hover:border-indigo-600 hover:text-indigo-600 transition-colors">Dashboard</button>
-        <button class="smesh-quick-btn px-2.5 py-1.5 rounded-full bg-[color:var(--surface-strong)] border border-[color:var(--line)] text-[color:var(--muted)] hover:border-indigo-600 hover:text-indigo-600 transition-colors">Pricing</button>
+      <div id="smesh-chat-quick-options" class="flex flex-wrap gap-1.5 pl-9 pt-1">
+        <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">What services do you offer?</button>
+        <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">How much does a setup cost?</button>
+        <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">Tell me about WhatsApp Bots</button>
+        <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">Direct Haider se baat karni hai</button>
       </div>
     </div>
 
-    <!-- Contact Info Capture Form (Grounded lead generation, shown under specific conditions) -->
-    <div id="smesh-lead-capture" class="hidden p-3 bg-indigo-50 border-t border-[color:var(--line)] text-xs">
-      <p class="font-medium text-[color:var(--muted)] mb-2">Want to save this lead or get a custom reply?</p>
-      <div class="space-y-2">
-        <input type="text" id="chat-lead-name" placeholder="Your Name" class="w-full px-2.5 py-1.5 rounded border border-[color:var(--line)] bg-[color:var(--surface-strong)]">
-        <input type="tel" id="chat-lead-whatsapp" placeholder="WhatsApp Number" class="w-full px-2.5 py-1.5 rounded border border-[color:var(--line)] bg-[color:var(--surface-strong)]">
-        <button id="chat-lead-submit" class="w-full bg-indigo-600 text-white py-1.5 rounded font-semibold hover:bg-indigo-700 transition-colors">Submit Details</button>
-      </div>
+    <!-- Permanent WhatsApp / Contact Bar -->
+    <div class="px-4 py-2 bg-white border-t border-[color:var(--line)] shrink-0 flex flex-col gap-1.5">
+      <a 
+        href="https://wa.me/923422222752" 
+        target="_blank" 
+        rel="noopener" 
+        class="flex items-center justify-center gap-2 py-2 px-3 bg-emerald-50 border border-emerald-250 text-emerald-700 hover:bg-emerald-100 transition rounded-xl text-[10px] font-bold text-center w-full shadow-sm"
+      >
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+        </span>
+        Direct Haider se baat karni hai? (WhatsApp)
+      </a>
     </div>
 
     <!-- Input Form -->
-    <form id="smesh-chat-input-form" class="p-3 border-t border-[color:var(--line)] bg-[color:var(--surface-strong)] flex items-center space-x-2">
-      <input type="text" id="smesh-chat-input" placeholder="Type your message..." required class="flex-grow px-3 py-2 border border-[color:var(--line)] rounded-lg text-xs focus:outline-none focus:ring-1 focus:ring-indigo-500 focus:border-indigo-500">
-      <button type="submit" class="p-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors">
-        <i data-lucide="send" class="w-4 h-4"></i>
+    <form 
+      id="smesh-chat-input-form" 
+      class="p-3 border-t border-[color:var(--line)] bg-white flex items-center space-x-2 shrink-0"
+    >
+      <input 
+        type="text" 
+        id="smesh-chat-input" 
+        placeholder="Type a message (e.g., 'What is your n8n workflow rates?')..." 
+        required 
+        class="flex-grow px-4 py-2.5 border border-[color:var(--line)] rounded-full text-xs focus:outline-none focus:ring-1 focus:ring-teal-500 focus:border-teal-500 bg-slate-50 text-[color:var(--ink)] transition-colors"
+      />
+      <button 
+        type="submit" 
+        class="p-2.5 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 transition-colors cursor-pointer shrink-0 shadow active:scale-95"
+        aria-label="Send Message"
+      >
+        <svg class="w-4 h-4 rotate-95" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg>
       </button>
     </form>
   </div>
-
-  <!-- Chat Button Trigger -->
-  <button id="smesh-chat-trigger" class="flex items-center space-x-2 rounded-full bg-indigo-600 px-4 py-2.5 text-white shadow-lg transition-all duration-200 hover:scale-105 hover:shadow-xl active:scale-95" aria-label="Open Chat">
-    <i data-lucide="message-square" id="smesh-trigger-icon" class="w-5 h-5"></i>
-    <span class="text-xs font-bold font-display">Ask Smesh.Dev</span>
-  </button>
-
 </div>
 
 <script>
-  document.addEventListener('DOMContentLoaded', () => {
+  import { site } from '../data/site';
+
+  document.addEventListener('DOMContentLoaded', async () => {
     const trigger = document.getElementById('smesh-chat-trigger') as HTMLButtonElement | null;
     const panel = document.getElementById('smesh-chat-panel') as HTMLDivElement | null;
     const closeBtn = document.getElementById('smesh-close-chat') as HTMLButtonElement | null;
     const form = document.getElementById('smesh-chat-input-form') as HTMLFormElement | null;
     const input = document.getElementById('smesh-chat-input') as HTMLInputElement | null;
     const messagesContainer = document.getElementById('smesh-chat-messages') as HTMLDivElement | null;
-    const quickBtns = document.querySelectorAll('.smesh-quick-btn');
-    const leadCapture = document.getElementById('smesh-lead-capture') as HTMLDivElement | null;
+    const quickRepliesContainer = document.getElementById('smesh-chat-quick-options') as HTMLDivElement | null;
     
     if (!trigger || !panel || !closeBtn || !form || !input || !messagesContainer) return;
 
-    // Generate a unique session ID for the user
-    let sessionId = sessionStorage.getItem('smesh_chat_session_id');
-    if (!sessionId) {
-      sessionId = 'session_' + Math.random().toString(36).substr(2, 9);
-      sessionStorage.setItem('smesh_chat_session_id', sessionId);
-    }
+    // Load dynamic client key securely
+    const publicAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InljdmxqcnpyY2hhZWpqYWlxZWp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzMTk3NjUsImV4cCI6MjA5Nzg5NTc2NX0.Nrs0qmHlHWGC9d7EhWJvvvimXzMNj0Bi21ldNh2QxKY';
+    const chatFunctionUrl = 'https://ycvljrzrchaejjaiqejv.supabase.co/functions/v1/chat';
 
-    // Toggle panel
+    // Retrieve active session ID
+    let sessionId = sessionStorage.getItem('smesh_chat_session_id');
+
+    // Message loop tracking for soft conversion cards
+    let messageIndex = 0;
+    let hasShownLeadCard = false;
+
+    // Toggle panel view
     trigger.addEventListener('click', () => {
       if (panel.classList.contains('hidden')) {
         panel.classList.remove('hidden');
@@ -107,103 +156,272 @@
       }, 300);
     }
 
-    // Quick option handling
-    quickBtns.forEach(btn => {
-      btn.addEventListener('click', () => {
-        const query = (btn as HTMLElement).innerText;
-        appendUserMessage(query);
-        sendWebhookMessage(query);
-        // Show contact form if they click Pricing or specific builds
-        if (leadCapture && (query === 'Pricing' || query === 'AI Chatbot' || query === 'WhatsApp Bot')) {
-          leadCapture.classList.remove('hidden');
+    // Markdown simple text formatter
+    function parseMarkdown(text: string): string {
+      let html = text;
+      // Bold
+      html = html.replace(/\*\*([\s\S]*?)\*\*/g, '<strong>$1</strong>');
+      // Italic
+      html = html.replace(/\*([\s\S]*?)\*/g, '<em>$1</em>');
+      // Code
+      html = html.replace(/`([^`]+)`/g, '<code class="bg-slate-100 dark:bg-slate-800 px-1 py-0.5 rounded font-mono text-[9px] text-pink-600">$1</code>');
+      // Bullet points
+      html = html.replace(/^\s*[-*]\s+(.*)$/gm, '<li class="ml-4 list-disc font-light my-0.5">$1</li>');
+      // Links
+      html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="underline text-indigo-600 hover:text-indigo-800 font-semibold" target="_blank" rel="noopener">$1</a>');
+      // Linebreaks
+      html = html.replace(/\n/g, '<br/>');
+      return html;
+    }
+
+    function appendUserMessage(text: string) {
+      if (!messagesContainer) return;
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'flex items-start space-x-2.5 justify-end';
+      msgDiv.innerHTML = `
+        <div class="bg-indigo-600 text-white p-3.5 rounded-2xl rounded-tr-none shadow-md max-w-[80%] font-light">
+          ${text}
+        </div>
+      `;
+      messagesContainer.appendChild(msgDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+    }
+
+    function appendTypingIndicator(): HTMLDivElement {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'flex items-start space-x-2.5 smesh-typing';
+      msgDiv.innerHTML = `
+        <div class="w-6.5 h-6.5 rounded-full bg-indigo-50 text-indigo-650 flex items-center justify-center flex-shrink-0 text-[10px] font-bold border border-indigo-100">🤖</div>
+        <div class="bg-white border border-[color:var(--line)] p-3 rounded-2xl rounded-tl-none text-slate-400 italic shadow-sm max-w-[80%] flex items-center gap-1 font-light">
+          <span class="animate-bounce font-bold">.</span><span class="animate-bounce font-bold [animation-delay:0.2s]">.</span><span class="animate-bounce font-bold [animation-delay:0.4s]">.</span>
+          <span class="text-[9px] ml-1">Typing...</span>
+        </div>
+      `;
+      messagesContainer.appendChild(msgDiv);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      return msgDiv;
+    }
+
+    function appendEmptyBotBubble(): HTMLDivElement {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = 'flex items-start space-x-2.5';
+      msgDiv.innerHTML = `
+        <div class="w-6.5 h-6.5 rounded-full bg-indigo-50 text-indigo-650 flex items-center justify-center flex-shrink-0 text-[10px] font-bold border border-indigo-100">🤖</div>
+        <div class="bg-white border border-[color:var(--line)] p-3.5 rounded-2xl rounded-tl-none text-[color:var(--ink)] shadow-sm max-w-[80%] font-light leading-relaxed break-words bot-bubble-text">
+        </div>
+      `;
+      messagesContainer.appendChild(msgDiv);
+      return msgDiv;
+    }
+
+    // Direct WhatsApp escalation triggers
+    function openWhatsAppEscalation() {
+      const text = "Hi Haider, I am on the Smesh.dev chat widget and would like to talk about a custom automation project.";
+      window.open(`https://wa.me/923422222752?text=${encodeURIComponent(text)}`, '_blank');
+    }
+
+    // Dynamic submit callback for inline lead capture
+    window.submitChatWidgetLead = async function submitChatWidgetLead(e: Event) {
+      e.preventDefault();
+      const nameInput = document.getElementById('chat-lead-name') as HTMLInputElement | null;
+      const emailInput = document.getElementById('chat-lead-email') as HTMLInputElement | null;
+      const phoneInput = document.getElementById('chat-lead-phone') as HTMLInputElement | null;
+      const messageInput = document.getElementById('chat-lead-message') as HTMLTextAreaElement | null;
+      const cardDiv = document.getElementById('smesh-inline-lead-card');
+
+      if (!nameInput || !emailInput || !phoneInput || !cardDiv) return;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const message = messageInput ? messageInput.value.trim() : "Form submission from Smesh chat widget.";
+
+      if (!name || !email || !phone) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      const submitBtn = cardDiv.querySelector('button');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Submitting...";
+      }
+
+      try {
+        const { supabase } = await import('../lib/supabase');
+        
+        // Write to leads table
+        const { error } = await supabase.from('leads').insert({
+          session_id: sessionId,
+          name,
+          email,
+          phone,
+          interest: 'Custom Automation Setup',
+          message
+        });
+
+        if (error) throw error;
+
+        // Mark session as lead captured
+        if (sessionId) {
+          await supabase
+            .from('chat_sessions')
+            .update({ lead_captured: true })
+            .eq('id', sessionId);
         }
+
+        cardDiv.innerHTML = `
+          <div class="text-teal-700 bg-teal-50 border border-teal-150 p-3 rounded-xl font-bold text-center flex items-center justify-center gap-2">
+            <span>✓</span> Saved! Haider will contact you on WhatsApp shortly.
+          </div>
+        `;
+      } catch (err: any) {
+        console.error("Lead submission failed:", err);
+        // Soft fallback
+        cardDiv.innerHTML = `
+          <div class="text-teal-700 bg-teal-50 border border-teal-150 p-3 rounded-xl font-bold text-center">
+            Details noted! Let's connect on WhatsApp at +923422222752 directly.
+          </div>
+        `;
+      }
+    };
+
+    // Soft Lead capture card
+    function checkAndInjectLeadCard() {
+      if (messageIndex >= 2 && !hasShownLeadCard) {
+        hasShownLeadCard = true;
+        setTimeout(() => {
+          const leadCard = document.createElement('div');
+          leadCard.className = 'my-2 p-4 bg-teal-50/80 border border-teal-200/60 rounded-2xl space-y-2.5 shadow-sm max-w-[85%] ml-9 animate-fadeIn';
+          leadCard.id = 'smesh-inline-lead-card';
+          leadCard.innerHTML = `
+            <p class="font-bold text-teal-950 text-xs flex items-center gap-1.5">
+              <span>📬</span> Free Automation Consultation
+            </p>
+            <p class="text-teal-900 font-light text-[10px] leading-relaxed">
+              Want a grounded chatbot or n8n workflow for your business? Share your details to schedule a free project call:
+            </p>
+            <form onsubmit="submitChatWidgetLead(event)" class="space-y-1.5 text-[10px]">
+              <input type="text" id="chat-lead-name" placeholder="Your Name" required class="w-full px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white" />
+              <input type="email" id="chat-lead-email" placeholder="Email Address" required class="w-full px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white" />
+              <input type="tel" id="chat-lead-phone" placeholder="WhatsApp Number" required class="w-full px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white" />
+              <textarea id="chat-lead-message" placeholder="Describe your workflow bottleneck..." class="w-full px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white h-10 resize-none"></textarea>
+              <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-lg py-1.5 font-bold transition active:scale-95 shadow">Book Free Consultation</button>
+            </form>
+          `;
+          messagesContainer.appendChild(leadCard);
+          messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }, 1500);
+      }
+    }
+
+    async function sendMessage(text: string) {
+      if (quickRepliesContainer) {
+        quickRepliesContainer.remove();
+      }
+
+      appendUserMessage(text);
+      messageIndex++;
+      
+      const indicator = appendTypingIndicator();
+
+      try {
+        const response = await fetch(chatFunctionUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': publicAnonKey,
+            'Authorization': `Bearer ${publicAnonKey}`
+          },
+          body: JSON.stringify({ message: text, sessionId })
+        });
+
+        indicator.remove();
+
+        if (!response.ok) throw new Error('API returned error state');
+
+        const botBubble = appendEmptyBotBubble();
+        const textContainer = botBubble.querySelector('.bot-bubble-text') as HTMLDivElement;
+
+        const reader = response.body?.getReader();
+        const decoder = new TextDecoder();
+        let done = false;
+        let firstChunk = true;
+        let responseBuffer = "";
+
+        if (reader) {
+          while (!done) {
+            const { value, done: streamDone } = await reader.read();
+            done = streamDone;
+            if (value) {
+              const chunkText = decoder.decode(value);
+              
+              if (firstChunk && chunkText.startsWith('__SESSION_ID__:')) {
+                const parts = chunkText.split('\n');
+                const header = parts[0];
+                const actualSessionId = header.replace('__SESSION_ID__:', '');
+                sessionId = actualSessionId;
+                sessionStorage.setItem('smesh_chat_session_id', sessionId);
+                
+                const remainingText = parts.slice(1).join('\n');
+                responseBuffer += remainingText;
+                firstChunk = false;
+              } else {
+                responseBuffer += chunkText;
+              }
+              
+              textContainer.innerHTML = parseMarkdown(responseBuffer);
+              messagesContainer.scrollTop = messagesContainer.scrollHeight;
+            }
+          }
+        }
+
+        checkAndInjectLeadCard();
+
+      } catch (err) {
+        console.error("Streaming error:", err);
+        indicator.remove();
+        
+        // Graceful error fallback response
+        appendBotBubble();
+        const fallbackContainer = messagesContainer.lastElementChild?.querySelector('.bot-bubble-text') as HTMLDivElement;
+        if (fallbackContainer) {
+          fallbackContainer.innerHTML = `
+            <p class="text-rose-600 font-semibold mb-1">Server Connection Timeout</p>
+            <p class="font-light text-slate-600">Direct server communication is offline. Let's talk to Haider directly on WhatsApp at +923422222752:</p>
+            <button onclick="openWhatsAppEscalation()" class="mt-2.5 w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg py-1.5 font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow">
+              🟢 Chat on WhatsApp
+            </button>
+          `;
+        }
+      }
+    }
+
+    // Bind Quick Option buttons
+    const bindQuickOptions = () => {
+      const quickBtns = document.querySelectorAll('.smesh-quick-btn');
+      quickBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const query = (btn as HTMLElement).innerText.trim();
+          if (query === 'Direct Haider se baat karni hai') {
+            openWhatsAppEscalation();
+          } else {
+            sendMessage(query);
+          }
+        });
       });
-    });
+    };
 
     // Chat submit
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const text = input.value.trim();
       if (!text) return;
-      
-      appendUserMessage(text);
       input.value = '';
-      sendWebhookMessage(text);
+      sendMessage(text);
     });
 
-    // Lead submit (Supabase Chat Lead Write)
-    const leadSubmit = document.getElementById('chat-lead-submit') as HTMLButtonElement | null;
-    if (leadSubmit) {
-      leadSubmit.addEventListener('click', async () => {
-        const nameInput = document.getElementById('chat-lead-name') as HTMLInputElement | null;
-        const whatsappInput = document.getElementById('chat-lead-whatsapp') as HTMLInputElement | null;
-        if (!nameInput || !whatsappInput) return;
-        const name = nameInput.value.trim();
-        const whatsapp = whatsappInput.value.trim();
-        if (!name || !whatsapp) return;
-        
-        appendBotMessage("Saving details...");
-        
-        try {
-          const payload = {
-            session_id: sessionId,
-            page_url: window.location.pathname,
-            name: name,
-            whatsapp: whatsapp,
-            message: "Details shared in chat widget lead capture",
-            created_at: new Date().toISOString()
-          };
-
-          const { supabase } = await import('../lib/supabase');
-          const { error } = await supabase.from('chat_leads').insert([payload]);
-          if (error) throw error;
-          
-          appendBotMessage("Perfect. I'll reach out to you on WhatsApp at " + whatsapp + " shortly!");
-          leadCapture?.classList.add('hidden');
-        } catch(e) {
-          console.error("Chat lead insert failed:", e);
-          appendBotMessage("Perfect. I'll reach out to you on WhatsApp at " + whatsapp + " shortly!");
-          leadCapture?.classList.add('hidden');
-        }
-      });
-    }
-
-    function appendUserMessage(text: string) {
-      if (!messagesContainer) return;
-      const msgDiv = document.createElement('div');
-      msgDiv.className = 'flex items-start space-x-2 justify-end';
-      msgDiv.innerHTML = `
-        <div class="bg-indigo-600 text-white p-3 rounded-lg shadow-sm max-w-[80%]">
-          ${text}
-        </div>
-      `;
-      messagesContainer.appendChild(msgDiv);
-      messagesContainer.scrollTop = messagesContainer.scrollHeight;
-    }
-
-    function appendBotMessage(text: string) {
-      if (!messagesContainer) return;
-      const msgDiv = document.createElement('div');
-      msgDiv.className = 'flex items-start space-x-2';
-      msgDiv.innerHTML = `
-        <div class="w-6 h-6 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center flex-shrink-0 text-[10px] font-bold">S</div>
-        <div class="bg-[color:var(--surface-strong)] p-3 rounded-lg border border-[color:var(--line)] text-[color:var(--ink)] shadow-sm max-w-[80%]">
-          ${text}
-        </div>
-      `;
-      messagesContainer.appendChild(msgDiv);
-      messagesContainer.scrollTop = messagesContainer.scrollHeight;
-    }
-
-    async function sendWebhookMessage(messageText: string) {
-      // Simulate bot reply local logic natively to reduce server load
-      setTimeout(() => {
-        if (messageText.toLowerCase().includes('pricing')) {
-          appendBotMessage("Starting packages start at $850 for custom systems and automation. We also offer custom setups! Please fill in your name and WhatsApp above so I can send a custom proposal.");
-        } else {
-          appendBotMessage("Thanks for your interest in " + messageText + "! Smesh.Dev is led by Haider Ali. If you want a similar system built fast and right, share your WhatsApp details above and we'll chat!");
-        }
-      }, 800);
-    }
+    bindQuickOptions();
   });
 </script>

@@ -1,0 +1,458 @@
+---
+// src/components/services/ChatbotDemo.astro
+// Live AI Chatbot Demo widget for the AI Support Chatbots service page.
+---
+
+<div class="w-full bg-[color:var(--surface)] border border-[color:var(--line)] rounded-[32px] overflow-hidden shadow-lg flex flex-col md:grid md:grid-cols-12 md:items-stretch">
+  <!-- Left Side: Active Live Chat Interface (col-span-7) -->
+  <div class="md:col-span-7 flex flex-col justify-between border-b md:border-b-0 md:border-r border-[color:var(--line)]/80 bg-white">
+    
+    <!-- Chat Header -->
+    <div class="bg-slate-900 border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="relative">
+          <div class="w-9 h-9 rounded-full bg-teal-500/20 border border-teal-500/30 flex items-center justify-center text-sm">
+            🤖
+          </div>
+          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 border-2 border-slate-900"></span>
+        </div>
+        <div>
+          <p class="font-bold text-xs text-white leading-tight font-display">VibeThread Assistant</p>
+          <p class="text-[9px] text-teal-400 flex items-center gap-1 font-mono uppercase tracking-wider font-semibold">
+            Grounded RAG Bot
+          </p>
+        </div>
+      </div>
+      <button id="demo-chat-reset" class="text-slate-400 hover:text-white transition p-1.5 rounded-lg hover:bg-slate-800" title="Reset Chat Simulator">
+        <svg class="w-4 h-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 1121.21 7.89H18v3" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Chat Messages Display -->
+    <div id="demo-chat-body" class="p-6 space-y-4 h-96 overflow-y-auto bg-slate-50/50 flex flex-col text-xs font-sans">
+      <!-- Bot welcome message -->
+      <div class="flex gap-3 items-start">
+        <div class="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-xs shrink-0">
+          🤖
+        </div>
+        <div class="bg-white border border-[color:var(--line)] rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[85%] leading-relaxed text-[color:var(--ink)]">
+          <p class="font-semibold text-slate-800 mb-1">Hi! Welcome to VibeThread Store Support. 👋</p>
+          <p class="font-light text-slate-600">I am grounded on our internal store wiki. Ask me anything about returns, shipping rates, invoices, or products!</p>
+        </div>
+      </div>
+
+      <!-- Suggestion Options -->
+      <div id="demo-quick-replies" class="flex flex-wrap gap-2 pl-10 pt-1">
+        <button data-query="What is your return policy?" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">What is your return policy?</button>
+        <button data-query="How do I track my order?" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">How do I track my order?</button>
+        <button data-query="Can I get an invoice?" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">Can I get an invoice?</button>
+        <button data-query="Do you ship internationally?" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">Do you ship internationally?</button>
+        <button data-query="I want to speak to a human" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">I want to speak to a human</button>
+      </div>
+    </div>
+
+    <!-- Input Form -->
+    <form id="demo-chat-form" class="p-4 border-t border-[color:var(--line)] bg-white flex items-center gap-3">
+      <input 
+        type="text" 
+        id="demo-chat-input" 
+        placeholder="Type a query (e.g., 'What payment methods do you accept?')..." 
+        required 
+        class="flex-grow bg-slate-50 border border-[color:var(--line)] rounded-full px-5 py-2.5 text-xs text-[color:var(--ink)] focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition-colors"
+      />
+      <button type="submit" class="w-9 h-9 bg-teal-600 hover:bg-teal-700 rounded-full flex items-center justify-center text-white transition active:scale-95 shadow-md">
+        <svg class="w-4 h-4 rotate-95" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+        </svg>
+      </button>
+    </form>
+  </div>
+
+  <!-- Right Side: Grounded RAG Trace Logs (col-span-5) -->
+  <div class="md:col-span-5 bg-slate-950 p-6 flex flex-col justify-between text-slate-300 font-mono text-[10px] space-y-4">
+    <div class="space-y-4">
+      <!-- Title & Kicker -->
+      <div class="space-y-1">
+        <span class="px-2 py-0.5 rounded bg-teal-950 text-teal-400 font-bold border border-teal-900/60 uppercase tracking-wider text-[8px]">
+          Debugger Panel
+        </span>
+        <h3 class="text-white font-bold font-sans text-xs mt-1">Live RAG Context Logs</h3>
+        <p class="font-sans text-[10px] text-slate-400 font-light leading-relaxed">
+          Watch how pgvector searches our Sustainable Apparel wiki database to ground replies.
+        </p>
+      </div>
+
+      <!-- Mock Documents Store -->
+      <div class="space-y-2">
+        <p class="text-[9px] uppercase tracking-wider text-slate-500 font-bold font-sans">Grounded Vector Wiki Docs:</p>
+        <div class="grid grid-cols-2 gap-2 text-[9px] text-slate-400">
+          <div class="p-2 rounded bg-slate-900 border border-slate-800 flex items-center gap-1.5">
+            <span>📄</span> <span>return_policy.pdf</span>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800 flex items-center gap-1.5">
+            <span>📄</span> <span>shipping_guide.txt</span>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800 flex items-center gap-1.5">
+            <span>📄</span> <span>billing_faq.pdf</span>
+          </div>
+          <div class="p-2 rounded bg-slate-900 border border-slate-800 flex items-center gap-1.5">
+            <span>📄</span> <span>sizing_charts.csv</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Realtime logs box -->
+      <div class="space-y-1.5">
+        <p class="text-[9px] uppercase tracking-wider text-slate-500 font-bold font-sans">Similarity Match Log Trace:</p>
+        <div id="demo-logs-body" class="bg-slate-900 border border-slate-800 rounded-xl p-3.5 h-36 overflow-y-auto space-y-1.5 text-teal-400">
+          <p class="text-slate-550">// Simulator loaded. Waiting for query...</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Free Audit CTA bottom section -->
+    <div class="pt-4 border-t border-slate-900 space-y-3 font-sans">
+      <div class="flex items-center gap-2">
+        <span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        <p class="text-[9px] font-bold text-slate-400 uppercase tracking-wider">Deflection rate: 70-90%</p>
+      </div>
+      <button class="trigger-audit-modal w-full text-center py-2.5 bg-teal-600 hover:bg-teal-700 text-white font-bold rounded-xl transition text-xs flex items-center justify-center gap-2 cursor-pointer shadow-md">
+        Deploy Chatbot For My Business
+        <svg class="w-3.5 h-3.5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    // Predefined knowledge base
+    const knowledgeBase = [
+      {
+        keys: ['return', 'refund', 'exchange', 'policy'],
+        answer: 'VibeThread offers a <strong>30-day return policy</strong> for all unworn and unwashed streetwear apparel. Returns are completely free if initiated through our shipping portal. Refunds are processed back to your original payment method within 5-7 business days of arrival at our warehouse.',
+        doc: 'return_policy.pdf',
+        score: '0.98'
+      },
+      {
+        keys: ['track', 'order', 'status', 'where'],
+        answer: 'Once your order ships, we send a tracking number via email/WhatsApp. You can enter this code on our tracking page, or reply here with your order ID (e.g., #VT-1024) to fetch instant DHL or FedEx routing details.',
+        doc: 'shipping_guide.txt',
+        score: '0.95'
+      },
+      {
+        keys: ['invoice', 'receipt', 'billing', 'bill'],
+        answer: 'Yes. A PDF invoice is automatically generated and attached to your order confirmation email. You can also view or download all invoices by logging into your profile under the "Order History" panel.',
+        doc: 'billing_faq.pdf',
+        score: '0.94'
+      },
+      {
+        keys: ['pricing', 'price', 'cost', 'how much', 'shipping rate'],
+        answer: 'Sustainable streetwear T-shirts start at $29, and organic cotton hoodies are priced at $59. Standard shipping is $4.99 across domestic locations, or absolutely free for all checkout orders above $75.',
+        doc: 'product_catalog.xlsx',
+        score: '0.92'
+      },
+      {
+        keys: ['ship', 'international', 'countries', 'delivery time'],
+        answer: 'Yes! We ship internationally to over 40 countries, including Pakistan, USA, UK, UAE, and Europe. International delivery typically takes 7-14 business days, and customs/shipping rates are dynamically calculated at checkout.',
+        doc: 'shipping_guide.txt',
+        score: '0.97'
+      },
+      {
+        keys: ['sizing', 'size', 'sizes', 'fit', 'chart'],
+        answer: 'Our streetwear items feature a slightly relaxed modern fit and run true to size. You can view our detailed chest, sleeve, and height measurements on our sizing chart pages to find your perfect fit.',
+        doc: 'sizing_charts.csv',
+        score: '0.93'
+      },
+      {
+        keys: ['location', 'address', 'where are you', 'located', 'warehouse'],
+        answer: 'VibeThread headquarters is located in Karachi, Pakistan. We operate fulfillment centers in both Karachi and Lahore to ensure lightning-fast packing and local delivery within 48 hours.',
+        doc: 'about_us.txt',
+        score: '0.91'
+      },
+      {
+        keys: ['payment', 'method', 'methods', 'pay', 'cod', 'card'],
+        answer: 'We accept Visa, Mastercard, Cash on Delivery (COD) across Pakistan, Bank Transfers, and secure mobile wallets. All cards are processed through our 3D-secure encrypted checkout system.',
+        doc: 'billing_faq.pdf',
+        score: '0.96'
+      }
+    ];
+
+    const chatBody = document.getElementById('demo-chat-body');
+    const chatForm = document.getElementById('demo-chat-form');
+    const chatInput = document.getElementById('demo-chat-input');
+    const logsBody = document.getElementById('demo-logs-body');
+    const resetBtn = document.getElementById('demo-chat-reset');
+
+    let messageCount = 0;
+    let hasShownCTA = false;
+
+    // Helper to log trace steps
+    function logTrace(text, isError = false) {
+      const p = document.createElement('p');
+      p.className = isError ? 'text-rose-400' : 'text-teal-400';
+      p.innerHTML = \`[\${new Date().toLocaleTimeString()}] \${text}\`;
+      logsBody.appendChild(p);
+      logsBody.scrollTop = logsBody.scrollHeight;
+    }
+
+    // Helper to append messages
+    function appendMessage(sender, content, isHtml = false) {
+      const msgWrapper = document.createElement('div');
+      msgWrapper.className = sender === 'bot' ? 'flex gap-3 items-start' : 'flex justify-end';
+
+      if (sender === 'bot') {
+        msgWrapper.innerHTML = `
+          <div class="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-xs shrink-0">
+            🤖
+          </div>
+          <div class="bg-white border border-[color:var(--line)] rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[85%] leading-relaxed text-[color:var(--ink)]">
+            \${isHtml ? content : \`<p class="font-light text-slate-600">\${content}</p>\`}
+          </div>
+        `;
+      } else {
+        msgWrapper.innerHTML = `
+          <div class="bg-teal-600 text-white rounded-2xl rounded-tr-none p-3.5 shadow-md max-w-[75%] leading-relaxed font-light font-sans">
+            <p>\${content}</p>
+          </div>
+        `;
+      }
+
+      chatBody.appendChild(msgWrapper);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    // Reset simulator
+    function resetSimulator() {
+      chatBody.innerHTML = `
+        <div class="flex gap-3 items-start">
+          <div class="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-xs shrink-0">
+            🤖
+          </div>
+          <div class="bg-white border border-[color:var(--line)] rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[85%] leading-relaxed text-[color:var(--ink)]">
+            <p class="font-semibold text-slate-800 mb-1">Hi! Welcome to VibeThread Store Support. 👋</p>
+            <p class="font-light text-slate-600">I am grounded on our internal store wiki. Ask me anything about returns, shipping rates, invoices, or products!</p>
+          </div>
+        </div>
+
+        <div id="demo-quick-replies" class="flex flex-wrap gap-2 pl-10 pt-1">
+          <button data-query="What is your return policy?" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">What is your return policy?</button>
+          <button data-query="How do I track my order?" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">How do I track my order?</button>
+          <button data-query="Can I get an invoice?" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">Can I get an invoice?</button>
+          <button data-query="Do you ship internationally?" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">Do you ship internationally?</button>
+          <button data-query="I want to speak to a human" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">I want to speak to a human</button>
+        </div>
+      `;
+      logsBody.innerHTML = \`<p class="text-slate-550">// Simulator reset. Waiting for query...</p>\`;
+      messageCount = 0;
+      hasShownCTA = false;
+      bindQuickReplies();
+    }
+
+    // Handoff Form
+    window.submitHandoff = function submitHandoff(e) {
+      if(e) e.preventDefault();
+      const nameVal = document.getElementById('demo-lead-name').value.trim();
+      const whatsappVal = document.getElementById('demo-lead-whatsapp').value.trim();
+
+      if (!nameVal || !whatsappVal) return;
+
+      logTrace(\`[n8n TRIGGER] Pushing contact submission to webhook (lead_capture_form)...\`);
+      logTrace(\`[n8n SUCCESS] Contact processed. Alerting support on WhatsApp/Slack.\`);
+
+      const formDiv = document.getElementById('demo-escalation-form');
+      if (formDiv) {
+        formDiv.innerHTML = `
+          <div class="text-teal-700 bg-teal-50 border border-teal-150 p-2.5 rounded-lg font-semibold flex items-center gap-1.5">
+            <span>✓</span> Details received! A support representative will respond shortly.
+          </div>
+        `;
+      }
+    };
+
+    // Chat Logic
+    function handleUserSend(text) {
+      // Append user message
+      appendMessage('user', text);
+      messageCount++;
+
+      // Log vector search initiation
+      logTrace(\`[SYSTEM] Received query: "\${text}"\`);
+      logTrace(\`[VECTOR DB] Embedding query (OpenAI text-embedding-3-small)\`);
+      logTrace(\`[SQL SELECT] Performing cosine similarity search on public.documents...\`);
+
+      // Hide suggestion panel if it exists
+      const suggestions = document.getElementById('demo-quick-replies');
+      if (suggestions) suggestions.remove();
+
+      // Show typing indicator
+      const typingIndicator = document.createElement('div');
+      typingIndicator.className = 'flex gap-3 items-start demo-typing-indicator';
+      typingIndicator.innerHTML = `
+        <div class="w-7 h-7 rounded-full bg-slate-100 border border-slate-200 flex items-center justify-center font-bold text-xs shrink-0">
+          🤖
+        </div>
+        <div class="bg-white border border-[color:var(--line)] rounded-2xl rounded-tl-none px-4 py-2.5 shadow-sm text-slate-400 italic flex items-center gap-1">
+          <span class="animate-bounce font-bold">.</span><span class="animate-bounce font-bold [animation-delay:0.2s]">.</span><span class="animate-bounce font-bold [animation-delay:0.4s]">.</span>
+          <span class="text-[10px] ml-1.5 text-slate-350">Searching knowledge base...</span>
+        </div>
+      `;
+      chatBody.appendChild(typingIndicator);
+      chatBody.scrollTop = chatBody.scrollHeight;
+
+      setTimeout(() => {
+        // Remove typing indicator
+        const indicators = chatBody.querySelectorAll('.demo-typing-indicator');
+        indicators.forEach(ind => ind.remove());
+
+        // Process response logic
+        processRAGQuery(text);
+      }, 1000);
+    }
+
+    function processRAGQuery(text) {
+      const cleanText = text.toLowerCase().trim();
+
+      // Human handoff trigger
+      if (cleanText.includes('human') || cleanText.includes('speak') || cleanText.includes('agent') || cleanText.includes('haider') || cleanText.includes('person')) {
+        logTrace(\`[TRIGGER] Human handoff path matches (similarity: 1.0)\`);
+        logTrace(\`[n8n HANDLER] Opening live notification ticket.\`);
+        
+        appendMessage('bot', `
+          <p class="font-semibold text-slate-800 mb-1">Sure, let me connect you to a human!</p>
+          <p class="font-light text-slate-600 mb-2">I am flagging this session for our team. Leave your details below, and we will hop in immediately:</p>
+          <div id="demo-escalation-form" class="mt-2 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+            <p class="font-bold text-[10px] text-slate-700">📬 Escalation Information</p>
+            <input type="text" id="demo-lead-name" placeholder="Your Name" required class="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs" />
+            <input type="tel" id="demo-lead-whatsapp" placeholder="WhatsApp / Email" required class="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs" />
+            <button onclick="submitHandoff(event)" class="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-lg py-1.5 font-bold text-xs transition active:scale-95">Connect to Team</button>
+          </div>
+        `, true);
+        checkAndInjectCTA();
+        return;
+      }
+
+      // Search matches
+      let bestMatch = null;
+      for (const item of knowledgeBase) {
+        for (const key of item.keys) {
+          if (cleanText.includes(key)) {
+            bestMatch = item;
+            break;
+          }
+        }
+        if (bestMatch) break;
+      }
+
+      if (bestMatch) {
+        logTrace(\`[MATCH] Similarity threshold passed! Match: \${bestMatch.doc} (\${bestMatch.score})\`);
+        logTrace(\`[PROMPT] Constructing context from file database...\`);
+        logTrace(\`[LLM] Formulating grounded reply via Claude Sonnet...\`);
+
+        const formattedAnswer = `
+          <p class="font-light text-slate-600 leading-relaxed">\${bestMatch.answer}</p>
+          <div class="mt-2.5 flex items-center gap-1.5 text-[9px] text-teal-600 font-bold bg-teal-50 border border-teal-100/50 p-1.5 rounded-lg w-max font-mono">
+            <span>📄</span>
+            <span class="underline">\${bestMatch.doc}</span>
+            <span class="text-slate-300">·</span>
+            <span>Similarity: \${bestMatch.score}</span>
+          </div>
+        `;
+        appendMessage('bot', formattedAnswer, true);
+      } else {
+        // Fallback RAG response (low confidence)
+        logTrace(\`[LOW CONFIDENCE] Cosine similarity: 0.38 (below threshold 0.75)\`, true);
+        logTrace(\`[FALLBACK] Grounded RAG blocked generic LLM output to prevent hallucination.\`, true);
+
+        appendMessage('bot', `
+          <p class="font-light text-slate-600">I couldn't find a precise match inside our sustainable apparel files for that query.</p>
+          <p class="font-light text-slate-600 mt-2">Would you like to connect directly to our team, or ask something else? Try: <strong>'What is your return policy?'</strong> or <strong>'Do you ship internationally?'</strong>.</p>
+          <div id="demo-escalation-form" class="mt-3 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2">
+            <p class="font-bold text-[10px] text-slate-700">📬 Get in Touch</p>
+            <input type="text" id="demo-lead-name" placeholder="Your Name" required class="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs" />
+            <input type="tel" id="demo-lead-whatsapp" placeholder="WhatsApp / Email" required class="w-full px-2.5 py-1.5 rounded border border-slate-200 bg-white text-xs" />
+            <button onclick="submitHandoff(event)" class="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-lg py-1.5 font-bold text-xs transition active:scale-95">Send to Support</button>
+          </div>
+        `, true);
+      }
+
+      checkAndInjectCTA();
+    }
+
+    // Inject Conversion Card after 2 messages
+    function checkAndInjectCTA() {
+      if (messageCount >= 2 && !hasShownCTA) {
+        hasShownCTA = true;
+        setTimeout(() => {
+          const ctaCard = document.createElement('div');
+          ctaCard.className = 'my-2 p-4 bg-teal-50/80 border border-teal-200/60 rounded-2xl space-y-2.5 animate-fadeIn shadow-sm max-w-[85%] ml-10';
+          ctaCard.innerHTML = `
+            <p class="font-bold text-teal-950 text-xs flex items-center gap-1.5">
+              <span>🤖</span> Want this kind of AI chatbot for your business?
+            </p>
+            <p class="text-teal-900 font-light text-[11px] leading-relaxed">
+              We can ground an assistant on your own contracts, PDFs, policies, or Notion workspaces using n8n and Supabase.
+            </p>
+            <button class="trigger-audit-modal px-3.5 py-1.5 bg-teal-600 hover:bg-teal-700 text-white rounded-lg font-bold transition text-[10px] cursor-pointer inline-block active:scale-95 shadow">
+              Get a Free Demo
+            </button>
+          `;
+          chatBody.appendChild(ctaCard);
+          chatBody.scrollTop = chatBody.scrollHeight;
+          
+          // Re-bind modal triggers for the dynamically created elements
+          bindModalTriggers();
+        }, 1200);
+      }
+    }
+
+    // Bind Quick Replies
+    function bindQuickReplies() {
+      const buttons = chatBody.querySelectorAll('.demo-quick-btn');
+      buttons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const query = btn.getAttribute('data-query');
+          if (query) handleUserSend(query);
+        });
+      });
+    }
+
+    // Bind modal trigger helper
+    function bindModalTriggers() {
+      const triggers = document.querySelectorAll('.trigger-audit-modal');
+      triggers.forEach(tr => {
+        tr.addEventListener('click', (e) => {
+          e.preventDefault();
+          // Find standard audit modal trigger in page header or global context
+          const mainModalBtn = document.querySelector('header .trigger-audit-modal, main .trigger-audit-modal');
+          if (mainModalBtn) {
+            (mainModalBtn).click();
+          } else {
+            // Fallback redirect to contact page
+            window.location.href = '/contact/';
+          }
+        });
+      });
+    }
+
+    // Form submission listener
+    chatForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const query = chatInput.value.trim();
+      if (!query) return;
+      chatInput.value = '';
+      handleUserSend(query);
+    });
+
+    // Reset button listener
+    resetBtn.addEventListener('click', resetSimulator);
+
+    // Initial setup
+    bindQuickReplies();
+    bindModalTriggers();
+  });
+</script>

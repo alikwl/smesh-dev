@@ -3,6 +3,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import MDXComponents from '../../components/MDXComponents.astro';
+import ChatbotDemo from '../../components/services/ChatbotDemo.astro';
 
 export async function getStaticPaths() {
   const services = await getCollection('services');
@@ -13,6 +14,7 @@ export async function getStaticPaths() {
 }
 
 const { service } = Astro.props as { service: CollectionEntry<'services'> };
+const slug = service.id.replace(/\.md$/, '');
 const {
   title,
   hero_icon = 'cpu',
@@ -216,6 +218,22 @@ const faqSchema = faqs.length > 0 ? {
       </div>
     </div>
   </section>
+
+  <!-- Live AI Chatbot Demo Widget (Conditional) -->
+  {slug === 'ai-support-chatbots' && (
+    <section class="site-shell pb-16 md:pb-24 animate-fadeIn" aria-label="Live AI Chatbot Sandbox">
+      <div class="space-y-4 mb-10 text-center">
+        <span class="text-xs font-semibold uppercase tracking-[0.2em] text-[color:var(--accent-strong)] font-sans">
+          Interactive Sandbox
+        </span>
+        <h2 class="text-3xl font-extrabold text-[color:var(--ink)] font-display">Live AI Chatbot Demo</h2>
+        <p class="body-copy max-w-2xl mx-auto text-[color:var(--muted)] font-light font-sans">
+          Test a simulated grounded RAG support chatbot below. Select a quick reply or type your own question to see how it queries the vector database in real-time.
+        </p>
+      </div>
+      <ChatbotDemo />
+    </section>
+  )}
 
   <!-- Section 5: Deep Dive Article Content & FAQ Accordion -->
   <section class="site-shell pb-16 md:pb-24" aria-label="Technical Details">
