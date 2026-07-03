@@ -195,7 +195,7 @@
     function logTrace(text, isError = false) {
       const p = document.createElement('p');
       p.className = isError ? 'text-rose-400' : 'text-teal-400';
-      p.innerHTML = \`[\${new Date().toLocaleTimeString()}] \${text}\`;
+      p.innerHTML = `[${new Date().toLocaleTimeString()}] ${text}`;
       logsBody.appendChild(p);
       logsBody.scrollTop = logsBody.scrollHeight;
     }
@@ -211,7 +211,7 @@
             🤖
           </div>
           <div class="bg-white border border-[color:var(--line)] rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[85%] leading-relaxed text-[color:var(--ink)]">
-            \${isHtml ? content : \`<p class="font-light text-slate-600">\${content}</p>\`}
+            \${isHtml ? content : `<p class="font-light text-slate-600">\${content}</p>`}
           </div>
         `;
       } else {
@@ -247,7 +247,7 @@
           <button data-query="I want to speak to a human" class="demo-quick-btn px-3 py-1.5 bg-white border border-[color:var(--line)] rounded-full text-[11px] font-medium text-slate-700 hover:border-teal-500 hover:text-teal-600 transition active:scale-95">I want to speak to a human</button>
         </div>
       `;
-      logsBody.innerHTML = \`<p class="text-slate-550">// Simulator reset. Waiting for query...</p>\`;
+      logsBody.innerHTML = `<p class="text-slate-550">// Simulator reset. Waiting for query...</p>`;
       messageCount = 0;
       hasShownCTA = false;
       bindQuickReplies();
@@ -261,8 +261,8 @@
 
       if (!nameVal || !whatsappVal) return;
 
-      logTrace(\`[n8n TRIGGER] Pushing contact submission to webhook (lead_capture_form)...\`);
-      logTrace(\`[n8n SUCCESS] Contact processed. Alerting support on WhatsApp/Slack.\`);
+      logTrace(`[n8n TRIGGER] Pushing contact submission to webhook (lead_capture_form)...`);
+      logTrace(`[n8n SUCCESS] Contact processed. Alerting support on WhatsApp/Slack.`);
 
       const formDiv = document.getElementById('demo-escalation-form');
       if (formDiv) {
@@ -281,9 +281,9 @@
       messageCount++;
 
       // Log vector search initiation
-      logTrace(\`[SYSTEM] Received query: "\${text}"\`);
-      logTrace(\`[VECTOR DB] Embedding query (OpenAI text-embedding-3-small)\`);
-      logTrace(\`[SQL SELECT] Performing cosine similarity search on public.documents...\`);
+      logTrace(`[SYSTEM] Received query: "${text}"`);
+      logTrace(`[VECTOR DB] Embedding query (OpenAI text-embedding-3-small)`);
+      logTrace(`[SQL SELECT] Performing cosine similarity search on public.documents...`);
 
       // Hide suggestion panel if it exists
       const suggestions = document.getElementById('demo-quick-replies');
@@ -319,8 +319,8 @@
 
       // Human handoff trigger
       if (cleanText.includes('human') || cleanText.includes('speak') || cleanText.includes('agent') || cleanText.includes('haider') || cleanText.includes('person')) {
-        logTrace(\`[TRIGGER] Human handoff path matches (similarity: 1.0)\`);
-        logTrace(\`[n8n HANDLER] Opening live notification ticket.\`);
+        logTrace(`[TRIGGER] Human handoff path matches (similarity: 1.0)`);
+        logTrace(`[n8n HANDLER] Opening live notification ticket.`);
         
         appendMessage('bot', `
           <p class="font-semibold text-slate-800 mb-1">Sure, let me connect you to a human!</p>
@@ -349,9 +349,9 @@
       }
 
       if (bestMatch) {
-        logTrace(\`[MATCH] Similarity threshold passed! Match: \${bestMatch.doc} (\${bestMatch.score})\`);
-        logTrace(\`[PROMPT] Constructing context from file database...\`);
-        logTrace(\`[LLM] Formulating grounded reply via Claude Sonnet...\`);
+        logTrace(`[MATCH] Similarity threshold passed! Match: ${bestMatch.doc} (${bestMatch.score})`);
+        logTrace(`[PROMPT] Constructing context from file database...`);
+        logTrace(`[LLM] Formulating grounded reply via Claude Sonnet...`);
 
         const formattedAnswer = `
           <p class="font-light text-slate-600 leading-relaxed">\${bestMatch.answer}</p>
@@ -365,8 +365,8 @@
         appendMessage('bot', formattedAnswer, true);
       } else {
         // Fallback RAG response (low confidence)
-        logTrace(\`[LOW CONFIDENCE] Cosine similarity: 0.38 (below threshold 0.75)\`, true);
-        logTrace(\`[FALLBACK] Grounded RAG blocked generic LLM output to prevent hallucination.\`, true);
+        logTrace(`[LOW CONFIDENCE] Cosine similarity: 0.38 (below threshold 0.75)`, true);
+        logTrace(`[FALLBACK] Grounded RAG blocked generic LLM output to prevent hallucination.`, true);
 
         appendMessage('bot', `
           <p class="font-light text-slate-600">I couldn't find a precise match inside our sustainable apparel files for that query.</p>

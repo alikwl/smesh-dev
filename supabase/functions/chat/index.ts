@@ -39,7 +39,11 @@ Deno.serve(async (req) => {
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
     const ai = new GoogleGenAI({ apiKey: geminiApiKey });
 
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     let sessionId = clientSessionId;
+    if (!sessionId || !uuidRegex.test(sessionId)) {
+      sessionId = null;
+    }
     
     // 1. Create session if not exists
     if (!sessionId) {

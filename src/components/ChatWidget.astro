@@ -127,8 +127,11 @@
     const publicAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InljdmxqcnpyY2hhZWpqYWlxZWp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzMTk3NjUsImV4cCI6MjA5Nzg5NTc2NX0.Nrs0qmHlHWGC9d7EhWJvvvimXzMNj0Bi21ldNh2QxKY';
     const chatFunctionUrl = 'https://ycvljrzrchaejjaiqejv.supabase.co/functions/v1/chat';
 
-    // Retrieve active session ID
+    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     let sessionId = sessionStorage.getItem('smesh_chat_session_id');
+    if (!sessionId || !uuidRegex.test(sessionId)) {
+      sessionId = null;
+    }
 
     // Message loop tracking for soft conversion cards
     let messageIndex = 0;
@@ -383,7 +386,7 @@
         indicator.remove();
         
         // Graceful error fallback response
-        appendBotBubble();
+        appendEmptyBotBubble();
         const fallbackContainer = messagesContainer.lastElementChild?.querySelector('.bot-bubble-text') as HTMLDivElement;
         if (fallbackContainer) {
           fallbackContainer.innerHTML = `
