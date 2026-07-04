@@ -21,32 +21,32 @@ async function run() {
   try {
     await fs.mkdir(targetDir, { recursive: true });
     
-    // Fetch resources with external preview images
+    // Fetch resources with external thumbnail images
     const { data: resources, error } = await supabase
       .from('resources')
-      .select('slug, preview_image')
-      .like('preview_image', 'http%');
+      .select('slug, thumbnail_url')
+      .like('thumbnail_url', 'http%');
       
     if (error) {
       throw error;
     }
     
-    console.log(`Found ${resources.length} resources with external preview images.`);
+    console.log(`Found ${resources.length} resources with external thumbnail images.`);
     
     let downloadedCount = 0;
     let failedCount = 0;
     
     for (const resource of resources) {
-      const { slug, preview_image } = resource;
+      const { slug, thumbnail_url } = resource;
       const fileExtension = '.jpg';
       const fileName = `${slug}${fileExtension}`;
       const filePath = path.join(targetDir, fileName);
       const dbPath = `/assets/images/resources/${fileName}`;
       
-      console.log(`Downloading image for ${slug} from ${preview_image}...`);
+      console.log(`Downloading image for ${slug} from ${thumbnail_url}...`);
       
       try {
-        const response = await fetch(preview_image);
+        const response = await fetch(thumbnail_url);
         if (!response.ok) {
           throw new Error(`HTTP status code: ${response.status}`);
         }
@@ -55,10 +55,10 @@ async function run() {
         await fs.writeFile(filePath, buffer);
         console.log(`- Saved image to ${filePath} (${buffer.length} bytes)`);
         
-        // Update preview_image in database
+        // Update thumbnail_url in database
         const { error: updateError } = await supabase
           .from('resources')
-          .update({ preview_image: dbPath })
+          .update({ thumbnail_url: dbPath })
           .eq('slug', slug);
           
         if (updateError) {
