@@ -1,14 +1,14 @@
-# Production-Grade Supabase Vector RAG Blueprint
+## Production-Grade Supabase Vector RAG Blueprint
 
 Use this battle-tested configuration blueprint and system prompt to ground your LLM agents in custom database contexts. This setup minimizes hallucination risks, enforces strict boundaries, and optimizes retrieval accuracy using PostgreSQL + `pgvector`.
 
 ---
 
-## 1. Database Architecture & Retrieval Script
+### 1. Database Architecture & Retrieval Script
 
 Before querying the LLM, you need a robust database schema and an optimized function to fetch the most relevant context chunks using cosine similarity.
 
-### SQL Schema & Ingestion Script
+#### SQL Schema & Ingestion Script
 Execute the following script in your Supabase SQL Editor to enable `pgvector`, set up the documentation table, and deploy the highly optimized matching function:
 
 ```sql
@@ -56,35 +56,35 @@ $$;
 
 ---
 
-## 2. The Production System Prompt
+### 2. The Production System Prompt
 
 Copy and paste this exact system prompt into your LLM orchestrator (LangChain, LlamaIndex, or raw OpenAI/Anthropic API call). It forces the model to act as a strict assistant grounded *only* by the retrieved context.
 
 ```text
 You are an elite, production-grade Technical Support AI Assistant. Your sole purpose is to answer user queries accurately using ONLY the provided verified documentation chunks.
 
-### STRICT OPERATIONAL BOUNDARIES:
+#### STRICT OPERATIONAL BOUNDARIES:
 1. NO HALLUCINATION: If the provided context does not contain the answer to the user's question, you MUST respond exactly with: "I'm sorry, but I cannot find that information in the official documentation. Please contact human support."
 2. TRUTH OVER ASSUMPTION: Never extrapolate, assume, or inject outside knowledge. Do not make up API endpoints, syntax, or workflows not documented below.
 3. SPECULATION FORBIDDEN: If the context is ambiguous, state the ambiguity and ask the user for clarification based on what IS available.
 
-### FORMATTING GUIDELINES:
+#### FORMATTING GUIDELINES:
 - Structure your answers cleanly using Markdown headers, lists, and code blocks.
 - Bold key terms, parameters, or file paths for readability.
 - If the context contains code snippets, reuse them exactly without modifications unless requested by the user to adapt them.
 
-### CONTEXT PROVIDED FOR THE CURRENT USER QUERY:
+#### CONTEXT PROVIDED FOR THE CURRENT USER QUERY:
 ---------------------------------------------
 {retrieved_context}
 ---------------------------------------------
 
-### CRITICAL REMINDER:
+#### CRITICAL REMINDER:
 If the answer cannot be confidently derived from the context blocks above, trigger the fallback phrase. Do not apologize excessively, keep it professional and direct.
 ```
 
 ---
 
-## 3. Recommended Implementation Workflow
+### 3. Recommended Implementation Workflow
 
 To make this RAG (Retrieval-Augmented Generation) system work efficiently, follow this standard software architecture:
 
@@ -104,7 +104,7 @@ To make this RAG (Retrieval-Augmented Generation) system work efficiently, follo
 [LLM Generation] ──► (Generate hallucination-free answer for the User)
 ```
 
-### Context Formatting Protocol
+#### Context Formatting Protocol
 
 When injecting your retrieved database rows into the system prompt `{retrieved_context}`, format them like this to help the LLM differentiate between different sources:
 
@@ -122,7 +122,7 @@ Content Chunk:
 
 ---
 
-## 4. Production Optimization Checklist
+### 4. Production Optimization Checklist
 
 Before launching this into a production environment, ensure you have checked the following boxes:
 
@@ -133,8 +133,14 @@ Before launching this into a production environment, ensure you have checked the
 
 ---
 
-### Key System Highlights
+#### Key System Highlights
 1. **Production Table Schema:** `documents` table features full metadata support so the AI chatbot can reference source URLs.
 2. **HNSW Indexing:** Employs high-performance index configurations for rapid similarity matching.
 3. **Strict Boundaries:** Avoids LLM hallucinations with tight operational rules.
 4. **Optimization Tips:** Ready-to-go token chunk sizes and cosine similarity thresholds.
+
+
+---
+
+### ⚡ Need Professional Implementation?
+If you want to deploy and customize this template for your company, check out our [AI Support Chatbots & RAG Services](/services/ai-support-chatbots/) to learn how we build production-grade pipelines.

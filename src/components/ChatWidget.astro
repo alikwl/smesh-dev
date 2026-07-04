@@ -64,7 +64,7 @@
         <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">What services do you offer?</button>
         <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">How much does a setup cost?</button>
         <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">Tell me about WhatsApp Bots</button>
-        <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">Direct Haider se baat karni hai</button>
+        <button class="smesh-quick-btn px-3 py-1.5 rounded-full bg-white border border-[color:var(--line)] text-slate-700 hover:border-teal-500 hover:text-teal-600 transition-colors font-medium text-[10px] active:scale-95">Talk directly to Haider</button>
       </div>
     </div>
 
@@ -80,7 +80,7 @@
           <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
           <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
         </span>
-        Direct Haider se baat karni hai? (WhatsApp)
+        Talk directly to Haider (WhatsApp)
       </a>
     </div>
 
@@ -112,6 +112,14 @@
 <script>
   import { site } from '../data/site';
 
+  declare global {
+    interface Window {
+      submitChatWidgetLead: (e: Event) => Promise<void>;
+      submitCustomChatWidgetLead: (e: Event) => Promise<void>;
+      openWhatsAppEscalation: () => void;
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     const trigger = document.getElementById('smesh-chat-trigger') as HTMLButtonElement | null;
     const panel = document.getElementById('smesh-chat-panel') as HTMLDivElement | null;
@@ -123,19 +131,69 @@
     
     if (!trigger || !panel || !closeBtn || !form || !input || !messagesContainer) return;
 
-    // Load dynamic client key securely
-    const publicAnonKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InljdmxqcnpyY2hhZWpqYWlxZWp2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODIzMTk3NjUsImV4cCI6MjA5Nzg5NTc2NX0.Nrs0qmHlHWGC9d7EhWJvvvimXzMNj0Bi21ldNh2QxKY';
-    const chatFunctionUrl = 'https://ycvljrzrchaejjaiqejv.supabase.co/functions/v1/chat';
-
-    const uuidRegex = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     let sessionId = sessionStorage.getItem('smesh_chat_session_id');
-    if (!sessionId || !uuidRegex.test(sessionId)) {
-      sessionId = null;
+    if (!sessionId) {
+      sessionId = crypto.randomUUID();
+      sessionStorage.setItem('smesh_chat_session_id', sessionId);
     }
 
     // Message loop tracking for soft conversion cards
     let messageIndex = 0;
     let hasShownLeadCard = false;
+
+    // Pre-saved answers for local/guided response
+    const SAVED_ANSWERS: Record<string, string> = {
+      services: `At **Smesh.dev**, we design and implement custom digital infrastructure:
+
+- **Custom n8n Workflow Automation**: Lead routing, email responders, reporting pipelines.
+- **Grounded AI Chatbots (RAG)**: Customer support bots trained on your data with human-handoff rules.
+- **WhatsApp Business Automation**: Auto-order intake, product catalogs, customer service systems.
+- **Business Websites, Dashboards & SaaS MVPs**: High-speed Astro pages, operational dashboards, database frontends.
+
+All services include **100% codebase ownership** and **30-day post-launch support**.`,
+      
+      cost: `Our pricing is transparent and based on fixed-price project milestones:
+
+- **Standard Workflows (n8n)**: Starting $500–$1,200 (5-10 days delivery)
+- **AI Chatbots / WhatsApp Engines**: Starting $800–$3,550 (2-4 weeks delivery)
+- **Custom Web Apps / SaaS MVPs**: Starting $850–$4,500 (3-5 weeks delivery)
+
+We provide free, zero-commitment scoping audits before booking.`,
+      
+      whatsapp: `Our WhatsApp automation connects the official WhatsApp Cloud API directly to your Supabase or SQL database via n8n.
+
+Key features include:
+- **Interactive catalogs**: Customers browse collections and add items to their cart directly in WhatsApp.
+- **Instant checkouts**: Automated checkout forms, invoicing, and payment links.
+- **Automated confirmation**: Real-time delivery and shipping status notifications.
+- **Database sync**: Auto-update stock levels and customer database records.`
+    };
+
+    function getSavedResponse(text: string): { response: string; showLeadForm: boolean } {
+      const query = text.toLowerCase().trim();
+      
+      if (query.includes('service') || query.includes('offer') || query.includes('what do you do')) {
+        return { response: SAVED_ANSWERS.services, showLeadForm: false };
+      }
+      if (query.includes('cost') || query.includes('price') || query.includes('pricing') || query.includes('rate') || query.includes('how much')) {
+        return { response: SAVED_ANSWERS.cost, showLeadForm: false };
+      }
+      if (query.includes('whatsapp') || query.includes('wa.me') || query.includes('bot') || query.includes('catalog')) {
+        return { response: SAVED_ANSWERS.whatsapp, showLeadForm: false };
+      }
+      if (query.includes('haider') || query.includes('talk') || query.includes('contact') || query.includes('human') || query.includes('call') || query.includes('audit') || query.includes('direct')) {
+        return { 
+          response: `I'd love to help connect you directly with Haider! Please fill out the brief form below to schedule a free project call:`, 
+          showLeadForm: true 
+        };
+      }
+      
+      // Default fallback
+      return {
+        response: `I've noted your question. Since I'm currently running in guided support mode, please submit your contact details below so Haider can get back to you directly:`,
+        showLeadForm: true
+      };
+    }
 
     // Toggle panel view
     trigger.addEventListener('click', () => {
@@ -218,10 +276,10 @@
     }
 
     // Direct WhatsApp escalation triggers
-    function openWhatsAppEscalation() {
+    window.openWhatsAppEscalation = function openWhatsAppEscalation() {
       const text = "Hi Haider, I am on the Smesh.dev chat widget and would like to talk about a custom automation project.";
       window.open(`https://wa.me/923422222752?text=${encodeURIComponent(text)}`, '_blank');
-    }
+    };
 
     // Dynamic submit callback for inline lead capture
     window.submitChatWidgetLead = async function submitChatWidgetLead(e: Event) {
@@ -265,14 +323,6 @@
 
         if (error) throw error;
 
-        // Mark session as lead captured
-        if (sessionId) {
-          await supabase
-            .from('chat_sessions')
-            .update({ lead_captured: true })
-            .eq('id', sessionId);
-        }
-
         cardDiv.innerHTML = `
           <div class="text-teal-700 bg-teal-50 border border-teal-150 p-3 rounded-xl font-bold text-center flex items-center justify-center gap-2">
             <span>✓</span> Saved! Haider will contact you on WhatsApp shortly.
@@ -280,10 +330,66 @@
         `;
       } catch (err: any) {
         console.error("Lead submission failed:", err);
-        // Soft fallback
         cardDiv.innerHTML = `
           <div class="text-teal-700 bg-teal-50 border border-teal-150 p-3 rounded-xl font-bold text-center">
             Details noted! Let's connect on WhatsApp at +923422222752 directly.
+          </div>
+        `;
+      }
+    };
+
+    // Custom lead form submit callback
+    window.submitCustomChatWidgetLead = async function submitCustomChatWidgetLead(e: Event) {
+      e.preventDefault();
+      const nameInput = document.getElementById('custom-lead-name') as HTMLInputElement | null;
+      const emailInput = document.getElementById('custom-lead-email') as HTMLInputElement | null;
+      const phoneInput = document.getElementById('custom-lead-phone') as HTMLInputElement | null;
+      const messageInput = document.getElementById('custom-lead-message') as HTMLTextAreaElement | null;
+      const cardDiv = document.getElementById('smesh-custom-lead-card');
+
+      if (!nameInput || !emailInput || !phoneInput || !cardDiv) return;
+
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const message = messageInput ? messageInput.value.trim() : "Custom inquiry from chat widget.";
+
+      if (!name || !email || !phone) {
+        alert("Please fill in all required fields.");
+        return;
+      }
+
+      const submitBtn = cardDiv.querySelector('button');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerText = "Submitting...";
+      }
+
+      try {
+        const { supabase } = await import('../lib/supabase');
+        
+        // Write to leads table
+        const { error } = await supabase.from('leads').insert({
+          session_id: sessionId,
+          name,
+          email,
+          phone,
+          interest: 'Custom Chat Inquiry',
+          message
+        });
+
+        if (error) throw error;
+
+        cardDiv.innerHTML = `
+          <div class="text-teal-700 bg-teal-50 border border-teal-150 p-3 rounded-xl font-bold text-center flex items-center justify-center gap-2">
+            <span>✓</span> Sent! Haider will get in touch with you shortly.
+          </div>
+        `;
+      } catch (err: any) {
+        console.error("Lead submission failed:", err);
+        cardDiv.innerHTML = `
+          <div class="text-teal-700 bg-teal-50 border border-teal-150 p-3 rounded-xl font-bold text-center">
+            Message noted! Let's connect on WhatsApp at +923422222752 directly.
           </div>
         `;
       }
@@ -314,8 +420,34 @@
           `;
           messagesContainer.appendChild(leadCard);
           messagesContainer.scrollTop = messagesContainer.scrollHeight;
-        }, 1500);
+        }, 1000);
       }
+    }
+
+    // Custom lead form injection
+    function injectCustomLeadForm(userMessageText: string) {
+      if (document.getElementById('smesh-custom-lead-card')) return;
+
+      const leadCard = document.createElement('div');
+      leadCard.className = 'my-2 p-4 bg-teal-50/80 border border-teal-200/60 rounded-2xl space-y-2.5 shadow-sm max-w-[85%] ml-9 animate-fadeIn';
+      leadCard.id = 'smesh-custom-lead-card';
+      leadCard.innerHTML = `
+        <p class="font-bold text-teal-950 text-xs flex items-center gap-1.5">
+          <span>📬</span> Share Your Requirements
+        </p>
+        <p class="text-teal-900 font-light text-[10px] leading-relaxed">
+          Haider will review your inquiry and reply on WhatsApp or email shortly:
+        </p>
+        <form onsubmit="submitCustomChatWidgetLead(event)" class="space-y-1.5 text-[10px]">
+          <input type="text" id="custom-lead-name" placeholder="Your Name" required class="w-full px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white" />
+          <input type="email" id="custom-lead-email" placeholder="Email Address" required class="w-full px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white" />
+          <input type="tel" id="custom-lead-phone" placeholder="WhatsApp Number" required class="w-full px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white" />
+          <textarea id="custom-lead-message" placeholder="Details about your inquiry..." class="w-full px-2.5 py-1.5 rounded-lg border border-teal-200 bg-white h-12 resize-none">${userMessageText}</textarea>
+          <button type="submit" class="w-full bg-teal-600 hover:bg-teal-700 text-white rounded-lg py-1.5 font-bold transition active:scale-95 shadow">Submit Inquiry</button>
+        </form>
+      `;
+      messagesContainer.appendChild(leadCard);
+      messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
 
     async function sendMessage(text: string) {
@@ -328,76 +460,23 @@
       
       const indicator = appendTypingIndicator();
 
-      try {
-        const response = await fetch(chatFunctionUrl, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'apikey': publicAnonKey,
-            'Authorization': `Bearer ${publicAnonKey}`
-          },
-          body: JSON.stringify({ message: text, sessionId })
-        });
-
-        indicator.remove();
-
-        if (!response.ok) throw new Error('API returned error state');
-
-        const botBubble = appendEmptyBotBubble();
-        const textContainer = botBubble.querySelector('.bot-bubble-text') as HTMLDivElement;
-
-        const reader = response.body?.getReader();
-        const decoder = new TextDecoder();
-        let done = false;
-        let firstChunk = true;
-        let responseBuffer = "";
-
-        if (reader) {
-          while (!done) {
-            const { value, done: streamDone } = await reader.read();
-            done = streamDone;
-            if (value) {
-              const chunkText = decoder.decode(value);
-              
-              if (firstChunk && chunkText.startsWith('__SESSION_ID__:')) {
-                const parts = chunkText.split('\n');
-                const header = parts[0];
-                const actualSessionId = header.replace('__SESSION_ID__:', '');
-                sessionId = actualSessionId;
-                sessionStorage.setItem('smesh_chat_session_id', sessionId);
-                
-                const remainingText = parts.slice(1).join('\n');
-                responseBuffer += remainingText;
-                firstChunk = false;
-              } else {
-                responseBuffer += chunkText;
-              }
-              
-              textContainer.innerHTML = parseMarkdown(responseBuffer);
-              messagesContainer.scrollTop = messagesContainer.scrollHeight;
-            }
-          }
-        }
-
-        checkAndInjectLeadCard();
-
-      } catch (err) {
-        console.error("Streaming error:", err);
+      // Simulated thinking delay (800ms) for high fidelity feel
+      setTimeout(async () => {
         indicator.remove();
         
-        // Graceful error fallback response
-        appendEmptyBotBubble();
-        const fallbackContainer = messagesContainer.lastElementChild?.querySelector('.bot-bubble-text') as HTMLDivElement;
-        if (fallbackContainer) {
-          fallbackContainer.innerHTML = `
-            <p class="text-rose-600 font-semibold mb-1">Server Connection Timeout</p>
-            <p class="font-light text-slate-600">Direct server communication is offline. Let's talk to Haider directly on WhatsApp at +923422222752:</p>
-            <button onclick="openWhatsAppEscalation()" class="mt-2.5 w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg py-1.5 font-bold transition flex items-center justify-center gap-1.5 active:scale-95 shadow">
-              🟢 Chat on WhatsApp
-            </button>
-          `;
+        const { response, showLeadForm } = getSavedResponse(text);
+        
+        const botBubble = appendEmptyBotBubble();
+        const textContainer = botBubble.querySelector('.bot-bubble-text') as HTMLDivElement;
+        textContainer.innerHTML = parseMarkdown(response);
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        
+        if (showLeadForm) {
+          injectCustomLeadForm(text);
+        } else {
+          checkAndInjectLeadCard();
         }
-      }
+      }, 800);
     }
 
     // Bind Quick Option buttons
@@ -407,8 +486,8 @@
         btn.addEventListener('click', (e) => {
           e.preventDefault();
           const query = (btn as HTMLElement).innerText.trim();
-          if (query === 'Direct Haider se baat karni hai') {
-            openWhatsAppEscalation();
+          if (query === 'Talk directly to Haider') {
+            window.openWhatsAppEscalation();
           } else {
             sendMessage(query);
           }

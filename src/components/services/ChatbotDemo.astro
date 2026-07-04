@@ -211,7 +211,7 @@
             🤖
           </div>
           <div class="bg-white border border-[color:var(--line)] rounded-2xl rounded-tl-none p-3.5 shadow-sm max-w-[85%] leading-relaxed text-[color:var(--ink)]">
-            \${isHtml ? content : `<p class="font-light text-slate-600">\${content}</p>`}
+            \${isHtml ? content : '<p class="font-light text-slate-600">' + content + '</p>'}
           </div>
         `;
       } else {

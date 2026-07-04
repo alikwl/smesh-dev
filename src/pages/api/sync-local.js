@@ -74,7 +74,7 @@ async function doSync() {
 
     // 2. Write locked content file
     const lockedPath = path.join(lockedDir, `${slug}.md`);
-    await fs.writeFile(lockedPath, res.locked_content, 'utf-8');
+    await fs.writeFile(lockedPath, res.body_markdown || '', 'utf-8');
     logs.push(`Saved locked content for ${slug}`);
 
     // 3. Construct MDX teaser content
@@ -82,18 +82,34 @@ async function doSync() {
     const cleanTitle = res.title.replace(/^#\s*/, '').trim();
     const bulletList = (res.bullet_points || []).map(bp => `  - "${bp.replace(/"/g, '\\"')}"`).join('\n');
     const teaserList = (res.teaser_points || []).map(tp => `  - "${tp.replace(/"/g, '\\"')}"`).join('\n');
-    const tocList = (res.table_of_contents || []).map(toc => `  - "${toc.replace(/"/g, '\\"')}"`).join('\n');
+    
+    const rawToc = [];
+    if (res.body_markdown) {
+      const h2Regex = /^##\s+(.+)$/gm;
+      let match;
+      while ((match = h2Regex.exec(res.body_markdown)) !== null) {
+        const title = match[1].trim();
+        const anchor = title
+          .toLowerCase()
+          .replace(/[^\w\s-]/g, '')
+          .replace(/\s+/g, '-');
+        rawToc.push({ label: title, anchor });
+      }
+    }
+    const tocList = rawToc.map(t => `  - "${t.label.replace(/"/g, '\\"')}"`).join('\n');
+
+    const isPremium = res.format === 'email_gated';
 
     const mdxContent = `---
 title: "${cleanTitle.replace(/"/g, '\\"')}"
 slug: "${slug}"
 category: "${normalizeCategory(res.category)}"
-targetServiceTag: "${res.target_service_tag}"
-description: "${res.description.replace(/"/g, '\\"')}"
-premium: ${res.premium}
-${res.download_url ? `downloadUrl: "${res.download_url}"` : ''}
+targetServiceTag: "${res.target_service_tag || ''}"
+description: "${res.description ? res.description.replace(/"/g, '\\"') : ''}"
+premium: ${isPremium}
+${res.file_url ? `downloadUrl: "${res.file_url}"` : ''}
 ${bulletList ? `bulletPoints:\n${bulletList}` : ''}
-${res.preview_image ? `previewImage: "${res.preview_image}"` : ''}
+${res.thumbnail_url ? `previewImage: "${res.thumbnail_url}"` : ''}
 ${res.estimated_value ? `estimatedValue: "${res.estimated_value}"` : ''}
 ${teaserList ? `teaserPoints:\n${teaserList}` : ''}
 ${tocList ? `tableOfContents:\n${tocList}` : ''}
@@ -102,13 +118,16 @@ lockedContentFile: "src/content/locked/${slug}.md"
 
 # ${cleanTitle}
 
-${res.description}
+${res.description || ''}
 
 ### What you'll unlock:
 ${(res.bullet_points || []).map(bp => `* **${bp}**`).join('\n')}
 
 ### Table of Contents:
-${(res.table_of_contents || []).map((toc, idx) => `${idx + 1}. **${toc}**`).join('\n')}
+${rawToc.map((t, idx) => {
+  const label = typeof t === 'string' ? t : (t.label || '');
+  return `${idx + 1}. **${label}**`;
+}).join('\n')}
 
 ### 📖 Excerpt: Chapter 1 Preview
 ${res.excerpt || ''}

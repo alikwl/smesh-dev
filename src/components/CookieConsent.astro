@@ -7,11 +7,11 @@
   id="cookie-consent-banner" 
   role="region" 
   aria-label="Cookie consent banner" 
-  class="fixed bottom-4 right-4 left-4 md:left-auto md:max-w-md z-50 bg-white/95 backdrop-blur-md border border-[color:var(--line)] rounded-2xl p-5 shadow-lg transform translate-y-10 opacity-0 pointer-events-none transition-all duration-500 ease-out font-sans"
+  class="fixed bottom-0 inset-x-0 z-50 bg-white/95 backdrop-blur-md border-t border-[color:var(--line)] py-4 px-6 shadow-xl transform translate-y-full opacity-0 pointer-events-none transition-all duration-500 ease-out font-sans"
 >
-  <div class="space-y-4">
+  <div class="site-shell max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
     <!-- Icon + Text details -->
-    <div class="flex items-start gap-3">
+    <div class="flex items-start gap-3 max-w-2xl">
       <div class="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[color:var(--accent-soft)] text-[color:var(--accent)] shrink-0 mt-0.5">
         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5" />
@@ -22,7 +22,7 @@
           <path d="M7 14v.01" />
         </svg>
       </div>
-      <div class="space-y-1">
+      <div class="space-y-0.5">
         <h4 class="text-xs font-bold text-[color:var(--ink)]">Cookie Settings</h4>
         <p class="text-[11px] leading-relaxed text-[color:var(--muted)] font-light">
           We use essential cookies and local storage to improve your experience and remember your unlocked resources. We do not use tracking cookies.
@@ -31,10 +31,10 @@
     </div>
 
     <!-- Buttons block -->
-    <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-end gap-2 text-xs pt-1">
+    <div class="flex flex-wrap items-center gap-3 text-xs justify-end shrink-0">
       <a 
         href="/cookie-policy/" 
-        class="text-[10px] font-medium text-[color:var(--muted-soft)] hover:text-[color:var(--ink)] text-center sm:text-left py-2 px-3 hover:underline"
+        class="text-[10px] font-medium text-[color:var(--muted-soft)] hover:text-[color:var(--ink)] py-2 hover:underline mr-2"
         aria-label="Read our full cookie policy page"
       >
         Learn More
@@ -44,14 +44,14 @@
         class="px-3.5 py-2 rounded-lg border border-[color:var(--line)] bg-[color:var(--surface)] hover:bg-[color:var(--bg-soft)] text-[color:var(--muted)] hover:text-[color:var(--ink)] font-semibold transition active:scale-[0.98] cursor-pointer"
         aria-label="Reject non-essential cookies"
       >
-        Reject Non-Essential
+        Reject
       </button>
       <button 
         id="btn-accept-cookies" 
         class="px-3.5 py-2 rounded-lg bg-[color:var(--accent-strong)] hover:bg-black text-white font-semibold transition active:scale-[0.98] cursor-pointer"
         aria-label="Accept essential cookies"
       >
-        Accept Essential Cookies
+        Accept Essential
       </button>
     </div>
   </div>
@@ -69,13 +69,13 @@
       if (!consent) {
         // Small delay for premium entry transition
         setTimeout(() => {
-          banner.classList.remove('translate-y-10', 'opacity-0', 'pointer-events-none');
+          banner.classList.remove('translate-y-full', 'opacity-0', 'pointer-events-none');
         }, 1200);
       }
 
       const dismissBanner = (choice: string) => {
         localStorage.setItem('smesh_cookie_consent', choice);
-        banner.classList.add('translate-y-10', 'opacity-0', 'pointer-events-none');
+        banner.classList.add('translate-y-full', 'opacity-0', 'pointer-events-none');
       };
 
       acceptBtn.addEventListener('click', () => dismissBanner('essential'));

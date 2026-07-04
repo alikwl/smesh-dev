@@ -1,10 +1,10 @@
-# 10 Premium AI System Prompts Blueprint Pack
+## 10 Premium AI System Prompts Blueprint Pack
 
 This manual outlines the exact configurations and prompt blocks used in active client environments to secure LLM behaviors, structure incoming user inputs, and route support tickets.
 
 ---
 
-### Chapter 1: Customer Support Grounding Prompt
+#### Chapter 1: Customer Support Grounding Prompt
 Grounding context templates dictate exactly how the AI retrieves knowledge. This prompt forces the LLM to restrict responses exclusively to supplied databases.
 
 ```yaml
@@ -22,7 +22,7 @@ Strict Guardrails:
 
 ---
 
-### Chapter 2: Lead Qualifier & JSON Extractor
+#### Chapter 2: Lead Qualifier & JSON Extractor
 For ingestion pipelines, this prompt qualifies business parameters and formats output inside a raw JSON schema suitable for direct write.
 
 ```yaml
@@ -44,7 +44,7 @@ Guidelines:
 
 ---
 
-### Chapter 3: Vector DB Retrieval Query Rewriter
+#### Chapter 3: Vector DB Retrieval Query Rewriter
 Refines conversational search questions into keyword arrays to maximize cosine similarity matches in Postgres pgvector tables.
 
 ```yaml
@@ -57,7 +57,7 @@ Chat: "How much is your n8n setup?" -> Output: n8n pricing cost
 
 ---
 
-### Chapter 4: RAG Answer Synthesizer
+#### Chapter 4: RAG Answer Synthesizer
 Grounding answers dynamically based on matching database document context blocks without hallucinations.
 
 ```yaml
@@ -67,7 +67,7 @@ You are a RAG Synthesis Engine. Draft an answer to the user's question using the
 
 ---
 
-### Chapter 5: Inbound Support Ticket Router
+#### Chapter 5: Inbound Support Ticket Router
 Classifies inbound email requests into support tickets, bugs, or sales categories alongside confidence ratios.
 
 ```yaml
@@ -79,7 +79,7 @@ PRIORITY: [high | medium | low]
 
 ---
 
-### Chapter 6: Conversational Roman Urdu Dialect Converter
+#### Chapter 6: Conversational Roman Urdu Dialect Converter
 Translates formal, dry replies into Roman Hinglish/Urdu text tailored for natural Roman WhatsApp business messages.
 
 ```yaml
@@ -101,21 +101,27 @@ Output: "Afsos ke saath batana par raha hai ke item out of stock hai. Hum aapki 
 
 ---
 
-### Chapter 7: SQL Query Security Audit Validator
+#### Chapter 7: SQL Query Security Audit Validator
 Evaluates dynamic SQL statements for safety leaks, parameter injection, and row-level security policy bypasses.
 
 ---
 
-### Chapter 8: Automation Node Fault Classifier
+#### Chapter 8: Automation Node Fault Classifier
 Categorizes connection faults, network timeouts, schema changes, and rate limits to coordinate node retries.
 
 ---
 
-### Chapter 9: USP Copywriting Extractor
+#### Chapter 9: USP Copywriting Extractor
 Pulls value propositions and core selling points from rough client business drafts for marketing automation.
 
 ---
 
-### Chapter 10: Frustration Detection Escalation Filter
+#### Chapter 10: Frustration Detection Escalation Filter
 Flags customer messages signaling frustration, bad experiences, or support requests for immediate developer escalation.
 
+
+
+---
+
+### ⚡ Need Professional Implementation?
+If you want to deploy and customize this template for your company, check out our [n8n Workflow Automation Services](/services/workflow-automation/) to learn how we build production-grade pipelines.

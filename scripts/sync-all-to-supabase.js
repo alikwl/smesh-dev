@@ -202,6 +202,15 @@ async function syncResources() {
     }
     
     console.log(`Syncing resource: ${slug}...`);
+
+    const tableOfContentsArray = data.tableOfContents || [];
+    const tocJson = tableOfContentsArray.map(item => {
+      const label = typeof item === 'string' ? item : (item.label || '');
+      const anchor = typeof item === 'string' 
+        ? item.toLowerCase().replace(/[^\w\s-]/g, '').trim().replace(/\s+/g, '-')
+        : (item.anchor || '');
+      return { label, anchor };
+    });
     
     const { error } = await supabase.from('resources').upsert({
       slug,
@@ -209,14 +218,13 @@ async function syncResources() {
       category: data.category,
       target_service_tag: data.targetServiceTag,
       description: data.description,
-      premium: data.premium ?? true,
-      download_url: data.downloadUrl || null,
+      format: (data.premium === false || data.format === 'free_download') ? 'free_download' : 'email_gated',
+      file_url: data.downloadUrl || null,
       bullet_points: data.bulletPoints || [],
-      preview_image: data.previewImage || null,
+      thumbnail_url: data.previewImage || null,
       estimated_value: data.estimatedValue || null,
       teaser_points: data.teaserPoints || [],
-      table_of_contents: data.tableOfContents || [],
-      locked_content: lockedContent,
+      body_markdown: lockedContent,
       published: true
     }, { onConflict: 'slug' });
     
