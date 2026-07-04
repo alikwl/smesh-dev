@@ -1,276 +1,386 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { RESOURCES_DATA } from '../../data/resources';
+import ResourceCard from '../../components/resources/ResourceCard.astro';
+import FilterBar from '../../components/resources/FilterBar.astro';
 
-const items = await getCollection('resources');
-const categories = [
-  'All',
-  'n8n Templates',
-  'AI Prompt Vault',
-  'Supabase Kits',
-  'Astro Starters',
-  'Business Playbooks',
-  'Cheat Sheets'
-];
+// SEO Title & Description
+const pageTitle = "Free n8n Blueprints, Supabase RAG Kits & Automation Resources | Smesh.dev";
+const pageDescription = "Download free production-ready n8n workflows, database schemas, local retail POS checklists, and prompt strategies designed by Haider Ali (Smesh.dev).";
 
-// Map resource slugs/ids to custom mockups/teasers if needed, or let it use the clean blurred preview
-const estimatedValues: Record<string, string> = {
-  'n8n-whatsapp-order-workflow': '$49 Value',
-  'offline-pos-sync-guide': '$29 Value',
-  'supabase-vector-rag-prompt': '$39 Value',
-  'sample-khazaana': '$19 Value',
-  'n8n-lead-router-workflow': '$49 Value',
-  'supabase-vector-store-kit': '$39 Value',
-  'agency-starter-kit': '$29 Value',
+// JSON-LD CollectionPage schema
+const collectionSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://smesh.dev/resources/#webpage",
+  "url": "https://smesh.dev/resources/",
+  "name": pageTitle,
+  "description": pageDescription,
+  "publisher": {
+    "@type": "Organization",
+    "name": "Smesh.dev",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://smesh.dev/assets/images/logos/smesh-logo.png"
+    }
+  }
 };
 
-const categoryGradients: Record<string, string> = {
-  'n8n Templates': 'from-orange-500 via-orange-600 to-amber-600',
-  'AI Prompt Vault': 'from-indigo-500 via-indigo-600 to-violet-700',
-  'Supabase Kits': 'from-emerald-500 via-emerald-600 to-teal-700',
-  'Astro Starters': 'from-purple-500 via-purple-600 to-pink-600',
-  'Business Playbooks': 'from-teal-500 via-teal-600 to-emerald-700',
-  'Cheat Sheets': 'from-blue-500 via-blue-600 to-cyan-700',
+// JSON-LD ItemList schema for resources
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Free Production-Grade Blueprints & Kits",
+  "numberOfItems": RESOURCES_DATA.length,
+  "itemListElement": RESOURCES_DATA.map((res, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "url": `https://smesh.dev/resources/${res.slug}/`,
+    "name": res.title,
+    "description": res.description
+  }))
 };
-const defaultGradient = 'from-slate-600 via-slate-700 to-slate-800';
+
+// Filter out featured items for the top row
+const featuredResources = RESOURCES_DATA.filter(r => r.isFeatured);
 ---
 
-<BaseLayout title="n8n Blueprints & Automation Resources | Smesh.Dev" description="Download free n8n workflows, database schemas, local retail POS checklists, and prompt strategies designed by Haider Ali (BismillahTC)." image="https://drive.google.com/thumbnail?id=1GtxC4TjFV8BQrUKqRayyqWOJORHC9dz3&sz=w1200">
-  
+<BaseLayout 
+  title={pageTitle} 
+  description={pageDescription}
+  image="https://smesh.dev/assets/images/resources/n8n-ai-email-automation-rag.jpg"
+>
+  <!-- SEO Schemas -->
+  <script type="application/ld+json" set:html={JSON.stringify(collectionSchema)} />
+  <script type="application/ld+json" set:html={JSON.stringify(itemListSchema)} />
+
   <!-- Hero Section -->
-  <section class="pb-16 pt-10 md:pb-20 md:pt-14">
-    <div class="site-shell">
-      <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-        <div>
-          <div class="section-kicker">Resources Hub</div>
-          <h1 class="display-title mt-4 text-[color:var(--ink)]">Free blueprints, checklists, and integration guides.</h1>
-          <p class="body-copy mt-6 max-w-2xl text-sm font-light">
-            Unlock the exact system configurations, database schemas, and prompt strategies I use to design high-speed static integrations and automated workflows.
-          </p>
+  <section class="pb-12 pt-10 md:pb-16 md:pt-14 relative overflow-hidden text-left font-sans">
+    <!-- Ambient subtle background light -->
+    <div class="absolute -top-40 -left-40 w-96 h-96 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-20 right-0 w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="site-shell relative z-10">
+      <div class="max-w-4xl space-y-6">
+        <div class="text-[11px] font-bold tracking-widest text-[color:var(--accent-strong)] uppercase flex items-center gap-1.5 select-none">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--accent)] animate-pulse"></span>
+          Resource Vault
         </div>
-        <div class="ambient-panel rounded-[32px] p-6 border border-[color:var(--line)] bg-[color:var(--surface)]/60 font-sans">
-          <span class="px-2.5 py-0.5 rounded bg-[color:var(--accent-soft)] text-[color:var(--accent-strong)] text-[10px] font-bold uppercase tracking-wider">AEO Grounded</span>
-          <h2 class="font-bold text-[color:var(--ink)] mt-3 text-lg leading-snug">Grounded Execution Blueprints</h2>
-          <p class="text-xs text-[color:var(--muted)] leading-relaxed mt-2 font-light">
-            These guides are built directly from verified production runs. Instead of high-level theory, they show exactly how to configure nodes, structure databases, and bypass API restrictions.
-          </p>
+        
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-[color:var(--ink)] leading-[1.1] max-w-3xl">
+          Free Production-Grade <br class="hidden sm:inline"/>
+          <span class="text-transparent bg-clip-text bg-gradient-to-r from-[color:var(--accent)] to-teal-600">Automation Blueprints</span>
+        </h1>
+        
+        <p class="text-sm md:text-base text-[color:var(--muted)] leading-relaxed max-w-2xl font-light">
+          Fully operational system outlines, database schemas, and integration setups built from real client work at Smesh.dev. Fully open-source and customizable.
+        </p>
+
+        <!-- Stats Row -->
+        <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs text-[color:var(--muted-soft)] select-none">
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+            <strong>12</strong> Blueprints
+          </div>
+          <div class="h-3 w-px bg-[color:var(--line)]"></div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>
+            <strong>5</strong> Categories
+          </div>
+          <div class="h-3 w-px bg-[color:var(--line)]"></div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-bounce"></span>
+            <strong>2,400+</strong> Downloads
+          </div>
+        </div>
+
+        <!-- Action CTAs -->
+        <div class="flex flex-wrap items-center gap-3 pt-3">
+          <a 
+            href="#blueprint-gallery" 
+            class="button-primary h-11 px-6 text-xs font-bold font-sans flex items-center justify-center gap-1.5"
+          >
+            Browse Blueprints &rarr;
+          </a>
+          <button 
+            type="button"
+            class="trigger-audit-modal button-secondary h-11 px-6 text-xs font-bold font-sans flex items-center justify-center gap-1.5 bg-[color:var(--surface-strong)] hover:bg-[color:var(--bg-soft)] cursor-pointer"
+          >
+            Get Free Automation Audit
+          </button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Interactive Category Filters & Search Section -->
-  <section class="site-shell pb-10">
-    <div class="mb-8">
-      <h2 class="text-3xl font-extrabold text-[color:var(--ink)] leading-tight">Available Blueprints & Guides</h2>
-      <p class="text-xs text-[color:var(--muted-soft)] mt-2">Filter and search structured templates, config files, and integration guides.</p>
+  <!-- Search & Filter Bar Section -->
+  <section class="w-full py-6 bg-[color:var(--bg)] border-b border-[color:var(--line)]/20" id="filter-wrapper">
+    <div class="site-shell">
+      <FilterBar />
     </div>
+  </section>
+
+  <!-- Gallery Content Grid Section -->
+  <section class="site-shell pb-20 md:pb-24">
     
-    <div class="ambient-panel rounded-3xl p-5 border border-[color:var(--line)] bg-[color:var(--surface)]/40 backdrop-blur-md flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <!-- Category Filters -->
-      <div class="flex flex-wrap gap-2.5 font-sans" id="resources-filter-container">
-        {categories.map((category, index) => (
-          <button
-            class:list={[
-              'resources-filter-btn rounded-full border px-4 py-2 text-[10px] font-bold uppercase tracking-wider transition cursor-pointer select-none',
-              index === 0
-                ? 'border-[color:var(--accent)] bg-[color:var(--accent-soft)] text-[color:var(--accent-strong)] shadow-sm'
-                : 'border-[color:var(--line)] bg-[color:var(--surface)]/40 backdrop-blur-md text-[color:var(--muted)] hover:border-[color:var(--line-strong)] hover:text-[color:var(--ink)]',
-            ]}
-            data-filter={category}
-          >
-            {category === 'All' ? 'All Resources' : category}
-          </button>
+    <!-- 1. Featured Blueprints Row (Hides when search or category filter is active) -->
+    <div id="featured-section" class="space-y-6 mb-14 text-left font-sans transition-all duration-300">
+      <div class="space-y-1">
+        <h2 class="text-xl md:text-2xl font-extrabold text-[color:var(--ink)] tracking-tight">Featured Blueprints</h2>
+        <p class="text-xs text-[color:var(--muted-soft)] font-light">Curated blueprints representing our most requested system setups.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8" id="featured-grid">
+        {featuredResources.map(res => (
+          <ResourceCard resource={res} />
+        ))}
+      </div>
+    </div>
+
+    <!-- 2. All Blueprints Grid -->
+    <div class="space-y-6 text-left font-sans">
+      <div class="space-y-1">
+        <h2 class="text-xl md:text-2xl font-extrabold text-[color:var(--ink)] tracking-tight" id="all-blueprints-heading">All Blueprints & Kits</h2>
+        <p class="text-xs text-[color:var(--muted-soft)] font-light">Explore our complete catalog of self-hosted templates, scripts, and deployment instructions.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 md:gap-8" id="resources-grid">
+        {RESOURCES_DATA.map(res => (
+          <ResourceCard resource={res} />
         ))}
       </div>
 
-      <!-- Live Search Bar -->
-      <div class="relative w-full md:max-w-xs font-sans">
-        <span class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-[color:var(--meta)]">
-          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-        </span>
-        <input
-          type="text"
-          id="resources-search-input"
-          placeholder="Search blueprints..."
-          class="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-[color:var(--line)] bg-[color:var(--surface)] backdrop-blur-md text-xs font-sans text-[color:var(--ink)] placeholder:text-[color:var(--muted-soft)] focus:border-[color:var(--accent)] focus:bg-[color:var(--surface-strong)] focus:outline-none focus:ring-4 focus:ring-[rgba(15,118,110,0.12)] transition"
-        />
+      <!-- No Results Container -->
+      <div 
+        id="no-results-container" 
+        class="hidden text-center py-16 px-6 max-w-md mx-auto space-y-4 rounded-3xl border border-[color:var(--line)] bg-[color:var(--surface)]/30 backdrop-blur-sm"
+      >
+        <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100/50 text-[color:var(--accent)] flex items-center justify-center mx-auto">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+        <div class="space-y-1">
+          <h4 class="font-bold text-[color:var(--ink)] text-sm">No blueprints found</h4>
+          <p class="text-xs text-[color:var(--muted)] font-light leading-relaxed">
+            We couldn't find any resources matching your search terms or category filters. Try resetting the options.
+          </p>
+        </div>
+        <button 
+          type="button" 
+          id="reset-filters-btn" 
+          class="inline-flex h-9 px-4.5 items-center justify-center rounded-xl bg-[color:var(--accent)] hover:bg-[color:var(--accent-strong)] text-white text-xs font-bold transition select-none cursor-pointer"
+        >
+          Reset Filters
+        </button>
       </div>
     </div>
   </section>
 
-  <!-- Resources Hub Grid -->
-  <section class="site-shell pb-20 md:pb-24">
-    <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="resources-grid">
-      {items.map((item) => {
-        // NOTE: Drive images must be shared publicly (Anyone with link → Viewer)
-        const { title, category, targetServiceTag, description, premium, previewImage } = item.data;
-        const slug = item.id.replace(/\.(md|mdx)$/, '');
-        const valText = estimatedValues[slug] || '$29 Value';
-        const cleanTitle = title.replace(/^#+\s*/, '').trim();
-        const gradientClass = categoryGradients[category] || defaultGradient;
-        return (
-          <article 
-            class="resources-card ambient-panel overflow-hidden rounded-[30px] border border-[color:var(--line)] bg-[color:var(--surface)] hover:-translate-y-1.5 hover:shadow-xl hover:bg-[color:var(--surface-strong)] transition-all duration-300 flex flex-col justify-between"
-            data-category={category}
-            data-slug={slug}
-          >
-            <div>
-              <!-- 1. The Teaser Visual & Lock Badge -->
-              <div class="relative overflow-hidden aspect-[16/10] bg-[color:var(--ink)]/5 flex items-center justify-center border-b border-[color:var(--line)] select-none">
-                {previewImage ? (
-                  <img 
-                    src={previewImage} 
-                    alt={cleanTitle} 
-                    loading="lazy"
-                    class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    onerror="this.onerror=null;this.src='/assets/images/placeholder.png'"
-                  />
-                ) : (
-                  <div class={`absolute inset-0 bg-gradient-to-br ${gradientClass}`} />
-                )}
-
-              </div>
-
-              <!-- Content Area & Value Hook -->
-              <div class="p-7 space-y-4">
-                <div class="flex items-center justify-between font-sans">
-                  <span class="px-2.5 py-0.5 rounded bg-[color:var(--line)] text-[color:var(--ink)] text-[9px] font-bold uppercase tracking-wider">
-                    {category}
-                  </span>
-                  
-                  <!-- 2. Value Hook Badge -->
-                  <span class="px-2.5 py-0.5 rounded border border-[color:var(--accent-soft)] bg-[color:var(--accent-soft)]/20 text-[color:var(--accent-strong)] text-[9px] font-bold uppercase tracking-wider font-sans">
-                    FREE RESOURCE
-                  </span>
-                </div>
-
-                <div class="space-y-2">
-                  <h3 class="text-base font-bold text-[color:var(--ink)] leading-snug line-clamp-2 min-h-[3rem] hover:text-[color:var(--accent-strong)] transition">
-                    <a href={`/resources/${slug}/`}>{cleanTitle}</a>
-                  </h3>
-                  <p class="text-sm text-[color:var(--muted)] leading-relaxed line-clamp-3 font-light">{description}</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- Card Footer -->
-            <div class="mx-7 pb-7 pt-5 border-t border-[color:var(--line)] flex items-center justify-between font-sans">
-              <div>
-                <span class="text-[8px] uppercase tracking-[0.16em] text-[color:var(--muted-soft)] block font-semibold">Best For</span>
-                <span class="chip text-[9px] py-0.5 px-2 mt-1 inline-block capitalize bg-[rgba(15,118,110,0.06)] text-[color:var(--accent-strong)] font-semibold rounded">{targetServiceTag.replace(/-/g, ' ')}</span>
-              </div>
-
-              <!-- 4. Micro-Copy CTA -->
-              <div>
-                <a 
-                  href={`/resources/${slug}/`}
-                  class="inline-flex h-9 px-4 items-center justify-center rounded-xl bg-[color:var(--accent)] hover:bg-[color:var(--accent-strong)] text-white text-xs font-bold transition cursor-pointer font-sans"
-                >
-                  Read Now
-                </a>
-              </div>
-            </div>
-          </article>
-        );
-      })}
-    </div>
-
-    <!-- No Results Placeholder -->
-    <div id="no-results-container" class="hidden text-center py-16 px-4 ambient-panel rounded-[30px] border border-[color:var(--line)] bg-[color:var(--surface)]/30 backdrop-blur-md max-w-md mx-auto mt-6 space-y-4">
-      <div class="w-12 h-12 rounded-2xl bg-teal-50 border border-teal-100/50 text-[color:var(--accent)] flex items-center justify-center mx-auto">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-      </div>
-      <div class="space-y-1">
-        <h4 class="font-bold text-[color:var(--ink)] text-sm">No blueprints found</h4>
-        <p class="text-xs text-[color:var(--muted)] font-light leading-relaxed">We couldn't find any resources matching your criteria. Try adjusting your category filters or search query.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Newsletter Signup Strip -->
-  <section class="site-shell pb-20 md:pb-24">
-    <div 
-      class="newsletter-signup-strip p-6 sm:p-10 bg-[color:var(--ink)] text-[color:var(--bg-soft)] border border-[color:var(--line-strong)] rounded-[32px] shadow-lg relative overflow-hidden font-sans"
-      data-resource-slug="resources-hub"
-      data-resource-type="newsletter"
-    >
-      <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
-
-      <div class="strip-inner relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <!-- Left side content -->
-        <div class="max-w-xl space-y-2">
-          <div class="text-[10px] font-bold tracking-wider text-[color:var(--accent)] uppercase flex items-center gap-1.5 select-none">
-            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--accent)] animate-pulse"></span>
-            WEEKLY BLUEPRINTS
-          </div>
-          <h3 class="text-xl sm:text-2xl font-bold text-white leading-tight">
-            Get new blueprints before they go public.
-          </h3>
-          <p class="text-xs sm:text-sm text-[color:var(--meta)] font-light leading-relaxed">
-            Join developers getting n8n + Supabase resources weekly. No fluff, no spam.
+  <!-- How to Use Section -->
+  <section class="border-t border-[color:var(--line)] py-16 md:py-20 bg-[color:var(--surface)]/20 text-left font-sans">
+    <div class="site-shell">
+      <div class="max-w-3xl space-y-12">
+        <div class="space-y-2">
+          <span class="px-2.5 py-0.5 rounded bg-[color:var(--accent-soft)]/20 text-[color:var(--accent-strong)] text-[10px] font-bold uppercase tracking-wider select-none">Getting Started</span>
+          <h2 class="text-3xl font-extrabold text-[color:var(--ink)] tracking-tight">How to Use These Blueprints</h2>
+          <p class="text-sm text-[color:var(--muted)] font-light leading-relaxed">
+            Every file includes tested Docker configurations, node layout JSON structures, and environment variable requirements to run the software on your own server.
           </p>
         </div>
 
-        <!-- Right side form -->
-        <div class="w-full lg:w-auto lg:min-w-[360px]">
-          <form class="newsletter-signup-form flex flex-col sm:flex-row gap-3 w-full">
-            <input 
-              type="email" 
-              required 
-              placeholder="you@company.com" 
-              class="w-full px-4 py-3 rounded-xl border border-[color:var(--line)] bg-[color:var(--ink)]/50 text-[color:var(--bg-soft)] text-xs focus:border-[color:var(--accent)] focus:outline-none focus:ring-4 focus:ring-[rgba(15,118,110,0.12)] transition font-sans"
-            />
-            <button 
-              type="submit" 
-              class="submit-btn bg-[color:var(--accent)] hover:bg-[color:var(--accent-strong)] text-white font-bold px-6 py-3 rounded-xl text-xs transition flex items-center justify-center gap-1.5 shrink-0 select-none font-sans cursor-pointer"
-            >
-              <span>Join the List</span>
-              <!-- Loading Spinner -->
-              <svg class="spinner hidden animate-spin h-3.5 w-3.5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-            </button>
-          </form>
-          <!-- Interactive status messaging -->
-          <div class="message-box hidden mt-3 text-xs font-semibold text-center py-2.5 px-3 rounded-xl transition-all duration-300"></div>
+        <div class="grid gap-8 sm:grid-cols-2">
+          <!-- Step 1 -->
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-orange-50 border border-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm">1</div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-[color:var(--ink)] text-sm">Find Your Blueprint</h4>
+              <p class="text-xs text-[color:var(--muted)] font-light leading-relaxed">Filter by category or type search queries to locate the exact automation or system boilerplate you need.</p>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-teal-50 border border-teal-100 flex items-center justify-center text-teal-600 font-bold text-sm">2</div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-[color:var(--ink)] text-sm">Read the Setup Guide</h4>
+              <p class="text-xs text-[color:var(--muted)] font-light leading-relaxed">Analyze the prerequisites, technical stack, step-by-step installation instructions, and vector settings.</p>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-emerald-50 border border-emerald-100 flex items-center justify-center text-emerald-600 font-bold text-sm">3</div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-[color:var(--ink)] text-sm">Unlock the Raw Code</h4>
+              <p class="text-xs text-[color:var(--muted)] font-light leading-relaxed">Provide your business email to unlock locked codeblocks, copies, and download configurations instantly.</p>
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="flex gap-4">
+            <div class="w-10 h-10 shrink-0 rounded-xl bg-purple-50 border border-purple-100 flex items-center justify-center text-purple-600 font-bold text-sm">4</div>
+            <div class="space-y-1">
+              <h4 class="font-bold text-[color:var(--ink)] text-sm">Implement & Deploy</h4>
+              <p class="text-xs text-[color:var(--muted)] font-light leading-relaxed">Copy JSON data directly into your self-hosted n8n editor, run migrations, and launch your systems.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[color:var(--bg-soft)] border border-[color:var(--line)] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <h5 class="font-bold text-[color:var(--ink)] text-xs">Ready to see a production example?</h5>
+            <p class="text-[11px] text-[color:var(--muted)] font-light">Inspect how RAG and n8n combine to respond to business inquiries autonomously.</p>
+          </div>
+          <a 
+            href="/resources/n8n-ai-powered-email-automation-rag/" 
+            class="h-9 px-4 inline-flex items-center justify-center rounded-xl bg-[color:var(--accent)] hover:bg-[color:var(--accent-strong)] text-white text-xs font-bold transition select-none cursor-pointer"
+          >
+            Review Email RAG Blueprint &rarr;
+          </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Client-Side Category Filtering & Newsletter Script -->
+  <!-- Why Smesh Blueprints Section -->
+  <section class="border-t border-[color:var(--line)] py-16 md:py-20 text-left font-sans">
+    <div class="site-shell">
+      <div class="max-w-4xl space-y-10">
+        <div class="space-y-2">
+          <span class="px-2.5 py-0.5 rounded bg-[color:var(--accent-soft)]/20 text-[color:var(--accent-strong)] text-[10px] font-bold uppercase tracking-wider select-none">Our Standards</span>
+          <h2 class="text-3xl font-extrabold text-[color:var(--ink)] tracking-tight">Why These Blueprints Are Different</h2>
+        </div>
+
+        <div class="grid gap-6 md:grid-cols-3">
+          <!-- Card 1 -->
+          <div class="ambient-panel p-6 border border-[color:var(--line)] bg-[color:var(--surface)]/45 rounded-2xl space-y-3">
+            <div class="text-[color:var(--accent-strong)]">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h4 class="font-bold text-[color:var(--ink)] text-sm">Production-Tested Patterns</h4>
+            <p class="text-xs text-[color:var(--muted-soft)] font-light leading-relaxed">
+              No generic tutorials. These setups have been deployed, audited, and optimized in active client systems.
+            </p>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="ambient-panel p-6 border border-[color:var(--line)] bg-[color:var(--surface)]/45 rounded-2xl space-y-3">
+            <div class="text-orange-600">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+            </div>
+            <h4 class="font-bold text-[color:var(--ink)] text-sm">Self-Hosted Focus</h4>
+            <p class="text-xs text-[color:var(--muted-soft)] font-light leading-relaxed">
+              We design workflows around open-source tools (n8n, Supabase, Qdrant) that bypass vendor locked-in costs.
+            </p>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="ambient-panel p-6 border border-[color:var(--line)] bg-[color:var(--surface)]/45 rounded-2xl space-y-3">
+            <div class="text-emerald-600">
+              <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </div>
+            <h4 class="font-bold text-[color:var(--ink)] text-sm">ROI & Security Driven</h4>
+            <p class="text-xs text-[color:var(--muted-soft)] font-light leading-relaxed">
+              Every system is engineered to minimize tokens, prevent injection vectors, and drive real-world bottom line results.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Need Custom Work? (Conversion Section) -->
+  <section class="border-t border-[color:var(--line)] py-16 md:py-20 bg-[color:var(--ink)] text-[color:var(--bg-soft)] text-left font-sans relative overflow-hidden">
+    <div class="absolute inset-0 opacity-5 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div>
+
+    <div class="site-shell relative z-10">
+      <div class="grid lg:grid-cols-[1.1fr_0.9fr] gap-10 items-center">
+        <div class="space-y-4">
+          <div class="text-[10px] font-bold tracking-widest text-[color:var(--accent)] uppercase flex items-center gap-1.5 select-none">
+            <span class="inline-block w-1.5 h-1.5 rounded-full bg-[color:var(--accent)] animate-pulse"></span>
+            CUSTOM SYSTEMS
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">Need a custom system built for your business?</h2>
+          <p class="text-sm text-[color:var(--meta)] font-light leading-relaxed max-w-xl">
+            If you need help deploying these blueprints, connecting custom APIs, setting up reliable error notifications, or designing a bespoke internal database, book a free strategy call.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 justify-start lg:justify-end">
+          <button
+            type="button"
+            class="trigger-audit-modal inline-flex h-12 px-8 items-center justify-center rounded-xl bg-[color:var(--accent)] hover:bg-[color:var(--accent-strong)] text-white text-xs font-bold transition shadow-md active:scale-[0.98] select-none cursor-pointer text-center font-sans border-none"
+          >
+            Get a Free Audit
+          </button>
+          
+          <a
+            href="https://wa.me/923422222752?text=Hi%20Haider,%20I%20am%20interested%20in%20deploying%20or%20building%20a%20custom%20automation%20workflow."
+            target="_blank"
+            rel="noopener"
+            class="inline-flex h-12 px-8 items-center justify-center rounded-xl border border-[color:var(--line-strong)] bg-white/5 text-white hover:bg-white/10 transition active:scale-[0.98] select-none cursor-pointer text-center font-sans"
+          >
+            Chat on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Client-Side Search, Filter & Sort Logic -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      let currentFilter = 'All';
-      let currentSearch = '';
-
-      const filterButtons = document.querySelectorAll('.resources-filter-btn');
+      // Elements
       const searchInput = document.getElementById('resources-search-input') as HTMLInputElement | null;
-      const cards = document.querySelectorAll('.resources-card');
+      const sortSelect = document.getElementById('resources-sort-select') as HTMLSelectElement | null;
+      const categoryContainer = document.getElementById('category-filters-container');
+      const activeChipsContainer = document.getElementById('active-chips-container');
+      
+      const grid = document.getElementById('resources-grid');
+      const featuredSection = document.getElementById('featured-section');
       const noResultsContainer = document.getElementById('no-results-container');
+      const resetFiltersBtn = document.getElementById('reset-filters-btn');
 
-      const filterCards = () => {
+      if (!grid) return;
+      const cards = Array.from(grid.children) as HTMLElement[];
+
+      // Filter State
+      let currentCategory = 'All';
+      let currentQuery = '';
+      let currentSort = 'newest';
+
+      // Functions
+      const updateFilters = () => {
         let visibleCount = 0;
-        const query = currentSearch.toLowerCase().trim();
+        const query = currentQuery.toLowerCase().trim();
 
+        // 1. Filter Grid Cards
         cards.forEach(card => {
-          const cardCategory = card.getAttribute('data-category') || '';
-          const cardTitle = card.querySelector('h3')?.textContent?.toLowerCase() || '';
-          const cardDesc = card.querySelector('p')?.textContent?.toLowerCase() || '';
+          const cat = card.getAttribute('data-category') || '';
+          const title = card.getAttribute('data-title') || '';
+          const desc = card.querySelector('p')?.textContent?.toLowerCase() || '';
 
-          const matchesCategory = currentFilter === 'All' || cardCategory === currentFilter;
-          const matchesSearch = query === '' || cardTitle.includes(query) || cardDesc.includes(query);
+          const matchesCategory = currentCategory === 'All' || cat === currentCategory;
+          const matchesSearch = query === '' || title.includes(query) || desc.includes(query);
 
           if (matchesCategory && matchesSearch) {
-            (card as HTMLElement).style.display = 'flex';
+            card.style.display = 'flex';
             visibleCount++;
           } else {
-            (card as HTMLElement).style.display = 'none';
+            card.style.display = 'none';
           }
         });
 
+        // 2. Hide / Show Featured section
+        // Hide featured row when any search query or non-All category is selected to avoid cluttering grid results
+        if (featuredSection) {
+          if (currentCategory === 'All' && query === '') {
+            featuredSection.style.display = 'block';
+          } else {
+            featuredSection.style.display = 'none';
+          }
+        }
+
+        // 3. No Results Block
         if (noResultsContainer) {
           if (visibleCount === 0) {
             noResultsContainer.classList.remove('hidden');
@@ -280,100 +390,147 @@ const defaultGradient = 'from-slate-600 via-slate-700 to-slate-800';
             noResultsContainer.classList.remove('block');
           }
         }
+
+        // 4. Render Active Chips
+        renderActiveChips();
       };
 
-      filterButtons.forEach(btn => {
-        btn.addEventListener('click', () => {
-          const filterValue = btn.getAttribute('data-filter') || 'All';
-          currentFilter = filterValue;
+      const sortGrid = () => {
+        const sorted = [...cards];
+        const val = sortSelect ? sortSelect.value : 'newest';
+        currentSort = val;
 
-          filterButtons.forEach(b => {
-            b.classList.remove('border-[color:var(--accent)]', 'bg-[color:var(--accent-soft)]', 'text-[color:var(--accent-strong)]', 'shadow-sm');
-            b.classList.add('border-[color:var(--line)]', 'bg-[color:var(--surface)]/40', 'text-[color:var(--muted)]');
-          });
-
-          btn.classList.remove('border-[color:var(--line)]', 'bg-[color:var(--surface)]/40', 'text-[color:var(--muted)]');
-          btn.classList.add('border-[color:var(--accent)]', 'bg-[color:var(--accent-soft)]', 'text-[color:var(--accent-strong)]', 'shadow-sm');
-
-          filterCards();
+        sorted.sort((a, b) => {
+          if (val === 'newest') {
+            const tA = parseInt(a.getAttribute('data-timestamp') || '0');
+            const tB = parseInt(b.getAttribute('data-timestamp') || '0');
+            return tB - tA; // Newest first
+          } else if (val === 'popular') {
+            const dA = parseInt(a.getAttribute('data-downloads') || '0');
+            const dB = parseInt(b.getAttribute('data-downloads') || '0');
+            return dB - dA; // Most popular first
+          } else if (val === 'az') {
+            const titleA = a.getAttribute('data-title') || '';
+            const titleB = b.getAttribute('data-title') || '';
+            return titleA.localeCompare(titleB);
+          } else if (val === 'setup') {
+            const minA = parseInt(a.getAttribute('data-setup-mins') || '0');
+            const minB = parseInt(b.getAttribute('data-setup-mins') || '0');
+            return minA - minB; // Shortest first
+          }
+          return 0;
         });
-      });
+
+        // Reappend elements to main grid in sorted order
+        sorted.forEach(card => grid.appendChild(card));
+      };
+
+      const renderActiveChips = () => {
+        if (!activeChipsContainer) return;
+        activeChipsContainer.innerHTML = '';
+
+        let chipsHtml = '';
+
+        if (currentCategory !== 'All') {
+          chipsHtml += `
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[color:var(--accent-soft)]/20 border border-[color:var(--accent)]/30 text-[10px] text-[color:var(--accent-strong)] font-bold uppercase select-none font-sans">
+              Category: ${currentCategory}
+              <button type="button" id="clear-cat-chip" class="cursor-pointer hover:text-[color:var(--ink)] focus:outline-none ml-1 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+          `;
+        }
+
+        if (currentQuery !== '') {
+          chipsHtml += `
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[color:var(--bg-soft)] border border-[color:var(--line)] text-[10px] text-[color:var(--ink)] font-bold uppercase select-none font-sans">
+              Search: "${currentQuery}"
+              <button type="button" id="clear-search-chip" class="cursor-pointer hover:text-red-500 focus:outline-none ml-1 transition">
+                <svg xmlns="http://www.w3.org/2000/svg" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+              </button>
+            </div>
+          `;
+        }
+
+        if (currentCategory !== 'All' || currentQuery !== '') {
+          chipsHtml += `
+            <button type="button" id="clear-all-chips" class="text-[9px] font-bold text-[color:var(--muted)] hover:text-red-500 transition cursor-pointer select-none font-sans outline-none uppercase tracking-wider ml-1">
+              Clear All
+            </button>
+          `;
+        }
+
+        activeChipsContainer.innerHTML = chipsHtml;
+
+        // Bind chip click events
+        document.getElementById('clear-cat-chip')?.addEventListener('click', () => {
+          const firstPill = categoryContainer?.querySelector('[data-category="All"]') as HTMLButtonElement | null;
+          if (firstPill) firstPill.click();
+        });
+
+        document.getElementById('clear-search-chip')?.addEventListener('click', () => {
+          if (searchInput) {
+            searchInput.value = '';
+            currentQuery = '';
+            updateFilters();
+          }
+        });
+
+        document.getElementById('clear-all-chips')?.addEventListener('click', () => {
+          // Clear Search
+          if (searchInput) searchInput.value = '';
+          currentQuery = '';
+
+          // Reset Category to All
+          const firstPill = categoryContainer?.querySelector('[data-category="All"]') as HTMLButtonElement | null;
+          if (firstPill) firstPill.click();
+          else updateFilters();
+        });
+      };
+
+      // Listeners
+      if (categoryContainer) {
+        const buttons = categoryContainer.querySelectorAll('.category-pill-btn') as NodeListOf<HTMLButtonElement>;
+        buttons.forEach(btn => {
+          btn.addEventListener('click', () => {
+            currentCategory = btn.getAttribute('data-category') || 'All';
+
+            // Update Active Pill Styles
+            buttons.forEach(b => {
+              b.classList.remove('border-[color:var(--accent)]', 'bg-[color:var(--accent-soft)]', 'text-[color:var(--accent-strong)]', 'shadow-sm');
+              b.classList.add('border-[color:var(--line)]', 'bg-[color:var(--surface)]/40', 'text-[color:var(--muted)]');
+            });
+            btn.classList.remove('border-[color:var(--line)]', 'bg-[color:var(--surface)]/40', 'text-[color:var(--muted)]');
+            btn.classList.add('border-[color:var(--accent)]', 'bg-[color:var(--accent-soft)]', 'text-[color:var(--accent-strong)]', 'shadow-sm');
+
+            updateFilters();
+          });
+        });
+      }
 
       searchInput?.addEventListener('input', (e) => {
-        currentSearch = (e.target as HTMLInputElement).value;
-        filterCards();
+        currentQuery = (e.target as HTMLInputElement).value;
+        updateFilters();
       });
 
-      // Newsletter Signup Script
-      const newsletterStrip = document.querySelector('.newsletter-signup-strip');
-      if (newsletterStrip) {
-        const form = newsletterStrip.querySelector('.newsletter-signup-form');
-        if (form) {
-          form.addEventListener('submit', async (e) => {
-            e.preventDefault();
+      sortSelect?.addEventListener('change', () => {
+        sortGrid();
+      });
 
-            const resourceSlug = newsletterStrip.getAttribute('data-resource-slug') || 'resources-hub';
-            const resourceType = newsletterStrip.getAttribute('data-resource-type') || 'newsletter';
-            const input = form.querySelector('input[type="email"]') as HTMLInputElement | null;
-            const submitBtn = form.querySelector('.submit-btn') as HTMLButtonElement | null;
-            const submitText = submitBtn?.querySelector('span');
-            const spinner = submitBtn?.querySelector('.spinner');
-            const messageBox = newsletterStrip.querySelector('.message-box') as HTMLDivElement | null;
+      resetFiltersBtn?.addEventListener('click', () => {
+        // Clear search
+        if (searchInput) searchInput.value = '';
+        currentQuery = '';
 
-            if (!input || !submitBtn || !messageBox) return;
+        // Reset category to All
+        const firstPill = categoryContainer?.querySelector('[data-category="All"]') as HTMLButtonElement | null;
+        if (firstPill) firstPill.click();
+        else updateFilters();
+      });
 
-            const email = input.value.trim();
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-            if (!email || !emailRegex.test(email)) {
-              messageBox.textContent = "Please enter a valid email";
-              messageBox.className = 'message-box block mt-2.5 text-xs text-rose-400 font-semibold text-center bg-rose-950/20 border border-rose-900/30 py-2.5 rounded-xl';
-              messageBox.classList.remove('hidden');
-              return;
-            }
-
-            input.disabled = true;
-            submitBtn.disabled = true;
-            if (submitText) submitText.textContent = 'Joining...';
-            if (spinner) spinner.classList.remove('hidden');
-            messageBox.classList.add('hidden');
-
-            try {
-              const { supabase } = await import('../../lib/supabase');
-              const { error } = await supabase.from('email_leads').insert([
-                {
-                  email: email,
-                  resource_id: null,
-                  resource_slug: resourceSlug,
-                  resource_type: resourceType
-                }
-              ]);
-
-              if (error) throw error;
-
-              newsletterStrip.innerHTML = `<div class="absolute inset-0 opacity-5 bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px] pointer-events-none"></div><div class="relative z-10 flex items-center justify-center py-8 text-emerald-450 font-bold text-xs sm:text-sm font-sans text-center px-4"><p>✓ Subscribed! Free blueprints and weekly n8n configs are on the way to your inbox. ⚡</p></div>`;
-              console.log(`Newsletter signup: ${email}`);
-            } catch (err: any) {
-              console.error('Failed to subscribe:', err);
-
-              input.disabled = false;
-              submitBtn.disabled = false;
-              if (submitText) submitText.textContent = 'Join the List';
-              if (spinner) spinner.classList.add('hidden');
-
-              const isDuplicate = err.code === '23505' || err.message?.includes('duplicate');
-              if (isDuplicate) {
-                messageBox.textContent = "You're already on the list! 🎉";
-                messageBox.className = 'message-box block mt-2.5 text-xs text-amber-400 font-semibold text-center bg-amber-950/20 border border-amber-900/30 py-2.5 rounded-xl';
-              } else {
-                messageBox.textContent = "Something went wrong. Please try again.";
-                messageBox.className = 'message-box block mt-2.5 text-xs text-rose-400 font-semibold text-center bg-rose-950/20 border border-rose-900/30 py-2.5 rounded-xl';
-              }
-              messageBox.classList.remove('hidden');
-            }
-          });
-        }
-      }
+      // Initial Sort (Newest first)
+      sortGrid();
     });
   </script>
 </BaseLayout>
