@@ -47,7 +47,7 @@ const schema = {
       </div>
       <div class="sample-grid">
         {demoVideos.map((video) => (
-          <article class="sample-card">
+          <article class="sample-card" id={video.id}>
             <div class="sample-media">
               <video controls playsinline preload="none" poster={video.posterLandscape}>
                 <source src={video.landscape} type="video/mp4" />
@@ -77,7 +77,7 @@ const schema = {
         <p class="muted">Labeled Simulated demo. They run only in this page and send zero visitor data anywhere.</p>
       </div>
 
-      <article class="idemo" data-lead-demo>
+      <article class="idemo" id="lead-handling-demo" data-lead-demo>
         <header class="idemo-head">
           <span class="sim-badge">Simulated demo</span>
           <h3>Lead-handling chat and live owner alert</h3>
@@ -115,7 +115,7 @@ const schema = {
         </div>
       </article>
 
-      <article class="idemo" data-previewer>
+      <article class="idemo" id="ad-previewer" data-previewer>
         <header class="idemo-head">
           <span class="sim-badge">Simulated demo</span>
           <h3>Ad previewer in phone and desktop frames</h3>
@@ -159,7 +159,7 @@ const schema = {
         <script type="application/json" data-transcripts set:html={JSON.stringify(Object.fromEntries(demoVideos.map((v) => [v.id, v.transcript])))} />
       </article>
 
-      <article class="idemo">
+      <article class="idemo" id="before-after">
         <header class="idemo-head">
           <span class="sim-badge">Simulated demo</span>
           <h3>Before / after design slider</h3>

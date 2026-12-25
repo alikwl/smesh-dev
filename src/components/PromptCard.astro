@@ -1,0 +1,25 @@
+---
+import type { PromptCard } from '../data/resources';
+
+interface Props {
+  card: PromptCard;
+  index?: number;
+}
+const { card, index } = Astro.props;
+---
+
+<article class="prompt-card" data-prompt-card>
+  <header class="prompt-card-head">
+    <div>
+      {index !== undefined && <p class="prompt-index">Prompt {String(index + 1).padStart(2, '0')}</p>}
+      <h3>{card.title}</h3>
+      <p class="prompt-use">{card.use}</p>
+    </div>
+    <button type="button" class="copy-btn" data-copy-prompt aria-label={'Copy prompt: ' + card.title}>
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+      <span data-copy-label>Copy prompt</span>
+    </button>
+  </header>
+  <pre class="prompt-text" tabindex="0" data-prompt-text>{card.prompt}</pre>
+  <p class="sr-only" aria-live="polite" data-copy-status></p>
+</article>

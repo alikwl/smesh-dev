@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Mascot from '../../components/Mascot.astro';
+import { blogOutlines, checkedOn } from '../../data/resources';
+import '../../styles/phase5.css';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Blog outlines — Smesh.dev',
+  url: 'https://smesh.dev/blog/',
+  description: 'Seven upcoming editorial blog outlines from Smesh.dev, shared for review before publication.',
+};
+---
+
+<BaseLayout
+  title="Blog — 7 upcoming article outlines"
+  description="Seven practical blog outlines from Smesh.dev, shown for review before publication. Each outline has a direct answer, a section breakdown, one related service, and one demo."
+  path="/blog"
+  schema={schema}
+>
+  <section class="page-hero blog-hero">
+    <div class="shell blog-hero-grid">
+      <div>
+        <p class="kicker"><span class="live-dot"></span> Blog · Editorial outlines</p>
+        <h1>Seven articles, <em>outlined first.</em></h1>
+        <p class="lede">These are upcoming article outlines, shared for review. None of them is published yet, so there are no publication dates, views, or reader numbers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#outlines">Review the outlines</a>
+          <a class="text-link" href="/resources/">Go to Resources</a>
+        </div>
+      </div>
+      <div class="blog-hero-mascot">
+        <Mascot pose="thinking" size="md" layout="stack" align="center" caption="Outlines first. Full articles come after review." animate="tilt" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="outlines" aria-labelledby="outlines-title">
+    <div class="shell">
+      <div class="section-head res-head">
+        <div>
+          <p class="kicker">Ready for review · {checkedOn}</p>
+          <h2 id="outlines-title">The outline <em>list.</em></h2>
+        </div>
+        <p class="muted">Each outline gives the target reader, the direct answer, the planned sections, and exactly one service and one demo it will link to.</p>
+      </div>
+
+      <div class="outline-list">
+        {blogOutlines.map((o, i) => (
+          <article class:list={['outline', i % 3 === 0 && 'outline-feature']} id={'outline-' + o.number}>
+            <div class="outline-side">
+              <span class="outline-num" aria-hidden="true">{o.number}</span>
+              <span class="outline-status">Upcoming · outline for review</span>
+            </div>
+            <div class="outline-body">
+              <h3>{o.title}</h3>
+              <p class="outline-audience"><span>Target audience</span>{o.audience}</p>
+              <div class="outline-thesis">
+                <span>Direct answer</span>
+                <p>{o.thesis}</p>
+              </div>
+              <div class="outline-sections">
+                <span>Planned sections</span>
+                <ol>
+                  {o.sections.map((s) => <li>{s}</li>)}
+                </ol>
+              </div>
+              <div class="outline-links">
+                <a href={o.service.href}><span>Service</span>{o.service.label}</a>
+                <a href={o.demo.href}><span>Demo</span>{o.demo.label}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="shell cta-inner">
+      <p class="kicker">While the articles are in review</p>
+      <h2>The walkthroughs are <em>ready now.</em></h2>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/resources/">Open Resources</a>
+        <a class="btn btn-cream" href="/contact/">Start a Project Brief</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

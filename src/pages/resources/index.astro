@@ -1,0 +1,266 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Mascot from '../../components/Mascot.astro';
+import PromptCard from '../../components/PromptCard.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import { walkthroughs, promptPacks, galleryItems, galleryIndustries, checkedOn } from '../../data/resources';
+import '../../styles/phase5.css';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Resources — Smesh.dev',
+  url: 'https://smesh.dev/resources/',
+  description: 'Step-by-step AI walkthroughs, copyable prompt packs, and concept sample ads from Smesh.dev.',
+  hasPart: walkthroughs.map((w) => ({
+    '@type': 'HowTo',
+    name: w.title,
+    url: 'https://smesh.dev/resources/' + w.slug + '/',
+  })),
+};
+---
+
+<BaseLayout
+  title="Resources — AI walkthroughs, prompt packs, and ad samples"
+  description="Three dated, step-by-step AI walkthroughs with free vs paid tool costs, copyable prompt packs with before/after examples, and concept sample ads filterable by industry."
+  path="/resources"
+  schema={schema}
+>
+  <section class="page-hero res-hero">
+    <div class="shell res-hero-grid">
+      <div>
+        <p class="kicker"><span class="live-dot"></span> Resources · Checked {checkedOn}</p>
+        <h1>Practical AI workflows you can <em>run yourself.</em></h1>
+        <p class="lede">Three complete walkthroughs, three copyable prompt packs with real before/after examples, and a gallery of concept sample ads. Every tool lists what is free and what costs money.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#walkthroughs">Start a walkthrough</a>
+          <a class="text-link" href="#prompt-packs">Jump to prompt packs</a>
+        </div>
+      </div>
+      <div class="res-hero-mascot">
+        <Mascot pose="pointing" size="md" layout="stack" align="center" caption="Pick a workflow. Copy the prompt. Check the result yourself." animate="bob" />
+      </div>
+    </div>
+  </section>
+
+  <nav class="res-jump" aria-label="Resources sections">
+    <div class="shell res-jump-row">
+      <a href="#walkthroughs">Walkthroughs</a>
+      <a href="#prompt-packs">Prompt packs</a>
+      <a href="#ad-gallery">Ad sample gallery</a>
+      <a href="/blog/">Blog outlines</a>
+    </div>
+  </nav>
+
+  <section class="section" id="walkthroughs" aria-labelledby="walkthroughs-title">
+    <div class="shell">
+      <div class="section-head res-head">
+        <div>
+          <p class="kicker">Step-by-step</p>
+          <h2 id="walkthroughs-title">Three tested <em>walkthroughs.</em></h2>
+        </div>
+        <p class="muted">Each guide lists prerequisites, numbered steps, copyable prompts, troubleshooting, and free vs paid costs checked on {checkedOn}.</p>
+      </div>
+      <div class="walk-list">
+        {walkthroughs.map((w, i) => (
+          <article class:list={['walk-card', i === 0 && 'walk-card-feature']}>
+            <div class="walk-card-num" aria-hidden="true">{w.number}</div>
+            <div class="walk-card-body">
+              <p class="kicker">{w.tool} · {w.time}</p>
+              <h3><a href={'/resources/' + w.slug + '/'}>{w.title}</a></h3>
+              <p>{w.summary}</p>
+              <p class="walk-audience"><strong>For:</strong> {w.audience}</p>
+              <div class="walk-links">
+                <a class="btn btn-navy" href={'/resources/' + w.slug + '/'}>Read the walkthrough</a>
+                <a class="text-link" href={w.service.href}>{w.service.label}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-cream res-packs" id="prompt-packs" aria-labelledby="packs-title">
+    <div class="shell">
+      <div class="section-head res-head">
+        <div>
+          <p class="kicker">Copy and use</p>
+          <h2 id="packs-title">Copyable prompt <em>packs.</em></h2>
+        </div>
+        <p class="muted">Replace the parts in [square brackets] with your own details. Each pack shows the raw input beside a structured example of the output it asks for.</p>
+      </div>
+
+      {promptPacks.map((pack, pi) => (
+        <div class="pack" id={pack.id} aria-labelledby={pack.id + '-title'}>
+          <div class="pack-head">
+            <p class="pack-num" aria-hidden="true">Pack {String(pi + 1).padStart(2, '0')}</p>
+            <div>
+              <h3 id={pack.id + '-title'}>{pack.title}</h3>
+              <p>{pack.intro}</p>
+              <a class="text-link" href={'/resources/' + pack.walkthroughSlug + '/'}>Follow the {pack.workflow.toLowerCase()} walkthrough</a>
+            </div>
+          </div>
+          <div class="prompt-grid">
+            {pack.prompts.map((card, i) => <PromptCard card={card} index={i} />)}
+          </div>
+          <BeforeAfter pack={pack} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" id="ad-gallery" aria-labelledby="gallery-title">
+    <div class="shell">
+      <div class="section-head res-head">
+        <div>
+          <p class="kicker">Ad sample gallery</p>
+          <h2 id="gallery-title">Sample ads, sorted by <em>industry.</em></h2>
+        </div>
+        <p class="muted">Studio sample videos rendered with Remotion. Fictional brands are labelled Concept sample. Filter by industry, then switch between 9:16 and 16:9.</p>
+      </div>
+
+      <div class="gallery-filters" role="group" aria-label="Filter ad samples by industry">
+        {galleryIndustries.map((ind, i) => (
+          <button type="button" class="filter-btn" data-gallery-filter={ind.id} aria-pressed={i === 0 ? 'true' : 'false'}>{ind.label}</button>
+        ))}
+      </div>
+      <p class="gallery-count" aria-live="polite" data-gallery-count>Showing {galleryItems.length} of {galleryItems.length} samples</p>
+
+      <div class="gallery-grid" data-gallery-grid>
+        {galleryItems.map((item) => (
+          <article class="gallery-card" data-industry={item.industry} data-gallery-card>
+            <div class="gallery-media is-vertical" data-gallery-media>
+              <video
+                controls
+                playsinline
+                preload="none"
+                poster={item.posterVertical}
+                data-vertical={item.vertical}
+                data-landscape={item.landscape}
+                data-poster-vertical={item.posterVertical}
+                data-poster-landscape={item.posterLandscape}
+                aria-label={item.title + ' video'}
+              >
+                <source src={item.vertical} type="video/mp4" />
+              </video>
+              <span class="concept-badge">{item.label}</span>
+            </div>
+            <div class="gallery-body">
+              <div class="gallery-meta">
+                <span class="gallery-industry">{item.industryLabel}</span>
+                <span>{item.duration}</span>
+              </div>
+              <h3>{item.title}</h3>
+              <div class="ratio-toggle" role="group" aria-label={'Aspect ratio for ' + item.title}>
+                <button type="button" class="ratio-btn" data-ratio="vertical" aria-pressed="true">9:16</button>
+                <button type="button" class="ratio-btn" data-ratio="landscape" aria-pressed="false">16:9</button>
+              </div>
+              <p class="gallery-why">What makes it work</p>
+              <ul class="gallery-breakdown">
+                {item.breakdown.map((line) => <li>{line}</li>)}
+              </ul>
+              <div class="gallery-links">
+                <a href="/services/video-creation/">Video Creation service</a>
+                <a href={'/demos/#' + item.videoId}>See it on Demos</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="shell cta-inner">
+      <p class="kicker">Want it built for you?</p>
+      <h2>Get the workflow set up <em>properly.</em></h2>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/contact/">Start a Project Brief</a>
+        <a class="btn btn-cream" href="/blog/">See the blog outlines</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const fallbackCopy = (text: string) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    area.remove();
+    return ok;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-prompt-card]').forEach((card) => {
+    const button = card.querySelector<HTMLButtonElement>('[data-copy-prompt]');
+    const label = card.querySelector<HTMLElement>('[data-copy-label]');
+    const status = card.querySelector<HTMLElement>('[data-copy-status]');
+    const pre = card.querySelector<HTMLElement>('[data-prompt-text]');
+    if (!button || !label || !pre) return;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const text = pre.textContent ?? '';
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        ok = fallbackCopy(text);
+      }
+      label.textContent = ok ? 'Copied!' : 'Select and copy';
+      button.classList.toggle('is-copied', ok);
+      if (status) status.textContent = ok ? 'Prompt copied to clipboard.' : 'Copy failed. Select the prompt text and copy it manually.';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = 'Copy prompt';
+        button.classList.remove('is-copied');
+        if (status) status.textContent = '';
+      }, 2200);
+    });
+  });
+
+  const filters = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-gallery-card]')];
+  const count = document.querySelector<HTMLElement>('[data-gallery-count]');
+  filters.forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('data-gallery-filter') || 'all';
+      filters.forEach((b) => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
+      let shown = 0;
+      cards.forEach((card) => {
+        const match = id === 'all' || card.dataset.industry === id;
+        card.hidden = !match;
+        if (match) shown += 1;
+        if (!match) card.querySelector('video')?.pause();
+      });
+      if (count) count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' samples';
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>('[data-gallery-card]').forEach((card) => {
+    const media = card.querySelector<HTMLElement>('[data-gallery-media]');
+    const video = card.querySelector<HTMLVideoElement>('video');
+    const buttons = [...card.querySelectorAll<HTMLButtonElement>('[data-ratio]')];
+    buttons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const ratio = button.getAttribute('data-ratio') === 'landscape' ? 'landscape' : 'vertical';
+        buttons.forEach((b) => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
+        if (!video || !media) return;
+        video.pause();
+        const src = ratio === 'vertical' ? video.dataset.vertical : video.dataset.landscape;
+        const poster = ratio === 'vertical' ? video.dataset.posterVertical : video.dataset.posterLandscape;
+        video.poster = poster || '';
+        video.src = src || '';
+        media.classList.toggle('is-vertical', ratio === 'vertical');
+        media.classList.toggle('is-landscape', ratio === 'landscape');
+      });
+    });
+  });
+</script>

@@ -1,0 +1,25 @@
+---
+import type { PromptPack } from '../data/resources';
+interface Props { pack: PromptPack }
+const { pack } = Astro.props;
+---
+
+<div class="ba-box" data-before-after>
+  <div class="ba-box-head">
+    <p class="kicker">Before / After</p>
+    <h3>Raw input vs structured output</h3>
+  </div>
+  <div class="ba-box-grid">
+    <figure class="ba-panel ba-panel-before">
+      <figcaption><span class="ba-label">Before</span> Raw, unstructured input</figcaption>
+      <img src={pack.before.src} alt={pack.before.alt} width={pack.before.width} height={pack.before.height} loading="lazy" decoding="async" />
+      <p>{pack.before.text}</p>
+    </figure>
+    <figure class="ba-panel ba-panel-after">
+      <figcaption><span class="ba-label ba-label-after">After</span> Structured output</figcaption>
+      <img src={pack.after.src} alt={pack.after.alt} width={pack.after.width} height={pack.after.height} loading="lazy" decoding="async" />
+      <p>{pack.after.text}</p>
+    </figure>
+  </div>
+  <p class="ba-stamp"><span>Tool + date</span> {pack.stamp}</p>
+</div>

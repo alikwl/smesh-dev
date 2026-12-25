@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Mascot from '../../components/Mascot.astro';
+import PromptCard from '../../components/PromptCard.astro';
+import BeforeAfter from '../../components/BeforeAfter.astro';
+import { walkthroughs, promptPacks, checkedOn } from '../../data/resources';
+import '../../styles/phase5.css';
+
+export function getStaticPaths() {
+  return walkthroughs.map((w) => ({ params: { slug: w.slug }, props: { walkthrough: w } }));
+}
+
+const { walkthrough: w } = Astro.props;
+const pack = promptPacks.find((p) => p.id === w.packId)!;
+const others = walkthroughs.filter((o) => o.slug !== w.slug);
+const url = 'https://smesh.dev/resources/' + w.slug + '/';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: w.title,
+    description: w.summary,
+    url,
+    dateModified: '2026-12-26',
+    step: w.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.title, text: s.body })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Resources', item: 'https://smesh.dev/resources/' },
+      { '@type': 'ListItem', position: 2, name: w.shortTitle, item: url },
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title={w.title}
+  description={w.summary}
+  path={'/resources/' + w.slug}
+  type="article"
+  schema={schema}
+>
+  <section class="page-hero wt-hero">
+    <div class="shell">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <a href="/resources/">Resources</a> <span aria-hidden="true">/</span> <span>Walkthrough {w.number}</span>
+      </nav>
+      <div class="wt-hero-grid">
+        <div>
+          <p class="kicker"><span class="live-dot"></span> {w.tool} · Dated {checkedOn}</p>
+          <h1>{w.title}</h1>
+          <p class="lede">{w.summary}</p>
+          <dl class="wt-facts">
+            <div><dt>For</dt><dd>{w.audience}</dd></div>
+            <div><dt>Time</dt><dd>{w.time}</dd></div>
+          </dl>
+        </div>
+        <div class="wt-hero-mascot">
+          <Mascot pose={w.mascot} size="sm" layout="stack" align="center" animate />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wt-costs" aria-labelledby="costs-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">Costs</p>
+        <h2 id="costs-title">Free vs <em>paid.</em></h2>
+        <p class="muted">Prices checked on the providers’ public pricing pages on {checkedOn}. Plans and limits change, so confirm before you pay.</p>
+      </div>
+      <div class="cost-table-wrap">
+        <table class="cost-table">
+          <thead>
+            <tr><th scope="col">Tool</th><th scope="col">Free</th><th scope="col">Paid</th></tr>
+          </thead>
+          <tbody>
+            {w.costs.map((c) => (
+              <tr>
+                <th scope="row">{c.tool}</th>
+                <td data-label="Free">{c.free}</td>
+                <td data-label="Paid">{c.paid}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section wt-prereq" aria-labelledby="prereq-title">
+    <div class="shell wt-prereq-grid">
+      <div>
+        <p class="kicker">Before you start</p>
+        <h2 id="prereq-title">Prerequisites</h2>
+      </div>
+      <ul class="plain-list">
+        {w.prerequisites.map((p) => <li>{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="steps-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">Steps</p>
+        <h2 id="steps-title">Do it in <em>{w.steps.length} steps.</em></h2>
+      </div>
+      <ol class="wt-steps">
+        {w.steps.map((s, i) => {
+          const prompt = s.promptId ? w.prompts.find((p) => p.id === s.promptId) : undefined;
+          return (
+            <li class="wt-step">
+              <div class="wt-step-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</div>
+              <div class="wt-step-body">
+                <h3>{s.title}</h3>
+                <p>{s.body}</p>
+                {prompt && <PromptCard card={prompt} />}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section band-cream" aria-labelledby="example-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">Worked example</p>
+        <h2 id="example-title">Before / <em>After</em></h2>
+      </div>
+      <BeforeAfter pack={pack} />
+      {w.slug === 'one-page-shop-with-claude' && (
+        <p class="wt-download"><a class="text-link" href="/images/resources/noor-and-wick-concept-shop.html" download>Download the concept shop HTML shown above</a> · Concept sample, fictional brand, placeholder WhatsApp number.</p>
+      )}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="trouble-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">If something goes wrong</p>
+        <h2 id="trouble-title">Troubleshooting</h2>
+      </div>
+      <div class="trouble-list">
+        {w.troubleshooting.map((t) => (
+          <details class="trouble-item">
+            <summary>{t.problem}</summary>
+            <p>{t.fix}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section wt-next" aria-labelledby="next-title">
+    <div class="shell">
+      <div class="wt-next-grid">
+        <a class="wt-next-card wt-next-dark" href={w.service.href}>
+          <p class="kicker">Related service</p>
+          <h2 id="next-title">{w.service.label}</h2>
+          <span>See what Smesh.dev builds →</span>
+        </a>
+        <a class="wt-next-card" href={w.demo.href}>
+          <p class="kicker">Related demo</p>
+          <h3>{w.demo.label}</h3>
+          <span>Watch or try it →</span>
+        </a>
+      </div>
+      <div class="wt-others">
+        <p class="kicker">More walkthroughs</p>
+        <ul>
+          {others.map((o) => <li><a href={'/resources/' + o.slug + '/'}>{o.title}</a></li>)}
+          <li><a href="/resources/#prompt-packs">All prompt packs</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const fallbackCopy = (text: string) => {
+    const area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    area.remove();
+    return ok;
+  };
+
+  document.querySelectorAll<HTMLElement>('[data-prompt-card]').forEach((card) => {
+    const button = card.querySelector<HTMLButtonElement>('[data-copy-prompt]');
+    const label = card.querySelector<HTMLElement>('[data-copy-label]');
+    const status = card.querySelector<HTMLElement>('[data-copy-status]');
+    const pre = card.querySelector<HTMLElement>('[data-prompt-text]');
+    if (!button || !label || !pre) return;
+    let timer = 0;
+    button.addEventListener('click', async () => {
+      const text = pre.textContent ?? '';
+      let ok = false;
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch {
+        ok = fallbackCopy(text);
+      }
+      label.textContent = ok ? 'Copied!' : 'Select and copy';
+      button.classList.toggle('is-copied', ok);
+      if (status) status.textContent = ok ? 'Prompt copied to clipboard.' : 'Copy failed. Select the prompt text and copy it manually.';
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        label.textContent = 'Copy prompt';
+        button.classList.remove('is-copied');
+        if (status) status.textContent = '';
+      }, 2200);
+    });
+  });
+</script>

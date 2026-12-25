@@ -29,6 +29,8 @@ const path = rawPath === '/' ? '/' : rawPath.replace(/\/$/, '') + '/';
     {nav.map((item) => (
       <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
     ))}
+    <a href="/resources/" aria-current={path.startsWith('/resources/') ? 'page' : undefined}>Resources</a>
+    <a href="/blog/" aria-current={path.startsWith('/blog/') ? 'page' : undefined}>Blog</a>
     <a href="/contact/">Start a Project Brief</a>
     <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsappDisplay}</a>
     <a href={site.socials.linkedin}>LinkedIn</a>
