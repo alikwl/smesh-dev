@@ -1,5 +1,6 @@
 ---
 import { contact, packages } from '../data/site';
+import Mascot from './Mascot.astro';
 
 interface Props {
   id?: string;
@@ -70,6 +71,9 @@ const endpoint = import.meta.env.PUBLIC_LEAD_API_URL || 'https://smesh-lead-inta
   </form>
 
   <div class="success-screen" data-lead-success hidden tabindex="-1">
+    <div class="success-mascot">
+      <Mascot pose="celebrating" size="sm" theme="dark" caption="Brief received. Small celebration, then Haider reads it properly." animate="bob" />
+    </div>
     <p class="kicker">Brief received</p>
     <h2>Your brief is with <em>Haider.</em></h2>
     <p class="muted">Confirmation ID: <strong data-lead-id></strong></p>

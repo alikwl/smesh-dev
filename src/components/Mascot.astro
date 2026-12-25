@@ -1,0 +1,84 @@
+---
+/**
+ * Studio mascot companion. Always rendered in normal document flow
+ * (never absolutely positioned), so it cannot cover text, buttons, or inputs.
+ */
+export type MascotPose = 'welcome' | 'thinking' | 'pointing' | 'working' | 'confused' | 'celebrating' | 'sleepy';
+export type MascotMotion = 'float' | 'bob' | 'wave' | 'tilt';
+
+interface Props {
+  pose: MascotPose;
+  caption?: string;
+  size?: 'sm' | 'md' | 'lg';
+  align?: 'start' | 'center' | 'end';
+  /** true = pose default motion, or pick one. Always off under prefers-reduced-motion. */
+  animate?: boolean | MascotMotion;
+  theme?: 'light' | 'dark';
+  eager?: boolean;
+  /** stack = mascot above caption; row = mascot beside caption */
+  layout?: 'stack' | 'row';
+  class?: string;
+  id?: string;
+}
+
+const altByPose: Record<MascotPose, string> = {
+  welcome: 'Smesh.dev studio mascot waving hello',
+  thinking: 'Smesh.dev studio mascot thinking with a hand on its chin',
+  pointing: 'Smesh.dev studio mascot pointing to the side',
+  working: 'Smesh.dev studio mascot sitting at a laptop, focused on shipping code',
+  confused: 'Smesh.dev studio mascot shrugging with a puzzled look',
+  celebrating: 'Smesh.dev studio mascot cheering with both arms raised',
+  sleepy: 'Smesh.dev studio mascot yawning with sleepy closed eyes',
+};
+
+const defaultMotion: Record<MascotPose, MascotMotion> = {
+  welcome: 'wave',
+  thinking: 'tilt',
+  pointing: 'bob',
+  working: 'float',
+  confused: 'tilt',
+  celebrating: 'bob',
+  sleepy: 'float',
+};
+
+const {
+  pose,
+  caption,
+  size = 'md',
+  align = 'start',
+  animate = false,
+  theme = 'light',
+  eager = false,
+  layout = 'row',
+  class: className,
+  id,
+} = Astro.props;
+
+const motion: MascotMotion | null = animate === true ? defaultMotion[pose] : animate === false ? null : animate;
+---
+
+<figure
+  class:list={['mascot-companion', `mascot-${size}`, `mascot-align-${align}`, `mascot-theme-${theme}`, `mascot-layout-${layout}`, className]}
+  data-mascot={pose}
+  data-motion={motion ?? undefined}
+  id={id}
+>
+  <picture class="mascot-figure">
+    <source srcset={`/images/mascot/mascot-${pose}.avif`} type="image/avif" />
+    <img
+      src={`/images/mascot/mascot-${pose}.webp`}
+      alt={altByPose[pose]}
+      width="640"
+      height="640"
+      loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
+      fetchpriority={eager ? 'high' : undefined}
+    />
+  </picture>
+  {caption && (
+    <figcaption class="mascot-bubble">
+      <span class="mascot-bubble-label">Studio mascot</span>
+      <span class="mascot-bubble-text">{caption}</span>
+    </figcaption>
+  )}
+</figure>

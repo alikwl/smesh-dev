@@ -1,0 +1,330 @@
+/* Phase 4 — 7-pose studio mascot system */
+
+.mascot-companion {
+  --mascot-size: 160px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.mascot-sm { --mascot-size: 92px; }
+.mascot-md { --mascot-size: 150px; }
+.mascot-lg { --mascot-size: 230px; }
+
+.mascot-layout-stack {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.mascot-align-start { justify-content: flex-start; margin-right: auto; }
+.mascot-align-center { justify-content: center; margin-inline: auto; }
+.mascot-align-end { justify-content: flex-end; margin-left: auto; }
+.mascot-layout-stack.mascot-align-start { align-items: flex-start; text-align: left; }
+.mascot-layout-stack.mascot-align-end { align-items: flex-end; text-align: right; }
+
+.mascot-figure {
+  display: block;
+  flex: 0 0 auto;
+  width: var(--mascot-size);
+  height: var(--mascot-size);
+}
+
+.mascot-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: 50% 90%;
+}
+
+.mascot-bubble {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  max-width: 30ch;
+  padding: 0.7rem 0.95rem;
+  border-radius: 14px;
+  border: 1px solid var(--paper-line);
+  background: #fffaf5;
+  color: var(--navy);
+  box-shadow: 0 10px 26px rgba(11, 18, 32, 0.08);
+}
+
+.mascot-layout-row .mascot-bubble::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-left: 1px solid var(--paper-line);
+  border-bottom: 1px solid var(--paper-line);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.mascot-layout-stack .mascot-bubble::before {
+  content: "";
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  background: inherit;
+  border-left: 1px solid var(--paper-line);
+  border-top: 1px solid var(--paper-line);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.mascot-bubble-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+.mascot-bubble-text {
+  font-size: 0.95rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.mascot-theme-dark .mascot-bubble {
+  background: var(--navy-raised);
+  border-color: var(--navy-line);
+  color: var(--cream);
+  box-shadow: none;
+}
+
+.mascot-theme-dark .mascot-bubble::before {
+  border-color: var(--navy-line);
+}
+
+/* Dark surfaces: the charcoal-navy body sits close to #0B1220, so give the
+   mascot a warm cream disc to keep the silhouette readable. */
+.mascot-theme-dark .mascot-figure {
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 42%, #f8efe6 0%, var(--cream) 62%, var(--cream-deep) 100%);
+  box-shadow: inset 0 0 0 1px rgba(243, 231, 220, 0.35);
+}
+.mascot-theme-dark .mascot-figure img {
+  transform-origin: 50% 80%;
+  padding: 7%;
+}
+
+/* Placement slots: always in flow */
+.mascot-slot {
+  display: flex;
+  min-width: 0;
+}
+
+.mascot-slot-hero { margin-top: 1.4rem; }
+.mascot-slot-section { margin-top: 1.6rem; margin-bottom: 1.2rem; }
+
+.mascot-band {
+  padding-block: 0 1rem;
+}
+
+.mascot-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2rem;
+  align-items: center;
+}
+
+.notfound-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.success-mascot {
+  margin: 0 0 1rem;
+}
+
+.footer-mascot {
+  margin-top: 1.2rem;
+}
+
+/* Switcher card */
+.mascot-switcher {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 2rem;
+  align-items: center;
+  padding: clamp(1.4rem, 3vw, 2.6rem);
+  border-radius: var(--radius-card);
+  background: var(--navy);
+  color: var(--cream);
+  border: 1px solid var(--navy-line);
+  overflow: hidden;
+}
+
+.mascot-switcher h2 { color: var(--cream); }
+.mascot-switcher .muted { color: #d9cfc6; }
+.mascot-switcher .kicker { color: var(--cream); }
+
+.mascot-switcher-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.3rem;
+}
+
+.mascot-switcher-tab {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--navy-line);
+  background: var(--navy-raised);
+  color: var(--cream);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.mascot-switcher-tab[aria-selected="true"] {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff;
+}
+
+.mascot-switcher-tab:focus-visible {
+  outline: 2px solid var(--crimson);
+  outline-offset: 3px;
+}
+
+.mascot-switcher-stage {
+  display: grid;
+  justify-items: center;
+  min-height: 360px;
+  align-items: center;
+}
+
+.mascot-switcher-stage [hidden] { display: none; }
+
+/* Motion */
+@keyframes mascot-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes mascot-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  40% { transform: translateY(-8px) scale(1.02); }
+  60% { transform: translateY(-3px) scale(1); }
+}
+@keyframes mascot-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-2.5deg); }
+  75% { transform: rotate(2.5deg); }
+}
+@keyframes mascot-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion="float"] .mascot-figure img { animation: mascot-float 4.2s ease-in-out infinite; }
+  [data-motion="bob"] .mascot-figure img { animation: mascot-bob 2.8s ease-in-out infinite; }
+  [data-motion="wave"] .mascot-figure img { animation: mascot-wave 3.2s ease-in-out infinite; }
+  [data-motion="tilt"] .mascot-figure img { animation: mascot-tilt 3.6s ease-in-out infinite; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-figure img,
+  .mascot-companion,
+  .mascot-switcher-tab {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media (max-width: 860px) {
+  .mascot-split,
+  .notfound-grid,
+  .mascot-switcher {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .mascot-lg { --mascot-size: 190px; }
+  .mascot-switcher-stage { min-height: 0; }
+}
+
+@media (max-width: 520px) {
+  .mascot-md { --mascot-size: 112px; }
+  .mascot-lg { --mascot-size: 160px; }
+  .mascot-sm { --mascot-size: 80px; }
+  .mascot-bubble { max-width: 100%; }
+  .mascot-layout-row { align-items: center; }
+}
+
+/* WhatsApp clearance ------------------------------------------------------
+   The floating WhatsApp button is fixed bottom-right on screens wider than
+   640px. Keep every mascot image and caption out of its corner. */
+.footer-mascot {
+  grid-column: 1 / -1;
+  margin-top: 1.4rem;
+  max-width: 36rem;
+}
+
+.footer-mascot .mascot-companion {
+  justify-content: flex-start;
+}
+
+@media (min-width: 641px) {
+  /* Reserve the button's footprint (16px offset + ~134px pill + gap) on the
+     right of the sections whose mascot sits in the right-hand column. */
+  .mascot-band .mascot-split {
+    padding-right: 10.5rem;
+  }
+
+  .mascot-switcher {
+    padding-right: max(clamp(1.4rem, 3vw, 2.6rem), 10.5rem);
+  }
+
+  /* The sleepy mascot lives in the left footer column; keep it clear of the
+     bottom edge where the button floats once the columns stack. */
+  .site-footer {
+    padding-bottom: 7.5rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  /* Stacked footer spans the full width, so hold the mascot back from the
+     right edge by the button footprint. */
+  .footer-mascot {
+    padding-right: 10.5rem;
+    max-width: none;
+  }
+}
+
+@media (min-width: 641px) {
+  /* 404: keep the confused mascot and its caption left of the WhatsApp button. */
+  .notfound-grid {
+    padding-right: 10.5rem;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 860px) {
+  /* Stacked 404: left-align the mascot so its wide caption never reaches the corner. */
+  .notfound-grid > .mascot-companion {
+    align-items: flex-start;
+    text-align: left;
+    margin-inline: 0;
+    padding-right: 0;
+  }
+  .notfound-grid {
+    padding-right: 0;
+  }
+  .notfound-grid > .mascot-companion .mascot-bubble {
+    max-width: min(30ch, calc(100vw - 2rem - 10.5rem));
+  }
+}

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/phase3.css';
+import '../styles/phase4.css';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
@@ -26,7 +27,12 @@ const orgSchema = {
   '@type': 'Organization',
   name: site.name,
   url: site.url,
-  logo: `${site.url}/brand/smesh-logo.png`,
+  logo: {
+    '@type': 'ImageObject',
+    url: `${site.url}/images/brand/smesh-logo-light.png`,
+    width: 1024,
+    height: 1024,
+  },
   email: site.email,
   founder: { '@type': 'Person', name: site.founder },
   sameAs: Object.values(site.socials),
@@ -84,7 +90,10 @@ const schemas = [orgSchema, personSchema, websiteSchema, ...(schema ? (Array.isA
     <meta name="twitter:image" content={site.ogImage} />
     <meta name="twitter:creator" content="@Haider_Aly1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

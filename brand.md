@@ -11,7 +11,11 @@ CSS tokens live in `src/styles/tokens.css`. Do not invent a second palette.
 - Location: Khanewal, Pakistan (PKT / UTC+5)
 - Promise: **100% code ownership. You work directly with the engineer.**
 - Experience claim: **8+ years** building custom digital systems. Confirmed by Haider Ali on 25 Dec 2026. Keep it.
-- Mark: hexagonal **S** logo at `public/brand/smesh-logo.svg` (also `smesh-logo.png` for schema).
+- Mark: the locked hexagonal **S** logo (crimson `#D91E2A` hexagon outline with a geometric `S`), traced from the approved `smesh-logo-v4` artwork. Three variants:
+  - **Dark-surface logo** — `public/images/brand/smesh-logo-dark.svg`, `.png`, `.webp` (1024×1024, transparent background): crimson `#D91E2A` hexagon outline, warm cream `#F3E7DC` geometric `S`. Use on deep navy `#0B1220` and other dark surfaces. The dark footer uses `smesh-logo-dark.svg`.
+  - **Light-surface logo** — `public/images/brand/smesh-logo-light.svg`, `.png`, `.webp` (1024×1024, transparent background): crimson `#D91E2A` hexagon outline, deep navy `#0B1220` geometric `S`. Use on warm cream `#F3E7DC` and other light surfaces. The light navbar uses `smesh-logo-light.svg`. `https://smesh.dev/images/brand/smesh-logo-light.png` is the canonical logo in the `Organization` JSON-LD (`ImageObject`, 1024×1024).
+  - **Favicon set** — deep navy `#0B1220` tile with the crimson hexagon outline and cream geometric `S`: `public/favicon.svg` (rounded tile), `public/favicon.ico` (16/32/48), `public/favicon-32x32.png`, `public/favicon-192x192.png`, `public/favicon-512x512.png`, and `public/apple-touch-icon.png` (180×180, full-bleed square).
+  - The older `public/brand/smesh-logo.svg` / `smesh-logo.png` block-style mark is retired from the site; do not use it for new work.
 - Mascot: the existing 3D matte clay character. Do not redesign it.
 
 ## Color

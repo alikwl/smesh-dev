@@ -1,6 +1,7 @@
 ---
 import { site, contact } from '../data/site';
 import { services } from '../data/services';
+import Mascot from './Mascot.astro';
 
 const studio = [
   { href: '/work/', label: 'Work' },
@@ -54,11 +55,14 @@ const socials = [
           ))}
         </ul>
       </nav>
+      <div class="footer-mascot">
+        <Mascot pose="sleepy" size="sm" theme="dark" caption="Even the mascot clocks out in Khanewal. Replies still land within 4 business hours (PKT)." animate="float" />
+      </div>
     </div>
 
     <div class="footer-brand">
       <a class="footer-logo" href="/" aria-label="Smesh.dev home">
-        <img src="/brand/smesh-logo.svg" alt="" width="64" height="64" />
+        <img src="/images/brand/smesh-logo-dark.svg" alt="" width="64" height="64" />
         <span>Smesh.dev</span>
       </a>
       <p>Independent software and AI studio. {site.promise}</p>

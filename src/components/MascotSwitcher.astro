@@ -1,0 +1,85 @@
+---
+import Mascot, { type MascotPose, type MascotMotion } from './Mascot.astro';
+
+const poses: { pose: MascotPose; label: string; caption: string; motion: MascotMotion }[] = [
+  { pose: 'welcome', label: 'Welcome', caption: 'Hi, welcome in. Look around. The mascot already checked the repo.', motion: 'wave' },
+  { pose: 'thinking', label: 'Thinking', caption: 'Not sure which package fits? Fair. Even I read the menu twice.', motion: 'tilt' },
+  { pose: 'pointing', label: 'Pointing', caption: 'That way. The next step is a short call or a short brief.', motion: 'bob' },
+  { pose: 'working', label: 'Working', caption: 'Building real systems, zero fluff. Commits required.', motion: 'float' },
+  { pose: 'confused', label: 'Confused', caption: 'Hmm. This route is not where I left it. Let us find a better one.', motion: 'tilt' },
+  { pose: 'celebrating', label: 'Celebrating', caption: 'Brief received. Small celebration, then straight to scoping.', motion: 'bob' },
+  { pose: 'sleepy', label: 'Sleepy', caption: 'After hours in Khanewal. Replies still land within 4 business hours (PKT).', motion: 'float' },
+];
+---
+
+<section class="section mascot-switcher-section" aria-labelledby="mascot-switcher-title">
+  <div class="shell">
+    <div class="mascot-switcher" data-mascot-switcher>
+      <div class="mascot-switcher-copy">
+        <p class="kicker">Studio mascot</p>
+        <h2 id="mascot-switcher-title">Meet the studio <em>mascot.</em></h2>
+        <p class="muted">Seven poses, one job: point you to the next step without getting in the way. Pick a pose to see it.</p>
+        <div class="mascot-switcher-tabs" role="tablist" aria-label="Mascot poses">
+          {poses.map((item, index) => (
+            <button
+              type="button"
+              role="tab"
+              id={`mascot-tab-${item.pose}`}
+              class="mascot-switcher-tab"
+              aria-selected={index === 0 ? 'true' : 'false'}
+              aria-controls={`mascot-panel-${item.pose}`}
+              tabindex={index === 0 ? 0 : -1}
+              data-mascot-tab={item.pose}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div class="mascot-switcher-stage">
+        {poses.map((item, index) => (
+          <div
+            role="tabpanel"
+            id={`mascot-panel-${item.pose}`}
+            aria-labelledby={`mascot-tab-${item.pose}`}
+            hidden={index !== 0}
+            data-mascot-panel={item.pose}
+          >
+            <Mascot pose={item.pose} caption={item.caption} size="lg" layout="stack" align="center" animate={item.motion} theme="dark" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mascot-switcher]').forEach((root) => {
+    const tabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-mascot-tab]'));
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-mascot-panel]'));
+    const select = (pose: string, focus = false) => {
+      tabs.forEach((tab) => {
+        const on = tab.dataset.mascotTab === pose;
+        tab.setAttribute('aria-selected', on ? 'true' : 'false');
+        tab.tabIndex = on ? 0 : -1;
+        if (on && focus) tab.focus();
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.dataset.mascotPanel !== pose;
+      });
+    };
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => select(tab.dataset.mascotTab || 'welcome'));
+      tab.addEventListener('keydown', (event) => {
+        const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+        let next = -1;
+        if (event.key in keys) next = (index + keys[event.key] + tabs.length) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        if (next < 0) return;
+        event.preventDefault();
+        select(tabs[next].dataset.mascotTab || 'welcome', true);
+      });
+    });
+  });
+</script>

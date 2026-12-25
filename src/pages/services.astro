@@ -2,6 +2,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { services } from '../data/services';
 import { contact } from '../data/site';
+import Mascot from '../components/Mascot.astro';
 
 const serviceSchema = services.map((service) => ({
   '@context': 'https://schema.org',
@@ -109,6 +110,17 @@ const groups = [
       </div>
     </section>
   ))}
+
+  <section class="section mascot-band" aria-label="Studio mascot at work">
+    <div class="shell mascot-split" data-reveal>
+      <div>
+        <p class="kicker">How the work gets done</p>
+        <h2>Building real systems, <em>zero fluff.</em></h2>
+        <p class="muted">Each service ends with a repository, an environment map, and a walkthrough. The mascot mostly supervises.</p>
+      </div>
+      <Mascot pose="working" size="md" layout="stack" align="center" caption="Building real systems, zero fluff. I mostly supervise." animate="float" />
+    </div>
+  </section>
 
   <section class="cta-band">
     <div class="shell cta-inner" data-reveal>

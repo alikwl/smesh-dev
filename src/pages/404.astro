@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Mascot from '../components/Mascot.astro';
+import { contact } from '../data/site';
 ---
 
 <BaseLayout
@@ -9,14 +11,26 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   noindex
 >
   <section class="page-hero">
-    <div class="shell" data-reveal>
-      <p class="kicker">404</p>
-      <h1>This page is not in the <em>repository.</em></h1>
-      <p class="lede">The route may have moved during the studio rebuild. Use the navigation, or start from the homepage.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/">Back home</a>
-        <a class="btn btn-ghost" href="/contact/">Start a Project Brief</a>
+    <div class="shell notfound-grid" data-reveal>
+      <div>
+        <p class="kicker">404</p>
+        <h1>This page is not in the <em>repository.</em></h1>
+        <p class="lede">The route may have moved during the studio rebuild. The mascot checked twice and is still puzzled. Pick a way back below.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="/">Back home</a>
+          <a class="btn btn-ghost" href="/services/">Browse services</a>
+          <a class="btn btn-navy" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a>
+        </div>
       </div>
+      <Mascot
+        pose="confused"
+        size="lg"
+        layout="stack"
+        align="center"
+        caption="I looked under the commits. This page is not there. Try one of the buttons."
+        animate="tilt"
+        eager
+      />
     </div>
   </section>
 </BaseLayout>
