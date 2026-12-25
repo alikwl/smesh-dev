@@ -1,59 +1,41 @@
-# Smesh.Dev — AI & Digital Automation Studio
+# Smesh.dev
 
-Smesh.Dev is an independent digital systems and automation studio spearheaded by lead engineer Haider Ali under BismillahTC Digital Services, Karachi, Pakistan. We design custom n8n workflows, retail web POS databases, and grounded AI support chatbots to resolve operational bottlenecks for product teams, retailers, and service businesses worldwide.
+Smesh.dev is the independent software and AI studio of Haider Ali, Founder & Product Engineer. The studio designs and ships web apps, AI products, custom tools, and production MVPs.
 
-## Identity & Contact Info
-- **Official Title:** BismillahTC Digital Services (Karachi, Pakistan)
-- **Studio Name:** Smesh.Dev
-- **Lead Developer / Systems Integrator:** Haider Ali
-- **Email:** ali.kwl@live.com
-- **WhatsApp:** [+92 342 2222752](https://wa.me/923422222752)
-- **Website:** [smesh.dev](https://smesh.dev)
-- **GitHub Repository:** [github.com/affaan-m](https://github.com/affaan-m)
+Core promise: 100% code ownership. You work directly with the engineer.
 
-## Navigation Links
-- [Homepage](https://smesh.dev)
-- [About Studio](https://smesh.dev/about/)
-- [Services Index](https://smesh.dev/services/)
-- [Case Studies & Portfolio](https://smesh.dev/portfolio/)
-- [Free Blueprints & Resources](https://smesh.dev/resources/)
-- [Blog / Guides](https://smesh.dev/blog/)
-- [Contact / Audit Form](https://smesh.dev/contact/)
+## Identity
+- Studio: Smesh.dev
+- Founder: Haider Ali
+- Role: Founder & Product Engineer
+- Website: https://smesh.dev
+- Email: ali.kwl@live.com
+- Location: Khanewal, Pakistan
 
-## Core Service Offerings
-We provide custom development and direct integration blueprints across the following service types:
-- **WhatsApp Automation:** Designing interactive 24/7 auto-reply bots, product catalog menus, and order logs connected directly to Supabase and Google Sheets.
-- **AI Support Chatbots:** Training factual, hallucination-free support agents using Retrieval-Augmented Generation (RAG) and vector similarity searches (Supabase pgvector) grounded strictly in company documentation.
-- **Workflow & n8n Automation:** Building secure, flat-rate workflow pipelines connecting Stripe, WhatsApp API, Slack, CRM records, and spreadsheets without recurring third-party platform costs.
-- **Business Websites & SaaS MVPs:** Developing fast static architectures using Astro and Next.js, featuring optimized JSON-LD, 100/100 PageSpeed optimization, and conversion-focused structures.
-- **POS & Inventory Systems:** Creating light POS checkouts, IMEI serial tracking systems, and daily profit report logs designed for standard mobile, garment, or wholesale outlets.
+## Services
+- Web Apps & SaaS
+- AI Products & Agents
+- Internal Ops Consoles & Custom Tools
+- 14-Day Production MVP Sprints
 
-## Blog — Engineering Guides on Automation Setup
-All blog content is dynamically served from a Supabase `blog_posts` table with full SEO metadata, structured Article and FAQPage JSON-LD schemas, and reading-time estimates.
-Read all guides at: [smesh.dev/blog/](https://smesh.dev/blog/)
+## Pages
+- Home: https://smesh.dev/
+- Services: https://smesh.dev/services
+- Work: https://smesh.dev/work
+- Process: https://smesh.dev/process
+- About: https://smesh.dev/about
+- Contact: https://smesh.dev/contact
 
-Featured Articles:
-- **How I Built Smesh.Dev Using AI Vibe Coding:** A transparent build diary covering Astro + Supabase architecture, AI-assisted development with Claude and Cursor, and the full deployment pipeline.
-- **SEO Basics for Service Businesses (2026):** Actionable local SEO, AIO, and GEO checklist for small businesses in Pakistan and internationally.
-- **n8n Automation Ideas for Founders:** Practical n8n workflow blueprints for lead capture, invoicing, CRM sync, and WhatsApp notifications.
-- **Business Website Checklist Pakistan:** Step-by-step guide to launching a professional business website with local hosting, WhatsApp integration, and fast loading.
-- **What Is an AI Support Chatbot (RAG)?:** Explains Retrieval-Augmented Generation, vector search, and how grounded chatbots reduce hallucinations for customer support.
-- **How WhatsApp Automation Helps Local Shops:** Real-world automation patterns for order intake, stock checks, and fulfillment alerts via WhatsApp Business API and n8n.
+## Profiles
+- LinkedIn: https://www.linkedin.com/in/rao-haiderali/
+- LinkedIn Studio: https://www.linkedin.com/company/smesh-dev/
+- X: https://x.com/Haider_Aly1
+- Instagram: https://www.instagram.com/haidr_aly/
+- Instagram Studio: https://www.instagram.com/smesh.dev/
+- Threads: https://www.threads.com/@haidr_aly
+- Threads Studio: https://www.threads.com/@smesh.dev
+- Pinterest: https://www.pinterest.com/smeshdevp/
+- GitHub: https://github.com/alikwl
 
-## Free Blueprints & Resources
-We provide pre-built templates, downloadable guides, and system outlines to accelerate business automation. Resources are gated with email capture and served from a Supabase `resources` table:
-Read all resources at: [smesh.dev/resources/](https://smesh.dev/resources/)
-
-Featured Resources:
-- **n8n WhatsApp Auto-Order Intake Schema:** A step-by-step webhook intake schema to capture, validate, and write WhatsApp orders to Google Sheets and Supabase.
-- **Offline POS SQLite Sync Guide:** An offline-first database queue and synchronization architecture to sync SQLite transactions to central Supabase tables.
-- **Supabase Vector RAG Prompt:** A production-ready pgvector cosine similarity search query and system prompt for support agents.
-- **AIO / SEO / GEO Checklists:** Detailed fundamentals for local service business discoverability and crawler indexing optimization.
-
-## Technical Architecture
-- **Frontend:** Astro 5 (static prerendering with hybrid SSR via @astrojs/node)
-- **Database:** Supabase (PostgreSQL) — tables for blog_posts, resources, leads, demos, portfolio, services
-- **Styling:** Tailwind CSS 3 with custom design tokens
-- **Deployment:** GitHub Pages / Vercel
-- **Automation:** n8n self-hosted workflows
-- **AI:** OpenAI embeddings + Supabase pgvector for RAG chatbots
+## Engineering standards
+Production work uses typed contracts, authenticated APIs, Postgres row-level security, evaluation-backed AI pipelines, CI/CD, and a full repository handoff. Representative builds on the site are labeled as studio showcases, not invented client case studies.
