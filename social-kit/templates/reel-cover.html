@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Smesh.dev — Reel cover template (1080×1920)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .slide{width:1080px;height:1920px;background:var(--navy);color:var(--cream)}
+  /* 4:5 feed-safe zone is the centre 1080×1350 (y 285 → 1635). Guides are hidden in exports. */
+  .safe{position:absolute;left:0;right:0;top:285px;height:1350px;outline:3px dashed rgba(217,30,42,.0);pointer-events:none;z-index:9}
+  body.show-guides .safe{outline-color:rgba(217,30,42,.8)}
+  .rule{width:100%;height:16px;left:0}
+  .hex{right:-300px;top:20px;width:760px;opacity:.07}
+  .brand{left:90px;top:340px}
+  .brand img{width:80px;height:80px}
+  .brand b{font-size:42px}
+  .brand span{font-size:16px;margin-top:6px}
+  .kicker{position:absolute;left:90px;top:506px;font-size:26px}
+  h1{position:absolute;left:86px;top:560px;width:920px;font-size:118px;line-height:1.0}
+  .cream-panel{position:absolute;left:0;right:0;top:1090px;height:545px;background:var(--cream);clip-path:polygon(0 64px,100% 0,100% 100%,0 100%)}
+  .mascot{right:-30px;top:1085px;width:560px;height:560px}
+  .sub{position:absolute;left:90px;top:1240px;width:470px;color:var(--navy);font-size:40px;font-weight:700;line-height:1.25}
+  .sub small{display:block;margin-top:26px;font-family:var(--mono);font-weight:500;font-size:24px;letter-spacing:.04em;color:#1C2433}
+  .tag{position:absolute;left:90px;top:1690px;font-family:var(--mono);font-size:24px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,231,220,.72)}
+  .series{position:absolute;right:90px;top:352px;font-family:var(--mono);font-size:22px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);border:2px solid var(--navy-line);border-radius:999px;padding:12px 22px}
+</style></head>
+<body>
+  <!-- EDIT: keep every headline, logo, and the mascot inside the centre 4:5 zone (y 285–1635). -->
+  <article class="slide navy" data-export="reel-cover-sample">
+    <div class="rule"></div>
+    <div class="safe"></div>
+    <img class="hex" src="../assets/smesh-logo-dark.svg" alt="">
+    <div class="brand"><img src="../assets/smesh-logo-dark.svg" alt="Smesh.dev logo"><div><b>Smesh.dev</b><span>Software &amp; AI studio</span></div></div>
+    <div class="series">Reel</div>
+
+    <div class="kicker">Founder &amp; Product Engineer</div>
+    <h1>Before you<br>hire a studio,<br>ask who <em>owns</em><br>the code.</h1>
+
+    <div class="cream-panel"></div>
+    <p class="sub">You should.<small>100% code ownership. You work directly with the engineer.</small></p>
+    <img class="mascot" src="../assets/mascot-thinking.webp" alt="">
+    <div class="tag">smesh.dev</div>
+  </article>
+</body></html>

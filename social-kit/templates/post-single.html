@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Smesh.dev — single-card post template (1080×1350)</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  .slide{width:1080px;height:1350px}
+  /* Navy stage on the right, cut on a diagonal: dramatic light-vs-dark contrast */
+  .stage{position:absolute;top:0;right:0;width:400px;height:1350px;background:var(--navy);clip-path:polygon(110px 0,100% 0,100% 100%,0 100%)}
+  .hex{right:-210px;top:-170px;width:760px;opacity:.09}
+  .brand{left:84px;top:76px}
+  .brand img{width:84px;height:84px}
+  .brand b{font-size:44px}
+  .brand span{font-size:17px;margin-top:6px}
+  .kicker{position:absolute;left:84px;top:300px;font-size:24px}
+  h1{position:absolute;left:80px;top:346px;width:760px;font-size:104px}
+  h1 em{display:inline-block}
+  .lede{position:absolute;left:84px;top:880px;width:540px;font-size:34px;line-height:1.35;font-weight:500;color:#1C2433}
+  .promise{position:absolute;left:84px;bottom:84px;width:600px}
+  .promise i{display:block;width:72px;height:6px;background:var(--crimson);margin-bottom:22px}
+  .promise p{font-size:32px;font-weight:700;line-height:1.3}
+  .promise small{display:block;margin-top:14px;font-family:var(--mono);font-size:24px;letter-spacing:.06em}
+  .mascot{right:-120px;bottom:250px;width:560px;height:560px}
+  .chip{position:absolute;right:64px;top:96px;z-index:4;font-family:var(--mono);font-size:20px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cream);border:2px solid rgba(243,231,220,.35);border-radius:999px;padding:12px 22px}
+</style></head>
+<body>
+  <!-- EDIT: change the text between the tags. Keep *emphasis* words inside <em>. -->
+  <article class="slide" data-export="post-single-sample">
+    <div class="rule"></div>
+    <div class="stage"></div>
+    <img class="hex" src="../assets/smesh-logo-dark.svg" alt="">
+    <div class="brand"><img src="../assets/smesh-logo-light.svg" alt="Smesh.dev logo"><div><b>Smesh.dev</b><span>Software &amp; AI studio</span></div></div>
+    <div class="chip">8+ years</div>
+
+    <div class="kicker">Independent Software &amp; AI Studio</div>
+    <h1>Built by the<br><em>engineer</em><br>you talk to.</h1>
+    <p class="lede">Web apps, AI products, custom tools, and MVPs. Scoped, built, and handed over by one person.</p>
+
+    <div class="promise"><i></i><p>100% code ownership.<br>You work directly with the engineer.</p><small>smesh.dev</small></div>
+    <img class="mascot" src="../assets/mascot-pointing.webp" alt="">
+  </article>
+</body></html>

@@ -1,0 +1,28 @@
+/* Smesh.dev social kit — shared brand tokens and base styles.
+   Source of truth: /brand.md. Edit copy in the HTML files, not the colors here. */
+@font-face{font-family:'Playfair Display';src:url('../assets/playfair-display-var.woff2') format('woff2');font-weight:400 900}
+@font-face{font-family:'Playfair Display';src:url('../assets/playfair-display-italic-var.woff2') format('woff2');font-weight:400 900;font-style:italic}
+@font-face{font-family:'Plus Jakarta Sans';src:url('../assets/plus-jakarta-sans-var.woff2') format('woff2');font-weight:200 800}
+@font-face{font-family:'JetBrains Mono';src:url('../assets/jetbrains-mono-var.woff2') format('woff2');font-weight:100 800}
+:root{
+  --cream:#F3E7DC; --cream-deep:#EAD9CB; --navy:#0B1220; --navy-raised:#121C2E; --navy-line:#243044; --crimson:#D91E2A;
+  --serif:'Playfair Display',serif; --sans:'Plus Jakarta Sans',sans-serif; --mono:'JetBrains Mono',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#d9cfc6;font-family:var(--sans);display:flex;flex-wrap:wrap;gap:40px;padding:40px}
+.slide{position:relative;overflow:hidden;flex:none;background:var(--cream);color:var(--navy)}
+.slide.navy{background:var(--navy);color:var(--cream)}
+.rule{position:absolute;left:0;top:0;width:16px;height:100%;background:var(--crimson);z-index:5}
+em{font-family:var(--serif);font-style:italic;font-weight:700;color:var(--crimson)}
+.navy em{color:var(--cream);text-decoration:underline;text-decoration-color:var(--crimson);text-decoration-thickness:8px;text-underline-offset:14px}
+.kicker{font-family:var(--mono);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson)}
+.brand{position:absolute;display:flex;align-items:center;gap:18px;z-index:4}
+.brand img{display:block}
+.brand b{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;display:block;line-height:1}
+.brand span{display:block;font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--crimson);font-weight:700}
+.brand.subtle{opacity:.92}
+.brand.subtle b{font-family:var(--sans);font-weight:800}
+h1{font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1.02}
+.mascot{position:absolute;object-fit:contain;z-index:3}
+.hex{position:absolute;z-index:1;pointer-events:none}
+.mono{font-family:var(--mono)}

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Smesh.dev — video intro / outro template</title>
+<link rel="stylesheet" href="../templates/shared.css">
+<style>
+  body{padding:0;background:#000;display:block}
+  .slide{position:absolute;left:0;top:0}
+  .v{width:1080px;height:1920px}
+  .l{width:1920px;height:1080px}
+  .toprule{position:absolute;left:0;top:0;width:100%;height:18px;background:var(--crimson);transform-origin:left center;z-index:6}
+  .hexbg{position:absolute;opacity:.08;z-index:1}
+  .hexbg img{width:100%;display:block}
+  .logo{position:absolute;z-index:4}
+  .logo img{width:100%;display:block}
+  .word{position:absolute;z-index:4;font-family:var(--serif);font-weight:700;letter-spacing:-.02em;line-height:1}
+  .sub{position:absolute;z-index:4;font-family:var(--mono);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--crimson)}
+  .line{position:absolute;z-index:4;height:8px;background:var(--crimson);transform-origin:left center}
+  .panel{position:absolute;z-index:2;background:var(--cream)}
+  .promise{position:absolute;z-index:4;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+  .promise em{font-weight:700}
+  .url{position:absolute;z-index:4;font-family:var(--mono);font-weight:500;letter-spacing:.06em}
+  .cta{position:absolute;z-index:4;background:var(--crimson);color:#fff;font-weight:800;border-radius:20px;display:inline-flex;align-items:center;gap:18px}
+  .contact{position:absolute;z-index:4;font-family:var(--mono);line-height:1.7}
+  .contact b{color:var(--crimson);font-weight:700}
+  .role{position:absolute;z-index:4;font-family:var(--mono);font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--crimson)}
+</style></head>
+<body>
+<!--
+  Pick a composition with ?c=intro-vertical | intro-landscape | outro-vertical | outro-landscape
+  Seek with ?t=<seconds>. The renderer (scripts/render-video.mjs) drives both.
+  EDIT copy in the matching <article> below.
+-->
+
+<!-- INTRO · VERTICAL · 3.0s -->
+<article class="slide v navy" id="intro-vertical" hidden>
+  <div class="toprule" data-a="rule"></div>
+  <div class="hexbg" data-a="hex" style="right:-380px;top:1180px;width:980px"><img src="../assets/smesh-logo-dark.svg" alt=""></div>
+  <div class="logo" data-a="logo" style="left:390px;top:560px;width:300px"><img src="../assets/smesh-logo-dark.svg" alt="Smesh.dev logo"></div>
+  <div class="word" data-a="word" style="left:0;right:0;top:910px;text-align:center;font-size:150px">Smesh.dev</div>
+  <div class="line" data-a="line" style="left:440px;top:1100px;width:200px"></div>
+  <div class="sub" data-a="sub" style="left:0;right:0;top:1140px;text-align:center;font-size:34px">Independent Software &amp; AI Studio</div>
+  <div class="panel" data-a="panel" style="left:0;right:0;top:1330px;height:590px;clip-path:polygon(0 80px,100% 0,100% 100%,0 100%)"></div>
+  <img class="mascot" data-a="mascot" src="../assets/mascot-welcome.webp" alt="" style="left:300px;top:1300px;width:560px;height:560px">
+</article>
+
+<!-- INTRO · LANDSCAPE · 3.0s -->
+<article class="slide l navy" id="intro-landscape" hidden>
+  <div class="toprule" data-a="rule"></div>
+  <div class="hexbg" data-a="hex" style="left:-300px;bottom:-360px;width:900px"><img src="../assets/smesh-logo-dark.svg" alt=""></div>
+  <div class="panel" data-a="panel" style="right:0;top:0;width:720px;height:1080px;clip-path:polygon(160px 0,100% 0,100% 100%,0 100%)"></div>
+  <img class="mascot" data-a="mascot" src="../assets/mascot-welcome.webp" alt="" style="right:40px;top:230px;width:640px;height:640px">
+  <div class="logo" data-a="logo" style="left:170px;top:330px;width:230px"><img src="../assets/smesh-logo-dark.svg" alt="Smesh.dev logo"></div>
+  <div class="word" data-a="word" style="left:440px;top:372px;font-size:140px">Smesh.dev</div>
+  <div class="line" data-a="line" style="left:176px;top:640px;width:180px"></div>
+  <div class="sub" data-a="sub" style="left:176px;top:680px;font-size:32px">Independent Software &amp; AI Studio</div>
+</article>
+
+<!-- OUTRO · VERTICAL · 4.0s -->
+<article class="slide v" id="outro-vertical" hidden>
+  <div class="toprule" data-a="rule"></div>
+  <div class="hexbg" data-a="hex" style="left:-360px;top:-260px;width:900px"><img src="../assets/smesh-logo-light.svg" alt=""></div>
+  <div class="logo" data-a="logo" style="left:90px;top:330px;width:96px"><img src="../assets/smesh-logo-light.svg" alt="Smesh.dev logo"></div>
+  <div class="word" data-a="logo" style="left:210px;top:346px;font-size:64px">Smesh.dev</div>
+  <div class="role" data-a="role" style="left:90px;top:560px;font-size:30px">Founder &amp; Product Engineer @ Smesh.dev</div>
+  <div class="promise" data-a="promise" style="left:86px;top:620px;width:920px;font-size:104px;font-family:var(--serif);font-weight:700">100% code<br><em>ownership.</em></div>
+  <div class="promise" data-a="promise2" style="left:90px;top:880px;width:900px;font-size:52px;font-family:var(--sans)">You work directly with the engineer.</div>
+  <div class="cta" data-a="cta" style="left:90px;top:1010px;font-size:42px;padding:32px 50px">Book a free 30-min call <span>→</span></div>
+  <div class="url" data-a="url" style="left:90px;top:1170px;font-size:40px">smesh.dev</div>
+  <div class="panel" data-a="panel" style="left:0;right:0;top:1300px;height:620px;background:var(--navy);clip-path:polygon(0 0,100% 80px,100% 100%,0 100%)"></div>
+  <img class="mascot" data-a="mascot" src="../assets/mascot-celebrating.webp" alt="" style="left:290px;top:1300px;width:560px;height:560px">
+</article>
+
+<!-- OUTRO · LANDSCAPE · 4.0s -->
+<article class="slide l" id="outro-landscape" hidden>
+  <div class="toprule" data-a="rule"></div>
+  <div class="hexbg" data-a="hex" style="left:-320px;bottom:-380px;width:860px"><img src="../assets/smesh-logo-light.svg" alt=""></div>
+  <div class="panel" data-a="panel" style="right:0;top:0;width:720px;height:1080px;background:var(--navy);clip-path:polygon(150px 0,100% 0,100% 100%,0 100%)"></div>
+  <img class="mascot" data-a="mascot" src="../assets/mascot-celebrating.webp" alt="" style="right:30px;top:250px;width:640px;height:640px">
+  <div class="logo" data-a="logo" style="left:150px;top:120px;width:84px"><img src="../assets/smesh-logo-light.svg" alt="Smesh.dev logo"></div>
+  <div class="word" data-a="logo" style="left:256px;top:134px;font-size:56px">Smesh.dev</div>
+  <div class="role" data-a="role" style="left:150px;top:300px;font-size:26px">Founder &amp; Product Engineer @ Smesh.dev</div>
+  <div class="promise" data-a="promise" style="left:146px;top:340px;width:1000px;font-size:118px;font-family:var(--serif);font-weight:700;line-height:1.04">100% code<br><em>ownership.</em></div>
+  <div class="promise" data-a="promise2" style="left:150px;top:640px;font-size:50px;font-family:var(--sans)">You work directly with the engineer.</div>
+  <div class="cta" data-a="cta" style="left:150px;top:740px;font-size:40px;padding:30px 48px">Book a free 30-min call <span>→</span></div>
+  <div class="url" data-a="url" style="left:150px;top:910px;font-size:36px">smesh.dev &nbsp;·&nbsp; ali.kwl@live.com</div>
+</article>
+
+<script>
+const q = new URLSearchParams(location.search);
+const id = q.get('c') || 'intro-vertical';
+const t = parseFloat(q.get('t') || '99');
+const el = document.getElementById(id);
+el.hidden = false;
+const outro = id.startsWith('outro');
+const ease = (x) => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+const back = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const seg = (start, dur) => ease((t - start) / dur);
+function set(name, fn){ el.querySelectorAll('[data-a="' + name + '"]').forEach(fn); }
+// Timeline (seconds). Intro 3.0s, outro 4.0s. Motion settles well before the end so the last frame holds.
+set('rule', n => { n.style.transform = 'scaleX(' + seg(0, 0.6) + ')'; });
+set('hex', n => { const p = seg(0.1, 1.2); n.style.opacity = String(0.08 * p); n.style.transform = 'scale(' + (0.9 + 0.1 * p) + ') rotate(' + (-8 + 8 * p) + 'deg)'; });
+set('logo', n => { const p = back((t - 0.15) / 0.7); const o = seg(0.15, 0.4); n.style.opacity = String(o); n.style.transform = 'scale(' + (0.6 + 0.4 * p) + ')'; });
+set('word', n => { const p = seg(0.55, 0.6); n.style.opacity = String(p); n.style.transform = 'translateY(' + (40 * (1 - p)) + 'px)'; n.style.clipPath = 'inset(0 ' + (100 * (1 - p)) + '% 0 0)'; });
+set('line', n => { n.style.transform = 'scaleX(' + seg(0.95, 0.45) + ')'; });
+set('sub', n => { const p = seg(1.1, 0.5); n.style.opacity = String(p); n.style.transform = 'translateY(' + (18 * (1 - p)) + 'px)'; });
+set('role', n => { const p = seg(0.5, 0.5); n.style.opacity = String(p); n.style.transform = 'translateY(' + (18 * (1 - p)) + 'px)'; });
+set('promise', n => { const p = seg(0.7, 0.6); n.style.opacity = String(p); n.style.transform = 'translateY(' + (36 * (1 - p)) + 'px)'; });
+set('promise2', n => { const p = seg(1.1, 0.6); n.style.opacity = String(p); n.style.transform = 'translateY(' + (28 * (1 - p)) + 'px)'; });
+set('cta', n => { const p = back((t - 1.6) / 0.6); n.style.opacity = String(seg(1.6, 0.3)); n.style.transform = 'scale(' + (0.85 + 0.15 * p) + ')'; n.style.transformOrigin = 'left center'; });
+set('url', n => { const p = seg(outro ? 2.1 : 1.4, 0.5); n.style.opacity = String(p); });
+set('panel', n => { const p = seg(outro ? 1.3 : 1.3, 0.7); const vert = id.endsWith('vertical'); n.style.transform = vert ? 'translateY(' + (100 * (1 - p)) + '%)' : 'translateX(' + (100 * (1 - p)) + '%)'; });
+set('mascot', n => { const s = outro ? 1.6 : 1.55; const p = back((t - s) / 0.8); const o = seg(s, 0.35); n.style.opacity = String(o); n.style.transform = 'translateY(' + (120 * (1 - p)) + 'px)'; });
+document.fonts.ready.then(() => { document.body.dataset.ready = '1'; });
+</script>
+</body></html>
