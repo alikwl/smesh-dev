@@ -10,9 +10,9 @@
   min-width: 0;
 }
 
-.mascot-sm { --mascot-size: 92px; }
-.mascot-md { --mascot-size: 150px; }
-.mascot-lg { --mascot-size: 230px; }
+.mascot-sm { --mascot-size: 130px; }
+.mascot-md { --mascot-size: 200px; }
+.mascot-lg { --mascot-size: 290px; }
 
 .mascot-layout-stack {
   flex-direction: column;
@@ -254,14 +254,14 @@
   .mascot-switcher {
     grid-template-columns: minmax(0, 1fr);
   }
-  .mascot-lg { --mascot-size: 190px; }
+  .mascot-lg { --mascot-size: 230px; }
   .mascot-switcher-stage { min-height: 0; }
 }
 
 @media (max-width: 520px) {
-  .mascot-md { --mascot-size: 112px; }
-  .mascot-lg { --mascot-size: 160px; }
-  .mascot-sm { --mascot-size: 80px; }
+  .mascot-md { --mascot-size: 148px; }
+  .mascot-lg { --mascot-size: 210px; }
+  .mascot-sm { --mascot-size: 104px; }
   .mascot-bubble { max-width: 100%; }
   .mascot-layout-row { align-items: center; }
 }
