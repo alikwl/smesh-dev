@@ -1,0 +1,18 @@
+name = "smesh-lead-intake"
+main = "src/index.ts"
+compatibility_date = "2026-04-01"
+
+# After deploy, attach custom domain leads.smesh.dev in the Cloudflare dashboard.
+
+[[kv_namespaces]]
+binding = "LEADS_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "oxixxa@gmail.com"
+
+[vars]
+NOTIFY_TO = "oxixxa@gmail.com"
+NOTIFY_FROM = "leads@smesh.dev"
+ALLOWED_ORIGINS = "https://smesh.dev,https://www.smesh.dev,http://localhost:4321,http://localhost:4329"

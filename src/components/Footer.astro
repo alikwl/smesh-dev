@@ -1,5 +1,5 @@
 ---
-import { nav, site } from '../data/site';
+import { nav, site, contact } from '../data/site';
 ---
 
 <footer class="site-footer">
@@ -15,6 +15,7 @@ import { nav, site } from '../data/site';
       <p class="muted" style="margin-top:1rem;max-width:36ch;">
         Independent software and AI studio. {site.promise}
       </p>
+      <p class="muted" style="margin-top:0.8rem;">{contact.responseTime}</p>
     </div>
     <div>
       <strong>Studio</strong>
@@ -25,7 +26,13 @@ import { nav, site } from '../data/site';
       </ul>
     </div>
     <div>
-      <strong>Connect</strong>
+      <strong>Talk to Haider</strong>
+      <ul>
+        <li><a href={'mailto:' + contact.email}>{contact.email}</a></li>
+        <li><a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsappDisplay}</a></li>
+        <li><a href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a free 30-min call</a></li>
+      </ul>
+      <strong style="display:block;margin-top:1.2rem;">Connect</strong>
       <ul class="socials">
         <li><a href={site.socials.linkedin}>LinkedIn</a></li>
         <li><a href={site.socials.linkedinStudio}>LinkedIn Studio</a></li>

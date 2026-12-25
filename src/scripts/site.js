@@ -187,6 +187,121 @@ function initBrief() {
   });
 }
 
+
+function initLeadForms() {
+  document.querySelectorAll('[data-lead-form]').forEach((form) => {
+    const shell = form.closest('[data-lead-shell]');
+    const started = form.querySelector('[data-started-at]');
+    const status = form.querySelector('[data-lead-status]');
+    const submit = form.querySelector('[data-lead-submit]');
+    const success = shell?.querySelector('[data-lead-success]');
+    const fallback = shell?.querySelector('[data-lead-fallback]');
+    if (started) started.value = String(Date.now());
+
+    const setError = (key, message) => {
+      const node = form.querySelector('[data-error="' + key + '"]');
+      if (node) node.textContent = message || '';
+      const field = form.elements.namedItem(key);
+      if (field && 'setAttribute' in field) {
+        if (message) field.setAttribute('aria-invalid', 'true');
+        else field.removeAttribute('aria-invalid');
+      }
+    };
+
+    const read = () => {
+      const data = Object.fromEntries(new FormData(form).entries());
+      const errors = {};
+      if (!String(data.name || '').trim()) errors.name = 'Add your name.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email || '').trim())) errors.email = 'Add a valid email.';
+      if (!String(data.package || '').trim()) errors.package = 'Choose a project type.';
+      if (!String(data.budget || '').trim()) errors.budget = 'Choose a budget range.';
+      if (String(data.brief || '').trim().length < 24) errors.brief = 'Add a short project brief (24+ characters).';
+      return { data, errors };
+    };
+
+    const briefText = (data) => [
+      'Smesh.dev project brief',
+      'Name: ' + data.name,
+      'Email: ' + data.email,
+      'WhatsApp / phone: ' + (data.phone || '—'),
+      'Project type: ' + data.package,
+      'Budget: ' + data.budget,
+      '',
+      data.brief,
+    ].join('\n');
+
+    const showFallback = (data) => {
+      const text = briefText(data);
+      const wa = fallback?.querySelector('[data-fallback-wa]');
+      const mail = fallback?.querySelector('[data-fallback-mail]');
+      if (wa) wa.setAttribute('href', 'https://wa.me/923422222752?text=' + encodeURIComponent(text));
+      if (mail) {
+        mail.setAttribute(
+          'href',
+          'mailto:ali.kwl@live.com?subject=' + encodeURIComponent('Smesh.dev project brief') + '&body=' + encodeURIComponent(text)
+        );
+      }
+      form.hidden = true;
+      if (fallback) {
+        fallback.hidden = false;
+        fallback.focus({ preventScroll: true });
+      }
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const { data, errors } = read();
+      ['name', 'email', 'package', 'budget', 'brief'].forEach((key) => setError(key, errors[key] || ''));
+      if (Object.keys(errors).length) {
+        if (status) status.textContent = 'Fix the highlighted fields before sending.';
+        const first = form.querySelector('[aria-invalid="true"]');
+        if (first && 'focus' in first) first.focus();
+        return;
+      }
+
+      const endpoint = form.getAttribute('data-endpoint') || 'https://leads.smesh.dev/api/lead';
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = 'Sending…';
+      }
+      if (status) status.textContent = 'Sending your brief…';
+
+      try {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            name: String(data.name).trim(),
+            email: String(data.email).trim(),
+            phone: String(data.phone || '').trim(),
+            package: String(data.package).trim(),
+            budget: String(data.budget).trim(),
+            brief: String(data.brief).trim(),
+            website_url: String(data.website_url || ''),
+            started_at: Number(data.started_at || 0),
+          }),
+        });
+        const payload = await response.json().catch(() => ({}));
+        if (!response.ok || !payload.ok) throw new Error(payload.error || 'Lead endpoint rejected the brief.');
+        form.hidden = true;
+        if (success) {
+          const idNode = success.querySelector('[data-lead-id]');
+          if (idNode) idNode.textContent = payload.id || 'received';
+          success.hidden = false;
+          success.focus({ preventScroll: true });
+        }
+      } catch {
+        showFallback(data);
+      } finally {
+        if (submit) {
+          submit.disabled = false;
+          submit.textContent = 'Send project brief';
+        }
+      }
+    });
+  });
+}
+
 initNav();
 initReveals();
 initTabs('[data-tabs]', '[data-tab]', '[data-panel]');
@@ -196,3 +311,4 @@ initExclusive('[data-phase]', '[data-phase-panel]');
 initFaq();
 initCounters();
 initBrief();
+initLeadForms();

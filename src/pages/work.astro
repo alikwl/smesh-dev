@@ -38,11 +38,11 @@ import { showcases } from '../data/work';
       <div data-tabs style="margin-top:1.3rem;">
         <div class="tabs" role="tablist" aria-label={`${item.title} architecture`}>
           {item.tabs.map((tab, index) => (
-            <button class="tab tab-light" type="button" data-tab={tab.id} aria-selected={index === 0 ? 'true' : 'false'}>{tab.label}</button>
+            <button class="tab tab-light" type="button" role="tab" data-tab={tab.id} aria-selected={index === 0 ? 'true' : 'false'}>{tab.label}</button>
           ))}
         </div>
         {item.tabs.map((tab, index) => (
-          <div class="work-panel skill-panel" data-panel={tab.id} hidden={index !== 0}>
+          <div class="work-panel skill-panel" role="tabpanel" data-panel={tab.id} hidden={index !== 0}>
             <p class="muted" style="margin:0;">{tab.body}</p>
           </div>
         ))}

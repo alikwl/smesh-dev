@@ -1,7 +1,8 @@
 ---
-import { nav, site } from '../data/site';
+import { nav, site, contact } from '../data/site';
 
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const rawPath = Astro.url.pathname;
+const path = rawPath === '/' ? '/' : rawPath.replace(/\/$/, '') + '/';
 ---
 
 <header class="site-header">
@@ -17,8 +18,9 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       {nav.map((item) => (
         <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
       ))}
-      <a class="nav-cta desktop-only" href="/contact">Start a Project Brief</a>
+      <a class="nav-cta desktop-only" href="/contact/">Start a Project Brief</a>
     </nav>
+    <a class="nav-wa" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer" aria-label={'WhatsApp ' + contact.whatsappDisplay}>WhatsApp</a>
     <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
       <span></span>
     </button>
@@ -27,7 +29,8 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     {nav.map((item) => (
       <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
     ))}
-    <a href="/contact">Start a Project Brief</a>
+    <a href="/contact/">Start a Project Brief</a>
+    <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsappDisplay}</a>
     <a href={site.socials.linkedin}>LinkedIn</a>
   </nav>
 </header>

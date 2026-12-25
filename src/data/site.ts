@@ -24,13 +24,77 @@ export const site = {
   },
 } as const;
 
+export const contact = {
+  whatsappDisplay: '+92 342 222 2752',
+  whatsappUrl: 'https://wa.me/923422222752',
+  email: 'ali.kwl@live.com',
+  bookingUrl: 'https://calendly.com/oxixxa/30min',
+  responseTime: 'Replies within 4 business hours (PKT / UTC+5)',
+} as const;
+
+export const packages = [
+  {
+    id: 'video-ads',
+    name: 'Video & Ad Production Sprint',
+    price: '$450',
+    timeline: '3–5 days',
+    audience: 'Shops and founders who need a short brand, product, or explainer video.',
+    deliverables: [
+      'One short video, scripted around a single offer',
+      'Captions and a synthetic voiceover',
+      'Vertical and landscape exports',
+      'Source files handed over',
+    ],
+  },
+  {
+    id: 'lead-bot',
+    name: 'AI Automation & WhatsApp Lead Bot',
+    price: '$1,200',
+    timeline: '1–2 weeks',
+    audience: 'Businesses that lose enquiries because replies are slow or manual.',
+    deliverables: [
+      'Instant reply and qualification flow',
+      'Follow-up and booking handoff',
+      'Owner notification when a lead is ready',
+      'Setup notes so you can run it yourself',
+    ],
+  },
+  {
+    id: 'mvp',
+    name: 'MVP & Product Sprint',
+    price: '$2,500',
+    timeline: '2–4 weeks',
+    audience: 'Founders who need a production first release, not a clickable mock.',
+    deliverables: [
+      'Locked scope and architecture',
+      'Core workflow, auth, and data',
+      'Deployable app and repository',
+      'Handoff walkthrough',
+    ],
+  },
+  {
+    id: 'saas',
+    name: 'Full Web App / SaaS Build',
+    price: '$4,500',
+    timeline: '4–8 weeks',
+    audience: 'Teams building a multi-user product with real data and roles.',
+    deliverables: [
+      'Product architecture and data model',
+      'Authenticated app with role-aware flows',
+      'Milestone builds in a shared repository',
+      'Environment map and ownership transfer',
+    ],
+  },
+] as const;
+
 export const nav = [
   { href: '/', label: 'Home' },
-  { href: '/services', label: 'Services' },
-  { href: '/work', label: 'Work' },
-  { href: '/process', label: 'Process' },
-  { href: '/about', label: 'About' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/services/', label: 'Services' },
+  { href: '/work/', label: 'Work' },
+  { href: '/process/', label: 'Process' },
+  { href: '/#packages', label: 'Packages' },
+  { href: '/about/', label: 'About' },
+  { href: '/contact/', label: 'Contact' },
 ] as const;
 
 export const faqs = [
@@ -72,6 +136,6 @@ export const faqs = [
   {
     question: 'How do we start?',
     answer:
-      'Send a project brief from the contact page. Include the product, users, timeline, and constraints. Haider replies with a scoped next step — usually an architecture call or a 14-day sprint plan.',
+      'Book a free 30-minute scoping call, or send a project brief from the contact page. Include the product, users, timeline, and constraints. Haider replies within 4 business hours (PKT / UTC+5) with a scoped next step.',
   },
 ] as const;

@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
@@ -10,10 +11,12 @@ interface Props {
   path?: string;
   type?: 'website' | 'article';
   schema?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
 }
 
-const { title, description, path = Astro.url.pathname, type = 'website', schema } = Astro.props;
-const canonical = new URL(path === '/' ? '/' : path.replace(/\/$/, ''), site.url).href;
+const { title, description, path = Astro.url.pathname, type = 'website', schema, noindex = false } = Astro.props;
+const normalized = path === '/' ? '/' : path.replace(/\/$/, '') + '/';
+const canonical = new URL(normalized, site.url).href;
 const pageTitle = title.includes('Smesh.dev') ? title : `${title} | Smesh.dev`;
 
 const orgSchema = {
@@ -32,8 +35,8 @@ const personSchema = {
   '@type': 'Person',
   name: site.founder,
   jobTitle: site.role,
-  url: `${site.url}/about`,
-  image: `${site.url}/images/haider-ali.webp`,
+  url: `${site.url}/about/`,
+  image: `${site.url}/images/founder/haider-main.webp`,
   email: site.email,
   worksFor: { '@type': 'Organization', name: site.name, url: site.url },
   sameAs: [
@@ -64,6 +67,7 @@ const schemas = [orgSchema, personSchema, websiteSchema, ...(schema ? (Array.isA
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content="Haider Ali, Smesh.dev" />
     <link rel="canonical" href={canonical} />
     <meta property="og:site_name" content="Smesh.dev" />
@@ -96,6 +100,7 @@ const schemas = [orgSchema, personSchema, websiteSchema, ...(schema ? (Array.isA
       <slot />
     </main>
     <Footer />
+    <WhatsAppButton />
     <script src="../scripts/site.js"></script>
   </body>
 </html>

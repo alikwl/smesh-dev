@@ -1,0 +1,92 @@
+---
+import { contact, packages } from '../data/site';
+
+interface Props {
+  id?: string;
+  compact?: boolean;
+}
+
+const { id = 'lead-form', compact = false } = Astro.props;
+const endpoint = import.meta.env.PUBLIC_LEAD_API_URL || 'https://leads.smesh.dev/api/lead';
+---
+
+<div class="lead-shell" data-lead-shell>
+  <form
+    class="form lead-form"
+    id={id}
+    data-lead-form
+    data-endpoint={endpoint}
+    novalidate
+  >
+    <div class="hp" aria-hidden="true">
+      <label>Company website
+        <input name="website_url" type="text" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <input type="hidden" name="started_at" value="" data-started-at />
+
+    <div class={compact ? 'lead-fields' : 'lead-fields lead-fields-2'}>
+      <label>Name
+        <input name="name" autocomplete="name" required maxlength="120" />
+        <span class="error" data-error="name"></span>
+      </label>
+      <label>Email
+        <input name="email" type="email" autocomplete="email" required maxlength="160" />
+        <span class="error" data-error="email"></span>
+      </label>
+      <label><span>WhatsApp / phone <span class="optional">(optional)</span></span>
+        <input name="phone" type="tel" autocomplete="tel" maxlength="40" />
+        <span class="error" data-error="phone"></span>
+      </label>
+      <label>Project type
+        <select name="package" required>
+          <option value="">Select a package</option>
+          {packages.map((item) => (
+            <option value={item.name}>{item.name}</option>
+          ))}
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
+        <span class="error" data-error="package"></span>
+      </label>
+      <label>Budget range
+        <select name="budget" required>
+          <option value="">Select a range</option>
+          <option>Under $500</option>
+          <option>$500–$1,200</option>
+          <option>$1,200–$2,500</option>
+          <option>$2,500–$4,500</option>
+          <option>$4,500+</option>
+          <option>Not sure yet</option>
+        </select>
+        <span class="error" data-error="budget"></span>
+      </label>
+    </div>
+    <label>Project brief
+      <textarea name="brief" required minlength="24" maxlength="4000" placeholder="Who it is for, what you need built, and the constraint that matters most."></textarea>
+      <span class="error" data-error="brief"></span>
+    </label>
+    <button class="btn btn-primary" type="submit" data-lead-submit>Send project brief</button>
+    <p class="form-status" data-lead-status role="status" aria-live="polite"></p>
+  </form>
+
+  <div class="success-screen" data-lead-success hidden tabindex="-1">
+    <p class="kicker">Brief received</p>
+    <h2>Your brief is with <em>Haider.</em></h2>
+    <p class="muted">Confirmation ID: <strong data-lead-id></strong></p>
+    <p class="muted">{contact.responseTime}.</p>
+    <div class="cta-row" style="margin-top:1.2rem;">
+      <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book the free 30-min scoping call</a>
+      <a class="btn btn-navy" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Ping on WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="fallback-screen" data-lead-fallback hidden tabindex="-1">
+    <p class="kicker">Send it directly</p>
+    <h2>The form could not reach the inbox <em>just now.</em></h2>
+    <p class="muted">Your brief is still here. Send it on WhatsApp or by email so it is not lost.</p>
+    <div class="cta-row" style="margin-top:1.2rem;">
+      <a class="btn btn-primary" data-fallback-wa href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+      <a class="btn btn-navy" data-fallback-mail href={'mailto:' + contact.email}>Email {contact.email}</a>
+    </div>
+  </div>
+</div>

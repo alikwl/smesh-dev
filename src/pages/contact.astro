@@ -1,95 +1,59 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { site } from '../data/site';
+import LeadForm from '../components/LeadForm.astro';
+import { contact, site } from '../data/site';
 ---
 
 <BaseLayout
-  title="Contact — Project Brief Builder"
-  description="Build a Smesh.dev project brief: service type, stage, timeline, budget, and summary. Open a prefilled email or copy the brief, then reach Haider Ali on LinkedIn or X."
-  path="/contact"
+  title="Contact — Send a Project Brief"
+  description="Send a Smesh.dev project brief, book a free 30-minute scoping call, or message Haider Ali on WhatsApp. Replies within 4 business hours (PKT / UTC+5)."
+  path="/contact/"
 >
   <section class="page-hero">
-    <div class="shell" data-reveal>
-      <p class="kicker">Contact</p>
-      <h1>Write the brief. Keep the <em>details.</em></h1>
-      <p class="lede">This form stays in your browser. It validates the fields, generates a technical brief, and lets you open a prefilled email or copy the text.</p>
+    <div class="shell contact-hero" data-reveal>
+      <div>
+        <p class="kicker">Contact</p>
+        <h1>Tell me what you want <em>built.</em></h1>
+        <p class="lede">Send the brief and it reaches Haider directly. {contact.responseTime}.</p>
+        <p class="promise">{site.promise}</p>
+      </div>
+      <aside class="contact-card">
+        <p class="kicker">Direct lines</p>
+        <ul class="direct-list">
+          <li>
+            <span>Email</span>
+            <a href={'mailto:' + contact.email}>{contact.email}</a>
+          </li>
+          <li>
+            <span>WhatsApp</span>
+            <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">{contact.whatsappDisplay}</a>
+          </li>
+          <li>
+            <span>Scoping call</span>
+            <a href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Free 30-minute call</a>
+          </li>
+          <li>
+            <span>Response</span>
+            <strong>{contact.responseTime}</strong>
+          </li>
+        </ul>
+        <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
+      </aside>
     </div>
   </section>
 
   <section class="section" style="padding-top:0;">
     <div class="shell contact-grid">
-      <form class="form" data-brief-form novalidate data-reveal>
-        <label>Name
-          <input name="name" autocomplete="name" required />
-          <span class="error" data-error="name"></span>
-        </label>
-        <label>Email
-          <input name="email" type="email" autocomplete="email" required />
-          <span class="error" data-error="email"></span>
-        </label>
-        <label>Service type
-          <select name="service" required>
-            <option value="">Select a service</option>
-            <option>Web Apps & SaaS</option>
-            <option>AI Products & Agents</option>
-            <option>Internal Ops Consoles & Custom Tools</option>
-            <option>14-Day Production MVP Sprint</option>
-          </select>
-          <span class="error" data-error="service"></span>
-        </label>
-        <label>Project stage
-          <select name="stage" required>
-            <option value="">Select a stage</option>
-            <option>Idea / first architecture</option>
-            <option>Prototype that needs production hardening</option>
-            <option>Live product that needs a new slice</option>
-          </select>
-          <span class="error" data-error="stage"></span>
-        </label>
-        <label>Target timeline
-          <select name="timeline" required>
-            <option value="">Select a timeline</option>
-            <option>14-day sprint</option>
-            <option>3–6 weeks</option>
-            <option>6+ weeks</option>
-          </select>
-          <span class="error" data-error="timeline"></span>
-        </label>
-        <label>Budget range
-          <select name="budget" required>
-            <option value="">Select a range</option>
-            <option>Under $5k</option>
-            <option>$5k–$15k</option>
-            <option>$15k–$40k</option>
-            <option>$40k+</option>
-          </select>
-          <span class="error" data-error="budget"></span>
-        </label>
-        <label>Project summary
-          <textarea name="summary" required placeholder="Users, the job to be done, and the constraint that matters most."></textarea>
-          <span class="error" data-error="summary"></span>
-        </label>
-        <button class="btn btn-primary" type="submit">Generate project brief</button>
-        <p class="muted" data-brief-status></p>
-      </form>
-
-      <div data-reveal>
-        <div class="brief-card" data-brief-output hidden>
-          <strong>Generated brief</strong>
-          <pre data-brief-preview></pre>
-          <div class="cta-row" style="margin-top:1rem;">
-            <a class="btn btn-cream" data-brief-mail href="mailto:ali.kwl@live.com">Open prefilled email</a>
-            <button class="btn btn-primary" type="button" data-brief-copy>Copy brief</button>
-          </div>
-        </div>
-        <div class="skill-panel" style="margin-top:1rem;">
-          <h2>Direct lines</h2>
-          <p class="muted">Prefer a public channel? Reach Haider on LinkedIn or X.</p>
-          <div class="cta-row" style="margin-top:1rem;">
-            <a class="btn btn-navy" href={site.socials.linkedin}>LinkedIn</a>
-            <a class="btn btn-ghost" href={site.socials.x}>X / @Haider_Aly1</a>
-          </div>
-        </div>
+      <LeadForm />
+      <div class="founder-trust" data-reveal>
+        <picture>
+          <source srcset="/images/founder/haider-workspace.avif" type="image/avif" />
+          <img src="/images/founder/haider-workspace.webp" alt="Haider Ali, Founder and Product Engineer at Smesh.dev, at a desk" width="1152" height="864" />
+        </picture>
+        <p class="kicker">Who replies</p>
+        <h2>Haider Ali</h2>
+        <p class="muted">Founder & Product Engineer. You work directly with the engineer who scopes and builds the product.</p>
+        <a class="text-link" href="/about/">About the studio</a>
       </div>
     </div>
   </section>

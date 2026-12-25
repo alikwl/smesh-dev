@@ -5,7 +5,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 <BaseLayout
   title="Page not found"
   description="This Smesh.dev page does not exist. Return home or start a project brief."
-  path="/404"
+  path="/404/"
+  noindex
 >
   <section class="page-hero">
     <div class="shell" data-reveal>
@@ -14,7 +15,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <p class="lede">The route may have moved during the studio rebuild. Use the navigation, or start from the homepage.</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="/">Back home</a>
-        <a class="btn btn-ghost" href="/contact">Start a Project Brief</a>
+        <a class="btn btn-ghost" href="/contact/">Start a Project Brief</a>
       </div>
     </div>
   </section>
