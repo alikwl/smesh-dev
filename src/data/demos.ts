@@ -24,14 +24,15 @@ export const demoVideos: DemoVideo[] = [
     landscape: '/media/demos/marketio-ad-landscape.mp4',
     posterVertical: '/media/demos/marketio-ad-vertical.webp',
     posterLandscape: '/media/demos/marketio-ad-landscape.webp',
-    duration: '26s',
+    duration: '25s',
     services: ['video-creation'],
     transcript: [
       'Your pipeline should not wait on another sales hire.',
       'Marketio is built for established marketing agencies.',
       'It deploys AI agents that prospect across LinkedIn, email, and social, then book meetings while your team focuses on closing.',
       'Deliverability runs underneath, and replies sync into your CRM.',
-      'Stop building a sales team. Deploy one.',
+      'Stop building a sales team.',
+      'Deploy one.',
       'Visit marketio.net.',
     ],
   },
@@ -45,7 +46,7 @@ export const demoVideos: DemoVideo[] = [
     landscape: '/media/demos/shikarpuri-achar-ad-landscape.mp4',
     posterVertical: '/media/demos/shikarpuri-achar-ad-vertical.webp',
     posterLandscape: '/media/demos/shikarpuri-achar-ad-landscape.webp',
-    duration: '27s',
+    duration: '26s',
     services: ['video-creation'],
     transcript: [
       'One spoon changes the whole plate.',
@@ -66,7 +67,7 @@ export const demoVideos: DemoVideo[] = [
     landscape: '/media/demos/seasonal-offer-ad-landscape.mp4',
     posterVertical: '/media/demos/seasonal-offer-ad-vertical.webp',
     posterLandscape: '/media/demos/seasonal-offer-ad-landscape.webp',
-    duration: '22s',
+    duration: '21s',
     services: ['video-creation'],
     transcript: [
       'A limited bundle, made for the season.',
@@ -87,7 +88,7 @@ export const demoVideos: DemoVideo[] = [
     landscape: '/media/demos/tech-website-explainer-landscape.mp4',
     posterVertical: '/media/demos/tech-website-explainer-vertical.webp',
     posterLandscape: '/media/demos/tech-website-explainer-landscape.webp',
-    duration: '23s',
+    duration: '22s',
     services: ['web-apps-saas', 'mvp-sprints', 'ai-products-agents'],
     transcript: [
       'A website should do more than look finished.',
@@ -95,7 +96,7 @@ export const demoVideos: DemoVideo[] = [
       'Scope comes first.',
       'Then the data model, the screens, and a working repository you can review.',
       'You work directly with the engineer.',
-      'Book a free thirty minute scoping call at smesh.dev.',
+      'Book a free 30-minute scoping call at smesh.dev.',
     ],
   },
   {
@@ -108,7 +109,7 @@ export const demoVideos: DemoVideo[] = [
     landscape: '/media/demos/auto-lead-walkthrough-landscape.mp4',
     posterVertical: '/media/demos/auto-lead-walkthrough-vertical.webp',
     posterLandscape: '/media/demos/auto-lead-walkthrough-landscape.webp',
-    duration: '22s',
+    duration: '21s',
     services: ['auto-lead-handling', 'ai-automation-whatsapp-bots'],
     transcript: [
       'An enquiry arrives on your site or on WhatsApp.',

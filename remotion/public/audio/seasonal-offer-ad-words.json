@@ -1,0 +1,653 @@
+{
+  "slug": "seasonal-offer-ad",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+4%",
+  "tts_text": "A limited bundle, made for the season. This concept sample shows a clear offer: one hero product, one add-on, and one reason to order now. No clutter. The price, the deadline, and the button stay on screen. When the offer is easy to see, the next step is easy to take. Concept sample by Smesh dot dev.",
+  "sentences": [
+    "A limited bundle, made for the season.",
+    "This concept sample shows a clear offer: one hero product, one add-on, and one reason to order now.",
+    "No clutter.",
+    "The price, the deadline, and the button stay on screen.",
+    "When the offer is easy to see, the next step is easy to take.",
+    "Concept sample by Smesh.dev."
+  ],
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.244
+    },
+    {
+      "text": "limited",
+      "start": 0.256,
+      "end": 0.581
+    },
+    {
+      "text": "bundle,",
+      "start": 0.593,
+      "end": 0.917
+    },
+    {
+      "text": "made",
+      "start": 1.254,
+      "end": 1.41
+    },
+    {
+      "text": "for",
+      "start": 1.422,
+      "end": 1.506
+    },
+    {
+      "text": "the",
+      "start": 1.518,
+      "end": 1.578
+    },
+    {
+      "text": "season.",
+      "start": 1.59,
+      "end": 2.023
+    },
+    {
+      "text": "This",
+      "start": 2.37,
+      "end": 2.598
+    },
+    {
+      "text": "concept",
+      "start": 2.61,
+      "end": 3.055
+    },
+    {
+      "text": "sample",
+      "start": 3.067,
+      "end": 3.427
+    },
+    {
+      "text": "shows",
+      "start": 3.439,
+      "end": 3.704
+    },
+    {
+      "text": "a",
+      "start": 3.716,
+      "end": 3.776
+    },
+    {
+      "text": "clear",
+      "start": 3.788,
+      "end": 4.088
+    },
+    {
+      "text": "offer:",
+      "start": 4.101,
+      "end": 4.449
+    },
+    {
+      "text": "one",
+      "start": 4.798,
+      "end": 4.93
+    },
+    {
+      "text": "hero",
+      "start": 4.942,
+      "end": 5.206
+    },
+    {
+      "text": "product,",
+      "start": 5.218,
+      "end": 5.627
+    },
+    {
+      "text": "one",
+      "start": 5.915,
+      "end": 6.06
+    },
+    {
+      "text": "add-on,",
+      "start": 6.072,
+      "end": 6.54
+    },
+    {
+      "text": "and",
+      "start": 6.877,
+      "end": 6.985
+    },
+    {
+      "text": "one",
+      "start": 6.997,
+      "end": 7.177
+    },
+    {
+      "text": "reason",
+      "start": 7.189,
+      "end": 7.466
+    },
+    {
+      "text": "to",
+      "start": 7.478,
+      "end": 7.574
+    },
+    {
+      "text": "order",
+      "start": 7.586,
+      "end": 7.826
+    },
+    {
+      "text": "now.",
+      "start": 7.838,
+      "end": 8.079
+    },
+    {
+      "text": "No",
+      "start": 8.427,
+      "end": 8.668
+    },
+    {
+      "text": "clutter.",
+      "start": 8.68,
+      "end": 9.064
+    },
+    {
+      "text": "The",
+      "start": 9.413,
+      "end": 9.581
+    },
+    {
+      "text": "price,",
+      "start": 9.593,
+      "end": 10.086
+    },
+    {
+      "text": "the",
+      "start": 10.266,
+      "end": 10.374
+    },
+    {
+      "text": "deadline,",
+      "start": 10.387,
+      "end": 10.915
+    },
+    {
+      "text": "and",
+      "start": 11.228,
+      "end": 11.276
+    },
+    {
+      "text": "the",
+      "start": 11.288,
+      "end": 11.36
+    },
+    {
+      "text": "button",
+      "start": 11.372,
+      "end": 11.661
+    },
+    {
+      "text": "stay",
+      "start": 11.673,
+      "end": 11.949
+    },
+    {
+      "text": "on",
+      "start": 11.961,
+      "end": 12.057
+    },
+    {
+      "text": "screen.",
+      "start": 12.069,
+      "end": 12.394
+    },
+    {
+      "text": "When",
+      "start": 12.742,
+      "end": 12.923
+    },
+    {
+      "text": "the",
+      "start": 12.935,
+      "end": 13.031
+    },
+    {
+      "text": "offer",
+      "start": 13.043,
+      "end": 13.379
+    },
+    {
+      "text": "is",
+      "start": 13.391,
+      "end": 13.512
+    },
+    {
+      "text": "easy",
+      "start": 13.524,
+      "end": 13.752
+    },
+    {
+      "text": "to",
+      "start": 13.764,
+      "end": 13.812
+    },
+    {
+      "text": "see,",
+      "start": 13.824,
+      "end": 14.209
+    },
+    {
+      "text": "the",
+      "start": 14.413,
+      "end": 14.473
+    },
+    {
+      "text": "next",
+      "start": 14.485,
+      "end": 14.774
+    },
+    {
+      "text": "step",
+      "start": 14.786,
+      "end": 15.05
+    },
+    {
+      "text": "is",
+      "start": 15.134,
+      "end": 15.254
+    },
+    {
+      "text": "easy",
+      "start": 15.278,
+      "end": 15.531
+    },
+    {
+      "text": "to",
+      "start": 15.543,
+      "end": 15.603
+    },
+    {
+      "text": "take.",
+      "start": 15.615,
+      "end": 16.012
+    },
+    {
+      "text": "Concept",
+      "start": 16.36,
+      "end": 16.877
+    },
+    {
+      "text": "sample",
+      "start": 16.889,
+      "end": 17.262
+    },
+    {
+      "text": "by",
+      "start": 17.274,
+      "end": 17.394
+    },
+    {
+      "text": "Smesh.dev.",
+      "start": 17.406,
+      "end": 18.343
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.1,
+      "end": 1.578,
+      "text": "A limited bundle, made for the",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.244
+        },
+        {
+          "text": "limited",
+          "start": 0.256,
+          "end": 0.581
+        },
+        {
+          "text": "bundle,",
+          "start": 0.593,
+          "end": 0.917
+        },
+        {
+          "text": "made",
+          "start": 1.254,
+          "end": 1.41
+        },
+        {
+          "text": "for",
+          "start": 1.422,
+          "end": 1.506
+        },
+        {
+          "text": "the",
+          "start": 1.518,
+          "end": 1.578
+        }
+      ]
+    },
+    {
+      "start": 1.59,
+      "end": 2.023,
+      "text": "season.",
+      "words": [
+        {
+          "text": "season.",
+          "start": 1.59,
+          "end": 2.023
+        }
+      ]
+    },
+    {
+      "start": 2.37,
+      "end": 4.088,
+      "text": "This concept sample shows a clear",
+      "words": [
+        {
+          "text": "This",
+          "start": 2.37,
+          "end": 2.598
+        },
+        {
+          "text": "concept",
+          "start": 2.61,
+          "end": 3.055
+        },
+        {
+          "text": "sample",
+          "start": 3.067,
+          "end": 3.427
+        },
+        {
+          "text": "shows",
+          "start": 3.439,
+          "end": 3.704
+        },
+        {
+          "text": "a",
+          "start": 3.716,
+          "end": 3.776
+        },
+        {
+          "text": "clear",
+          "start": 3.788,
+          "end": 4.088
+        }
+      ]
+    },
+    {
+      "start": 4.101,
+      "end": 6.54,
+      "text": "offer: one hero product, one add-on,",
+      "words": [
+        {
+          "text": "offer:",
+          "start": 4.101,
+          "end": 4.449
+        },
+        {
+          "text": "one",
+          "start": 4.798,
+          "end": 4.93
+        },
+        {
+          "text": "hero",
+          "start": 4.942,
+          "end": 5.206
+        },
+        {
+          "text": "product,",
+          "start": 5.218,
+          "end": 5.627
+        },
+        {
+          "text": "one",
+          "start": 5.915,
+          "end": 6.06
+        },
+        {
+          "text": "add-on,",
+          "start": 6.072,
+          "end": 6.54
+        }
+      ]
+    },
+    {
+      "start": 6.877,
+      "end": 8.079,
+      "text": "and one reason to order now.",
+      "words": [
+        {
+          "text": "and",
+          "start": 6.877,
+          "end": 6.985
+        },
+        {
+          "text": "one",
+          "start": 6.997,
+          "end": 7.177
+        },
+        {
+          "text": "reason",
+          "start": 7.189,
+          "end": 7.466
+        },
+        {
+          "text": "to",
+          "start": 7.478,
+          "end": 7.574
+        },
+        {
+          "text": "order",
+          "start": 7.586,
+          "end": 7.826
+        },
+        {
+          "text": "now.",
+          "start": 7.838,
+          "end": 8.079
+        }
+      ]
+    },
+    {
+      "start": 8.427,
+      "end": 9.064,
+      "text": "No clutter.",
+      "words": [
+        {
+          "text": "No",
+          "start": 8.427,
+          "end": 8.668
+        },
+        {
+          "text": "clutter.",
+          "start": 8.68,
+          "end": 9.064
+        }
+      ]
+    },
+    {
+      "start": 9.413,
+      "end": 11.36,
+      "text": "The price, the deadline, and the",
+      "words": [
+        {
+          "text": "The",
+          "start": 9.413,
+          "end": 9.581
+        },
+        {
+          "text": "price,",
+          "start": 9.593,
+          "end": 10.086
+        },
+        {
+          "text": "the",
+          "start": 10.266,
+          "end": 10.374
+        },
+        {
+          "text": "deadline,",
+          "start": 10.387,
+          "end": 10.915
+        },
+        {
+          "text": "and",
+          "start": 11.228,
+          "end": 11.276
+        },
+        {
+          "text": "the",
+          "start": 11.288,
+          "end": 11.36
+        }
+      ]
+    },
+    {
+      "start": 11.372,
+      "end": 12.394,
+      "text": "button stay on screen.",
+      "words": [
+        {
+          "text": "button",
+          "start": 11.372,
+          "end": 11.661
+        },
+        {
+          "text": "stay",
+          "start": 11.673,
+          "end": 11.949
+        },
+        {
+          "text": "on",
+          "start": 11.961,
+          "end": 12.057
+        },
+        {
+          "text": "screen.",
+          "start": 12.069,
+          "end": 12.394
+        }
+      ]
+    },
+    {
+      "start": 12.742,
+      "end": 13.812,
+      "text": "When the offer is easy to",
+      "words": [
+        {
+          "text": "When",
+          "start": 12.742,
+          "end": 12.923
+        },
+        {
+          "text": "the",
+          "start": 12.935,
+          "end": 13.031
+        },
+        {
+          "text": "offer",
+          "start": 13.043,
+          "end": 13.379
+        },
+        {
+          "text": "is",
+          "start": 13.391,
+          "end": 13.512
+        },
+        {
+          "text": "easy",
+          "start": 13.524,
+          "end": 13.752
+        },
+        {
+          "text": "to",
+          "start": 13.764,
+          "end": 13.812
+        }
+      ]
+    },
+    {
+      "start": 13.824,
+      "end": 15.531,
+      "text": "see, the next step is easy",
+      "words": [
+        {
+          "text": "see,",
+          "start": 13.824,
+          "end": 14.209
+        },
+        {
+          "text": "the",
+          "start": 14.413,
+          "end": 14.473
+        },
+        {
+          "text": "next",
+          "start": 14.485,
+          "end": 14.774
+        },
+        {
+          "text": "step",
+          "start": 14.786,
+          "end": 15.05
+        },
+        {
+          "text": "is",
+          "start": 15.134,
+          "end": 15.254
+        },
+        {
+          "text": "easy",
+          "start": 15.278,
+          "end": 15.531
+        }
+      ]
+    },
+    {
+      "start": 15.543,
+      "end": 16.012,
+      "text": "to take.",
+      "words": [
+        {
+          "text": "to",
+          "start": 15.543,
+          "end": 15.603
+        },
+        {
+          "text": "take.",
+          "start": 15.615,
+          "end": 16.012
+        }
+      ]
+    },
+    {
+      "start": 16.36,
+      "end": 18.343,
+      "text": "Concept sample by Smesh.dev.",
+      "words": [
+        {
+          "text": "Concept",
+          "start": 16.36,
+          "end": 16.877
+        },
+        {
+          "text": "sample",
+          "start": 16.889,
+          "end": 17.262
+        },
+        {
+          "text": "by",
+          "start": 17.274,
+          "end": 17.394
+        },
+        {
+          "text": "Smesh.dev.",
+          "start": 17.406,
+          "end": 18.343
+        }
+      ]
+    }
+  ],
+  "last_end": 18.343
+}

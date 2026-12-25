@@ -1,0 +1,670 @@
+{
+  "slug": "tech-website-explainer",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+4%",
+  "tts_text": "A website should do more than look finished. Smesh dot dev builds production web apps, SaaS products, and AI features for founders who want to own the code. Scope comes first. Then the data model, the screens, and a working repository you can review. You work directly with the engineer. Book a free thirty minute scoping call at Smesh dot dev.",
+  "sentences": [
+    "A website should do more than look finished.",
+    "Smesh.dev builds production web apps, SaaS products, and AI features for founders who want to own the code.",
+    "Scope comes first.",
+    "Then the data model, the screens, and a working repository you can review.",
+    "You work directly with the engineer.",
+    "Book a free 30-minute scoping call at smesh.dev."
+  ],
+  "words": [
+    {
+      "text": "A",
+      "start": 0.1,
+      "end": 0.244
+    },
+    {
+      "text": "website",
+      "start": 0.256,
+      "end": 0.689
+    },
+    {
+      "text": "should",
+      "start": 0.701,
+      "end": 0.881
+    },
+    {
+      "text": "do",
+      "start": 0.893,
+      "end": 1.038
+    },
+    {
+      "text": "more",
+      "start": 1.05,
+      "end": 1.314
+    },
+    {
+      "text": "than",
+      "start": 1.326,
+      "end": 1.482
+    },
+    {
+      "text": "look",
+      "start": 1.494,
+      "end": 1.651
+    },
+    {
+      "text": "finished.",
+      "start": 1.663,
+      "end": 2.059
+    },
+    {
+      "text": "Smesh.dev",
+      "start": 2.406,
+      "end": 3.235
+    },
+    {
+      "text": "builds",
+      "start": 3.247,
+      "end": 3.536
+    },
+    {
+      "text": "production",
+      "start": 3.548,
+      "end": 4.052
+    },
+    {
+      "text": "web",
+      "start": 4.064,
+      "end": 4.257
+    },
+    {
+      "text": "apps,",
+      "start": 4.269,
+      "end": 4.545
+    },
+    {
+      "text": "SaaS",
+      "start": 4.774,
+      "end": 5.05
+    },
+    {
+      "text": "products,",
+      "start": 5.062,
+      "end": 5.603
+    },
+    {
+      "text": "and",
+      "start": 5.891,
+      "end": 6.024
+    },
+    {
+      "text": "AI",
+      "start": 6.036,
+      "end": 6.336
+    },
+    {
+      "text": "features",
+      "start": 6.348,
+      "end": 6.793
+    },
+    {
+      "text": "for",
+      "start": 6.805,
+      "end": 6.949
+    },
+    {
+      "text": "founders",
+      "start": 6.961,
+      "end": 7.478
+    },
+    {
+      "text": "who",
+      "start": 7.49,
+      "end": 7.586
+    },
+    {
+      "text": "want",
+      "start": 7.598,
+      "end": 7.754
+    },
+    {
+      "text": "to",
+      "start": 7.766,
+      "end": 7.826
+    },
+    {
+      "text": "own",
+      "start": 7.838,
+      "end": 7.947
+    },
+    {
+      "text": "the",
+      "start": 7.959,
+      "end": 8.031
+    },
+    {
+      "text": "code.",
+      "start": 8.043,
+      "end": 8.427
+    },
+    {
+      "text": "Scope",
+      "start": 8.776,
+      "end": 9.185
+    },
+    {
+      "text": "comes",
+      "start": 9.197,
+      "end": 9.425
+    },
+    {
+      "text": "first.",
+      "start": 9.437,
+      "end": 9.894
+    },
+    {
+      "text": "Then",
+      "start": 10.242,
+      "end": 10.459
+    },
+    {
+      "text": "the",
+      "start": 10.471,
+      "end": 10.567
+    },
+    {
+      "text": "data",
+      "start": 10.579,
+      "end": 10.831
+    },
+    {
+      "text": "model,",
+      "start": 10.843,
+      "end": 11.156
+    },
+    {
+      "text": "the",
+      "start": 11.384,
+      "end": 11.468
+    },
+    {
+      "text": "screens,",
+      "start": 11.48,
+      "end": 12.033
+    },
+    {
+      "text": "and",
+      "start": 12.226,
+      "end": 12.334
+    },
+    {
+      "text": "a",
+      "start": 12.346,
+      "end": 12.394
+    },
+    {
+      "text": "working",
+      "start": 12.406,
+      "end": 12.802
+    },
+    {
+      "text": "repository",
+      "start": 12.814,
+      "end": 13.572
+    },
+    {
+      "text": "you",
+      "start": 13.584,
+      "end": 13.668
+    },
+    {
+      "text": "can",
+      "start": 13.68,
+      "end": 13.812
+    },
+    {
+      "text": "review.",
+      "start": 13.824,
+      "end": 14.221
+    },
+    {
+      "text": "You",
+      "start": 14.569,
+      "end": 14.762
+    },
+    {
+      "text": "work",
+      "start": 14.774,
+      "end": 14.99
+    },
+    {
+      "text": "directly",
+      "start": 15.002,
+      "end": 15.435
+    },
+    {
+      "text": "with",
+      "start": 15.447,
+      "end": 15.579
+    },
+    {
+      "text": "the",
+      "start": 15.591,
+      "end": 15.663
+    },
+    {
+      "text": "engineer.",
+      "start": 15.675,
+      "end": 16.204
+    },
+    {
+      "text": "Book",
+      "start": 16.552,
+      "end": 16.793
+    },
+    {
+      "text": "a",
+      "start": 16.805,
+      "end": 16.853
+    },
+    {
+      "text": "free",
+      "start": 16.865,
+      "end": 17.105
+    },
+    {
+      "text": "30-minute",
+      "start": 17.117,
+      "end": 17.682
+    },
+    {
+      "text": "scoping",
+      "start": 17.694,
+      "end": 18.091
+    },
+    {
+      "text": "call",
+      "start": 18.103,
+      "end": 18.331
+    },
+    {
+      "text": "at",
+      "start": 18.343,
+      "end": 18.415
+    },
+    {
+      "text": "Smesh.dev.",
+      "start": 18.427,
+      "end": 19.353
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.1,
+      "end": 1.482,
+      "text": "A website should do more than",
+      "words": [
+        {
+          "text": "A",
+          "start": 0.1,
+          "end": 0.244
+        },
+        {
+          "text": "website",
+          "start": 0.256,
+          "end": 0.689
+        },
+        {
+          "text": "should",
+          "start": 0.701,
+          "end": 0.881
+        },
+        {
+          "text": "do",
+          "start": 0.893,
+          "end": 1.038
+        },
+        {
+          "text": "more",
+          "start": 1.05,
+          "end": 1.314
+        },
+        {
+          "text": "than",
+          "start": 1.326,
+          "end": 1.482
+        }
+      ]
+    },
+    {
+      "start": 1.494,
+      "end": 2.059,
+      "text": "look finished.",
+      "words": [
+        {
+          "text": "look",
+          "start": 1.494,
+          "end": 1.651
+        },
+        {
+          "text": "finished.",
+          "start": 1.663,
+          "end": 2.059
+        }
+      ]
+    },
+    {
+      "start": 2.406,
+      "end": 4.545,
+      "text": "Smesh.dev builds production web apps,",
+      "words": [
+        {
+          "text": "Smesh.dev",
+          "start": 2.406,
+          "end": 3.235
+        },
+        {
+          "text": "builds",
+          "start": 3.247,
+          "end": 3.536
+        },
+        {
+          "text": "production",
+          "start": 3.548,
+          "end": 4.052
+        },
+        {
+          "text": "web",
+          "start": 4.064,
+          "end": 4.257
+        },
+        {
+          "text": "apps,",
+          "start": 4.269,
+          "end": 4.545
+        }
+      ]
+    },
+    {
+      "start": 4.774,
+      "end": 6.949,
+      "text": "SaaS products, and AI features for",
+      "words": [
+        {
+          "text": "SaaS",
+          "start": 4.774,
+          "end": 5.05
+        },
+        {
+          "text": "products,",
+          "start": 5.062,
+          "end": 5.603
+        },
+        {
+          "text": "and",
+          "start": 5.891,
+          "end": 6.024
+        },
+        {
+          "text": "AI",
+          "start": 6.036,
+          "end": 6.336
+        },
+        {
+          "text": "features",
+          "start": 6.348,
+          "end": 6.793
+        },
+        {
+          "text": "for",
+          "start": 6.805,
+          "end": 6.949
+        }
+      ]
+    },
+    {
+      "start": 6.961,
+      "end": 8.031,
+      "text": "founders who want to own the",
+      "words": [
+        {
+          "text": "founders",
+          "start": 6.961,
+          "end": 7.478
+        },
+        {
+          "text": "who",
+          "start": 7.49,
+          "end": 7.586
+        },
+        {
+          "text": "want",
+          "start": 7.598,
+          "end": 7.754
+        },
+        {
+          "text": "to",
+          "start": 7.766,
+          "end": 7.826
+        },
+        {
+          "text": "own",
+          "start": 7.838,
+          "end": 7.947
+        },
+        {
+          "text": "the",
+          "start": 7.959,
+          "end": 8.031
+        }
+      ]
+    },
+    {
+      "start": 8.043,
+      "end": 8.427,
+      "text": "code.",
+      "words": [
+        {
+          "text": "code.",
+          "start": 8.043,
+          "end": 8.427
+        }
+      ]
+    },
+    {
+      "start": 8.776,
+      "end": 9.894,
+      "text": "Scope comes first.",
+      "words": [
+        {
+          "text": "Scope",
+          "start": 8.776,
+          "end": 9.185
+        },
+        {
+          "text": "comes",
+          "start": 9.197,
+          "end": 9.425
+        },
+        {
+          "text": "first.",
+          "start": 9.437,
+          "end": 9.894
+        }
+      ]
+    },
+    {
+      "start": 10.242,
+      "end": 12.033,
+      "text": "Then the data model, the screens,",
+      "words": [
+        {
+          "text": "Then",
+          "start": 10.242,
+          "end": 10.459
+        },
+        {
+          "text": "the",
+          "start": 10.471,
+          "end": 10.567
+        },
+        {
+          "text": "data",
+          "start": 10.579,
+          "end": 10.831
+        },
+        {
+          "text": "model,",
+          "start": 10.843,
+          "end": 11.156
+        },
+        {
+          "text": "the",
+          "start": 11.384,
+          "end": 11.468
+        },
+        {
+          "text": "screens,",
+          "start": 11.48,
+          "end": 12.033
+        }
+      ]
+    },
+    {
+      "start": 12.226,
+      "end": 13.812,
+      "text": "and a working repository you can",
+      "words": [
+        {
+          "text": "and",
+          "start": 12.226,
+          "end": 12.334
+        },
+        {
+          "text": "a",
+          "start": 12.346,
+          "end": 12.394
+        },
+        {
+          "text": "working",
+          "start": 12.406,
+          "end": 12.802
+        },
+        {
+          "text": "repository",
+          "start": 12.814,
+          "end": 13.572
+        },
+        {
+          "text": "you",
+          "start": 13.584,
+          "end": 13.668
+        },
+        {
+          "text": "can",
+          "start": 13.68,
+          "end": 13.812
+        }
+      ]
+    },
+    {
+      "start": 13.824,
+      "end": 14.221,
+      "text": "review.",
+      "words": [
+        {
+          "text": "review.",
+          "start": 13.824,
+          "end": 14.221
+        }
+      ]
+    },
+    {
+      "start": 14.569,
+      "end": 16.204,
+      "text": "You work directly with the engineer.",
+      "words": [
+        {
+          "text": "You",
+          "start": 14.569,
+          "end": 14.762
+        },
+        {
+          "text": "work",
+          "start": 14.774,
+          "end": 14.99
+        },
+        {
+          "text": "directly",
+          "start": 15.002,
+          "end": 15.435
+        },
+        {
+          "text": "with",
+          "start": 15.447,
+          "end": 15.579
+        },
+        {
+          "text": "the",
+          "start": 15.591,
+          "end": 15.663
+        },
+        {
+          "text": "engineer.",
+          "start": 15.675,
+          "end": 16.204
+        }
+      ]
+    },
+    {
+      "start": 16.552,
+      "end": 18.331,
+      "text": "Book a free 30-minute scoping call",
+      "words": [
+        {
+          "text": "Book",
+          "start": 16.552,
+          "end": 16.793
+        },
+        {
+          "text": "a",
+          "start": 16.805,
+          "end": 16.853
+        },
+        {
+          "text": "free",
+          "start": 16.865,
+          "end": 17.105
+        },
+        {
+          "text": "30-minute",
+          "start": 17.117,
+          "end": 17.682
+        },
+        {
+          "text": "scoping",
+          "start": 17.694,
+          "end": 18.091
+        },
+        {
+          "text": "call",
+          "start": 18.103,
+          "end": 18.331
+        }
+      ]
+    },
+    {
+      "start": 18.343,
+      "end": 19.353,
+      "text": "at Smesh.dev.",
+      "words": [
+        {
+          "text": "at",
+          "start": 18.343,
+          "end": 18.415
+        },
+        {
+          "text": "Smesh.dev.",
+          "start": 18.427,
+          "end": 19.353
+        }
+      ]
+    }
+  ],
+  "last_end": 19.353
+}

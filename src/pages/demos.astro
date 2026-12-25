@@ -300,6 +300,7 @@ const videoSchemas = demoVideos.map((video) => ({
       video.pause();
       video.poster = poster || '';
       video.src = src || '';
+      video.load();
       device.classList.toggle('phone', frame === 'vertical');
       device.classList.toggle('desktop', frame === 'landscape');
       if (list) {

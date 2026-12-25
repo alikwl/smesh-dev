@@ -261,6 +261,7 @@ const schema = {
         const poster = ratio === 'vertical' ? video.dataset.posterVertical : video.dataset.posterLandscape;
         video.poster = poster || '';
         video.src = src || '';
+        video.load();
         media.classList.toggle('is-vertical', ratio === 'vertical');
         media.classList.toggle('is-landscape', ratio === 'landscape');
       });

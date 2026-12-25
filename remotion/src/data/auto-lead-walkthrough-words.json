@@ -1,0 +1,652 @@
+{
+  "slug": "auto-lead-walkthrough",
+  "voice": "en-US-AndrewNeural",
+  "rate": "+4%",
+  "tts_text": "An enquiry arrives on your site or on WhatsApp. If nobody answers quickly, that lead goes cold. Auto lead handling captures the message, asks the qualifying questions, and sends the owner a clear summary right away. The owner sees who wrote, what they need, and what to do next. See the simulated demo at Smesh dot dev.",
+  "sentences": [
+    "An enquiry arrives on your site or on WhatsApp.",
+    "If nobody answers quickly, that lead goes cold.",
+    "Auto lead handling captures the message, asks the qualifying questions, and sends the owner a clear summary right away.",
+    "The owner sees who wrote, what they need, and what to do next.",
+    "See the simulated demo at smesh.dev."
+  ],
+  "words": [
+    {
+      "text": "An",
+      "start": 0.1,
+      "end": 0.28
+    },
+    {
+      "text": "enquiry",
+      "start": 0.292,
+      "end": 0.749
+    },
+    {
+      "text": "arrives",
+      "start": 0.761,
+      "end": 1.158
+    },
+    {
+      "text": "on",
+      "start": 1.17,
+      "end": 1.254
+    },
+    {
+      "text": "your",
+      "start": 1.266,
+      "end": 1.374
+    },
+    {
+      "text": "site",
+      "start": 1.386,
+      "end": 1.783
+    },
+    {
+      "text": "or",
+      "start": 1.807,
+      "end": 1.891
+    },
+    {
+      "text": "on",
+      "start": 1.903,
+      "end": 2.023
+    },
+    {
+      "text": "WhatsApp.",
+      "start": 2.035,
+      "end": 2.552
+    },
+    {
+      "text": "If",
+      "start": 2.899,
+      "end": 3.079
+    },
+    {
+      "text": "nobody",
+      "start": 3.091,
+      "end": 3.463
+    },
+    {
+      "text": "answers",
+      "start": 3.475,
+      "end": 3.848
+    },
+    {
+      "text": "quickly,",
+      "start": 3.86,
+      "end": 4.293
+    },
+    {
+      "text": "that",
+      "start": 4.365,
+      "end": 4.497
+    },
+    {
+      "text": "lead",
+      "start": 4.509,
+      "end": 4.677
+    },
+    {
+      "text": "goes",
+      "start": 4.689,
+      "end": 4.918
+    },
+    {
+      "text": "cold.",
+      "start": 4.93,
+      "end": 5.314
+    },
+    {
+      "text": "Auto",
+      "start": 5.663,
+      "end": 5.988
+    },
+    {
+      "text": "lead",
+      "start": 6.0,
+      "end": 6.18
+    },
+    {
+      "text": "handling",
+      "start": 6.192,
+      "end": 6.6
+    },
+    {
+      "text": "captures",
+      "start": 6.612,
+      "end": 7.057
+    },
+    {
+      "text": "the",
+      "start": 7.069,
+      "end": 7.153
+    },
+    {
+      "text": "message,",
+      "start": 7.165,
+      "end": 7.622
+    },
+    {
+      "text": "asks",
+      "start": 7.887,
+      "end": 8.139
+    },
+    {
+      "text": "the",
+      "start": 8.151,
+      "end": 8.247
+    },
+    {
+      "text": "qualifying",
+      "start": 8.259,
+      "end": 8.836
+    },
+    {
+      "text": "questions,",
+      "start": 8.848,
+      "end": 9.401
+    },
+    {
+      "text": "and",
+      "start": 9.593,
+      "end": 9.689
+    },
+    {
+      "text": "sends",
+      "start": 9.701,
+      "end": 9.99
+    },
+    {
+      "text": "the",
+      "start": 10.002,
+      "end": 10.146
+    },
+    {
+      "text": "owner",
+      "start": 10.158,
+      "end": 10.447
+    },
+    {
+      "text": "a",
+      "start": 10.459,
+      "end": 10.519
+    },
+    {
+      "text": "clear",
+      "start": 10.531,
+      "end": 10.831
+    },
+    {
+      "text": "summary",
+      "start": 10.843,
+      "end": 11.216
+    },
+    {
+      "text": "right",
+      "start": 11.228,
+      "end": 11.408
+    },
+    {
+      "text": "away.",
+      "start": 11.42,
+      "end": 11.709
+    },
+    {
+      "text": "The",
+      "start": 12.057,
+      "end": 12.286
+    },
+    {
+      "text": "owner",
+      "start": 12.298,
+      "end": 12.562
+    },
+    {
+      "text": "sees",
+      "start": 12.574,
+      "end": 12.826
+    },
+    {
+      "text": "who",
+      "start": 12.838,
+      "end": 12.971
+    },
+    {
+      "text": "wrote,",
+      "start": 12.983,
+      "end": 13.271
+    },
+    {
+      "text": "what",
+      "start": 13.572,
+      "end": 13.692
+    },
+    {
+      "text": "they",
+      "start": 13.704,
+      "end": 13.776
+    },
+    {
+      "text": "need,",
+      "start": 13.788,
+      "end": 14.149
+    },
+    {
+      "text": "and",
+      "start": 14.449,
+      "end": 14.569
+    },
+    {
+      "text": "what",
+      "start": 14.581,
+      "end": 14.713
+    },
+    {
+      "text": "to",
+      "start": 14.726,
+      "end": 14.774
+    },
+    {
+      "text": "do",
+      "start": 14.786,
+      "end": 14.942
+    },
+    {
+      "text": "next.",
+      "start": 14.954,
+      "end": 15.423
+    },
+    {
+      "text": "See",
+      "start": 15.771,
+      "end": 16.024
+    },
+    {
+      "text": "the",
+      "start": 16.036,
+      "end": 16.108
+    },
+    {
+      "text": "simulated",
+      "start": 16.12,
+      "end": 16.673
+    },
+    {
+      "text": "demo",
+      "start": 16.685,
+      "end": 17.057
+    },
+    {
+      "text": "at",
+      "start": 17.069,
+      "end": 17.141
+    },
+    {
+      "text": "Smesh.dev.",
+      "start": 17.153,
+      "end": 18.103
+    }
+  ],
+  "captions": [
+    {
+      "start": 0.1,
+      "end": 1.783,
+      "text": "An enquiry arrives on your site",
+      "words": [
+        {
+          "text": "An",
+          "start": 0.1,
+          "end": 0.28
+        },
+        {
+          "text": "enquiry",
+          "start": 0.292,
+          "end": 0.749
+        },
+        {
+          "text": "arrives",
+          "start": 0.761,
+          "end": 1.158
+        },
+        {
+          "text": "on",
+          "start": 1.17,
+          "end": 1.254
+        },
+        {
+          "text": "your",
+          "start": 1.266,
+          "end": 1.374
+        },
+        {
+          "text": "site",
+          "start": 1.386,
+          "end": 1.783
+        }
+      ]
+    },
+    {
+      "start": 1.807,
+      "end": 2.552,
+      "text": "or on WhatsApp.",
+      "words": [
+        {
+          "text": "or",
+          "start": 1.807,
+          "end": 1.891
+        },
+        {
+          "text": "on",
+          "start": 1.903,
+          "end": 2.023
+        },
+        {
+          "text": "WhatsApp.",
+          "start": 2.035,
+          "end": 2.552
+        }
+      ]
+    },
+    {
+      "start": 2.899,
+      "end": 4.677,
+      "text": "If nobody answers quickly, that lead",
+      "words": [
+        {
+          "text": "If",
+          "start": 2.899,
+          "end": 3.079
+        },
+        {
+          "text": "nobody",
+          "start": 3.091,
+          "end": 3.463
+        },
+        {
+          "text": "answers",
+          "start": 3.475,
+          "end": 3.848
+        },
+        {
+          "text": "quickly,",
+          "start": 3.86,
+          "end": 4.293
+        },
+        {
+          "text": "that",
+          "start": 4.365,
+          "end": 4.497
+        },
+        {
+          "text": "lead",
+          "start": 4.509,
+          "end": 4.677
+        }
+      ]
+    },
+    {
+      "start": 4.689,
+      "end": 5.314,
+      "text": "goes cold.",
+      "words": [
+        {
+          "text": "goes",
+          "start": 4.689,
+          "end": 4.918
+        },
+        {
+          "text": "cold.",
+          "start": 4.93,
+          "end": 5.314
+        }
+      ]
+    },
+    {
+      "start": 5.663,
+      "end": 7.622,
+      "text": "Auto lead handling captures the message,",
+      "words": [
+        {
+          "text": "Auto",
+          "start": 5.663,
+          "end": 5.988
+        },
+        {
+          "text": "lead",
+          "start": 6.0,
+          "end": 6.18
+        },
+        {
+          "text": "handling",
+          "start": 6.192,
+          "end": 6.6
+        },
+        {
+          "text": "captures",
+          "start": 6.612,
+          "end": 7.057
+        },
+        {
+          "text": "the",
+          "start": 7.069,
+          "end": 7.153
+        },
+        {
+          "text": "message,",
+          "start": 7.165,
+          "end": 7.622
+        }
+      ]
+    },
+    {
+      "start": 7.887,
+      "end": 9.99,
+      "text": "asks the qualifying questions, and sends",
+      "words": [
+        {
+          "text": "asks",
+          "start": 7.887,
+          "end": 8.139
+        },
+        {
+          "text": "the",
+          "start": 8.151,
+          "end": 8.247
+        },
+        {
+          "text": "qualifying",
+          "start": 8.259,
+          "end": 8.836
+        },
+        {
+          "text": "questions,",
+          "start": 8.848,
+          "end": 9.401
+        },
+        {
+          "text": "and",
+          "start": 9.593,
+          "end": 9.689
+        },
+        {
+          "text": "sends",
+          "start": 9.701,
+          "end": 9.99
+        }
+      ]
+    },
+    {
+      "start": 10.002,
+      "end": 11.408,
+      "text": "the owner a clear summary right",
+      "words": [
+        {
+          "text": "the",
+          "start": 10.002,
+          "end": 10.146
+        },
+        {
+          "text": "owner",
+          "start": 10.158,
+          "end": 10.447
+        },
+        {
+          "text": "a",
+          "start": 10.459,
+          "end": 10.519
+        },
+        {
+          "text": "clear",
+          "start": 10.531,
+          "end": 10.831
+        },
+        {
+          "text": "summary",
+          "start": 10.843,
+          "end": 11.216
+        },
+        {
+          "text": "right",
+          "start": 11.228,
+          "end": 11.408
+        }
+      ]
+    },
+    {
+      "start": 11.42,
+      "end": 11.709,
+      "text": "away.",
+      "words": [
+        {
+          "text": "away.",
+          "start": 11.42,
+          "end": 11.709
+        }
+      ]
+    },
+    {
+      "start": 12.057,
+      "end": 13.692,
+      "text": "The owner sees who wrote, what",
+      "words": [
+        {
+          "text": "The",
+          "start": 12.057,
+          "end": 12.286
+        },
+        {
+          "text": "owner",
+          "start": 12.298,
+          "end": 12.562
+        },
+        {
+          "text": "sees",
+          "start": 12.574,
+          "end": 12.826
+        },
+        {
+          "text": "who",
+          "start": 12.838,
+          "end": 12.971
+        },
+        {
+          "text": "wrote,",
+          "start": 12.983,
+          "end": 13.271
+        },
+        {
+          "text": "what",
+          "start": 13.572,
+          "end": 13.692
+        }
+      ]
+    },
+    {
+      "start": 13.704,
+      "end": 14.942,
+      "text": "they need, and what to do",
+      "words": [
+        {
+          "text": "they",
+          "start": 13.704,
+          "end": 13.776
+        },
+        {
+          "text": "need,",
+          "start": 13.788,
+          "end": 14.149
+        },
+        {
+          "text": "and",
+          "start": 14.449,
+          "end": 14.569
+        },
+        {
+          "text": "what",
+          "start": 14.581,
+          "end": 14.713
+        },
+        {
+          "text": "to",
+          "start": 14.726,
+          "end": 14.774
+        },
+        {
+          "text": "do",
+          "start": 14.786,
+          "end": 14.942
+        }
+      ]
+    },
+    {
+      "start": 14.954,
+      "end": 15.423,
+      "text": "next.",
+      "words": [
+        {
+          "text": "next.",
+          "start": 14.954,
+          "end": 15.423
+        }
+      ]
+    },
+    {
+      "start": 15.771,
+      "end": 18.103,
+      "text": "See the simulated demo at Smesh.dev.",
+      "words": [
+        {
+          "text": "See",
+          "start": 15.771,
+          "end": 16.024
+        },
+        {
+          "text": "the",
+          "start": 16.036,
+          "end": 16.108
+        },
+        {
+          "text": "simulated",
+          "start": 16.12,
+          "end": 16.673
+        },
+        {
+          "text": "demo",
+          "start": 16.685,
+          "end": 17.057
+        },
+        {
+          "text": "at",
+          "start": 17.069,
+          "end": 17.141
+        },
+        {
+          "text": "Smesh.dev.",
+          "start": 17.153,
+          "end": 18.103
+        }
+      ]
+    }
+  ],
+  "last_end": 18.103
+}

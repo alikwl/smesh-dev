@@ -1,474 +1,1132 @@
 import React from "react";
-import { AbsoluteFill, Img, Sequence, staticFile, interpolate } from "remotion";
-import { Card, Em, Headline, Kicker, Stage, fadeWindow, rise, useBeat, type Cue } from "../components/kit";
+import { Img, staticFile, interpolate } from "remotion";
+import {
+  AnchoredMascot,
+  type CaptionChunk,
+  CtaButton,
+  Em,
+  HeroLine,
+  Kicker,
+  MacWindow,
+  PopChip,
+  SafeFrame,
+  Stage,
+  TransitionScene,
+  useBeat,
+  usePop,
+} from "../components/kit";
+import timelines from "../data/timelines.json";
+import marketioWords from "../data/marketio-ad-words.json";
+import acharWords from "../data/shikarpuri-achar-ad-words.json";
+import offerWords from "../data/seasonal-offer-ad-words.json";
+import techWords from "../data/tech-website-explainer-words.json";
+import leadWords from "../data/auto-lead-walkthrough-words.json";
 import { LEAD_IN, tokens } from "../tokens";
 
-const shift = (seconds: number) => seconds + LEAD_IN;
+const v = (s: number) => s + LEAD_IN;
 
-export const marketioCues: Cue[] = [
-  { start: 0.1, end: 3.355, text: "Your pipeline should not wait on another sales hire." },
-  { start: 3.305, end: 6.846, text: "Marketio is built for established marketing agencies." },
-  { start: 6.846, end: 15.18, text: "It deploys AI agents that prospect across LinkedIn, email, and social, then book meetings while your team focuses on closing." },
-  { start: 15.18, end: 19.385, text: "Deliverability runs underneath, and replies sync into your CRM." },
-  { start: 19.385, end: 21.326, text: "Stop building a sales team." },
-  { start: 21.326, end: 22.471, text: "Deploy one." },
-  { start: 22.471, end: 24.451, text: "Visit marketio.net." },
-];
+const inRange = (t: number, scenes: { id: string; start: number; end: number }[], darkIds: string[]) =>
+  scenes.some((sc) => darkIds.includes(sc.id) && t >= sc.start && t < sc.end);
 
-export const acharCues: Cue[] = [
-  { start: 0.1, end: 2.365, text: "One spoon changes the whole plate." },
-  { start: 2.315, end: 6.104, text: "Store-bought achar is oil, salt, and shortcuts." },
-  { start: 6.104, end: 16.885, text: "Mixed golden pickle in pure mustard oil, with mango, carrot, lemon, chilli, ginger, garlic, and spices." },
-  { start: 16.885, end: 20.01, text: "Crafted in Sukkur since 1974." },
-  { start: 20.01, end: 22.602, text: "Bring real Shikarpuri flavor to your table." },
-  { start: 22.602, end: 25.375, text: "Order at ShikarpuriAchar.pk." },
-];
-
-export const offerCues: Cue[] = [
-  { start: 0.1, end: 2.613, text: "A limited bundle, made for the season." },
-  { start: 2.563, end: 9.125, text: "This concept sample shows a clear offer: one hero product, one add-on, and one reason to order now." },
-  { start: 9.125, end: 10.193, text: "No clutter." },
-  { start: 10.193, end: 13.8, text: "The price, the deadline, and the button stay on screen." },
-  { start: 13.8, end: 17.719, text: "When the offer is easy to see, the next step is easy to take." },
-  { start: 17.719, end: 20.245, text: "Concept sample by Smesh.dev." },
-];
-
-export const techCues: Cue[] = [
-  { start: 0.1, end: 2.652, text: "A website should do more than look finished." },
-  { start: 2.602, end: 9.503, text: "Smesh.dev builds production web apps, SaaS products, and AI features for founders who want to own the code." },
-  { start: 9.503, end: 11.091, text: "Scope comes first." },
-  { start: 11.091, end: 15.779, text: "Then the data model, the screens, and a working repository you can review." },
-  { start: 15.779, end: 17.927, text: "You work directly with the engineer." },
-  { start: 17.927, end: 21.339, text: "Book a free 30-minute scoping call at smesh.dev." },
-];
-
-export const leadCues: Cue[] = [
-  { start: 0.1, end: 3.185, text: "An enquiry arrives on your site or on WhatsApp." },
-  { start: 3.135, end: 6.13, text: "If nobody answers quickly, that lead goes cold." },
-  { start: 6.13, end: 13.057, text: "Auto lead handling captures the message, asks the qualifying questions, and sends the owner a clear summary." },
-  { start: 13.057, end: 17.081, text: "The owner sees who wrote, what they need, and what to do next." },
-  { start: 17.081, end: 19.984, text: "See the simulated demo at smesh.dev." },
-];
-
-const Scene: React.FC<{ start: number; end: number; children: React.ReactNode }> = ({ start, end, children }) => {
-  const { t } = useBeat();
-  const opacity = fadeWindow(t, start, end);
-  if (opacity <= 0.01) return null;
-  return <AbsoluteFill style={{ opacity }}>{children}</AbsoluteFill>;
-};
-
-const Pad: React.FC<{ children: React.ReactNode; vertical: boolean }> = ({ children, vertical }) => (
-  <div
-    style={{
-      position: "absolute",
-      left: vertical ? 86 : 96,
-      right: vertical ? 86 : 96,
-      top: vertical ? 190 : 150,
-      bottom: vertical ? 250 : 180,
-      display: "flex",
-      flexDirection: "column",
-      justifyContent: "center",
-    }}
-  >
-    {children}
-  </div>
-);
-
+// =====================================================================
+// 1. MARKETIO PIPELINE AD (Concept sample · marketio.net)
+// =====================================================================
 export const MarketioAd: React.FC = () => {
   const { vertical, frame, fps } = useBeat();
-  const steps = ["Prospect", "Engage", "Book", "Close"];
+  const tl = timelines["marketio-ad"];
+  const s = tl.scenes;
+
   return (
-    <Stage dark audio="audio/marketio-ad.mp3" sfx="audio/sfx-marketio.wav" cues={marketioCues} brand="marketio">
-      <Scene start={0} end={shift(3.4)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>For established marketing agencies</Kicker>
-          <Headline size={vertical ? 92 : 104} color={tokens.cream}>
-            Your pipeline <Em>runs itself.</Em>
-          </Headline>
-        </Pad>
-      </Scene>
-      <Scene start={shift(3.2)} end={shift(7.0)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>The drag</Kicker>
-          <Headline size={vertical ? 78 : 86} color={tokens.cream}>
-            Stop hiring SDRs to keep outreach moving.
-          </Headline>
-          <div style={{ display: "flex", gap: 16, marginTop: 36, flexWrap: "wrap" }}>
-            {["LinkedIn", "Email", "Social"].map((item, i) => (
-              <Card key={item} dark delay={6 + i * 4} style={{ minWidth: vertical ? 220 : 240 }}>
-                <div style={{ fontFamily: tokens.mono, color: tokens.slateSoft, fontSize: 18 }}>Channel</div>
-                <strong style={{ fontSize: 36 }}>{item}</strong>
-              </Card>
-            ))}
+    <Stage
+      audioMaster="audio/marketio-ad-master.wav"
+      captions={marketioWords.captions as CaptionChunk[]}
+      brand="marketio"
+      badge="Concept sample"
+      isDarkAt={(t) => inRange(t, s, ["payoff"])}
+    >
+      {/* S1: Hook (Cream · Instant Frame 0!) */}
+      <TransitionScene start={s[0].start} end={s[0].end} isFirst glow="tr">
+        <SafeFrame>
+          <div style={{ maxWidth: vertical ? 920 : 1280 }}>
+            <Kicker>Outbound pipeline · concept ad</Kicker>
+            <HeroLine size={vertical ? 92 : 112}>
+              Your pipeline shouldn&apos;t wait on a sales <Em>hire.</Em>
+            </HeroLine>
+            <div style={{ marginTop: 42, display: "flex", gap: 16, flexWrap: "wrap" }}>
+              <PopChip label="No extra headcount" at={v(1.70)} />
+              <PopChip label="Built for agencies" at={v(1.98)} accent />
+            </div>
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(6.8)} end={shift(15.4)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>AI SDR / BDR agents</Kicker>
-          <Headline size={vertical ? 70 : 78} color={tokens.cream}>
-            Agents prospect, personalise, and <Em>book meetings.</Em>
-          </Headline>
-          <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 42, flexWrap: "wrap" }}>
-            {steps.map((step, i) => {
-              const p = rise(frame, fps, 8 + i * 6);
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S2: Brand Reveal — Glossy Dark Navy macOS Window + Anchored Mascot */}
+      <TransitionScene start={s[1].start} end={s[1].end} enter="whipLeft" glow="bl">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: vertical ? "stretch" : "center",
+              justifyContent: "space-between",
+              gap: vertical ? 44 : 72,
+            }}
+          >
+            <div style={{ flex: vertical ? "none" : 1.02 }}>
+              <Kicker at={v(2.96)}>Built for marketing agencies</Kicker>
+              <HeroLine size={vertical ? 96 : 116} at={v(3.06)}>
+                Meet <Em>Marketio.</Em>
+              </HeroLine>
+              <div
+                style={{
+                  marginTop: 22,
+                  fontSize: vertical ? 36 : 34,
+                  fontWeight: 600,
+                  lineHeight: 1.25,
+                  color: tokens.navyMuted,
+                  maxWidth: 680,
+                }}
+              >
+                AI outbound agents that prospect and book meetings automatically.
+              </div>
+            </div>
+
+            <div style={{ flex: vertical ? "none" : 1, position: "relative", paddingRight: vertical ? 10 : 54 }}>
+              <MacWindow title="marketio / agency-pod" badge="ACTIVE" at={v(3.15)} tilt={-1.2} >
+                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                  {[
+                    { k: "TARGET", val: "Established marketing agencies", t: v(3.40) },
+                    { k: "ENGINE", val: "Multi-channel AI sales agents", t: v(4.05) },
+                    { k: "OUTPUT", val: "Qualified meetings on calendar", t: v(4.44) },
+                  ].map((row) => {
+                    const rp = usePop(row.t, "pop");
+                    return (
+                      <div
+                        key={row.k}
+                        style={{
+                          display: "flex",
+                          flexDirection: "column",
+                          gap: 6,
+                          padding: "16px 20px",
+                          borderRadius: 14,
+                          background: "rgba(243,231,220,0.06)",
+                          border: "1px solid rgba(243,231,220,0.10)",
+                          transform: `translateX(${(1 - rp) * 20}px)`,
+                          opacity: Math.min(1, rp * 1.4),
+                        }}
+                      >
+                        <span style={{ fontFamily: tokens.mono, fontSize: 15, color: tokens.crimson, fontWeight: 700, letterSpacing: "0.08em" }}>
+                          {row.k}
+                        </span>
+                        <span style={{ fontSize: vertical ? 28 : 24, fontWeight: 700, color: tokens.creamInk }}>
+                          {row.val}
+                        </span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </MacWindow>
+              <AnchoredMascot
+                pose="pointing"
+                at={v(3.55)}
+                size={vertical ? 230 : 250}
+                flipX
+                style={{ right: vertical ? -14 : -56, bottom: vertical ? -50 : -34 }}
+              />
+            </div>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S3: Multi-Channel Agents (Cream) */}
+      <TransitionScene start={s[2].start} end={s[2].end} enter="whipUp" glow="tr">
+        <SafeFrame>
+          <Kicker at={v(6.35)}>Multi-channel prospecting</Kicker>
+          <HeroLine size={vertical ? 74 : 84} at={v(6.50)}>
+            Prospect everywhere. Book <Em>automatically.</Em>
+          </HeroLine>
+
+          <div
+            style={{
+              marginTop: vertical ? 44 : 48,
+              display: "grid",
+              gridTemplateColumns: vertical ? "1fr" : "repeat(3, 1fr)",
+              gap: 24,
+            }}
+          >
+            {[
+              { code: "01", name: "LinkedIn", desc: "Targeted outreach to agency buyers", at: v(9.02) },
+              { code: "02", name: "Email", desc: "Personalized sequences with warm-up", at: v(9.88) },
+              { code: "03", name: "Social", desc: "Consistent follow-up across threads", at: v(10.62) },
+            ].map((ch) => {
+              const cp = usePop(ch.at, "pop");
               return (
-                <React.Fragment key={step}>
-                  <div
-                    style={{
-                      background: i === 2 ? tokens.crimson : tokens.navyRaised,
-                      color: tokens.cream,
-                      border: `1px solid ${tokens.navyLine}`,
-                      borderRadius: 18,
-                      padding: "22px 26px",
-                      fontWeight: 800,
-                      fontSize: vertical ? 32 : 30,
-                      opacity: p,
-                      transform: `translateY(${(1 - p) * 16}px)`,
-                    }}
-                  >
-                    {step}
+                <div
+                  key={ch.code}
+                  style={{
+                    background: "linear-gradient(180deg, #162238 0%, #0B1220 100%)",
+                    borderRadius: 22,
+                    border: "1px solid rgba(243,231,220,0.16)",
+                    boxShadow: "0 24px 56px rgba(11,18,32,0.22)",
+                    padding: vertical ? "26px 28px" : "30px 28px",
+                    transform: `translateY(${(1 - cp) * 32}px) scale(${0.92 + cp * 0.08})`,
+                    opacity: Math.min(1, cp * 1.4),
+                  }}
+                >
+                  <div style={{ fontFamily: tokens.mono, fontSize: 16, fontWeight: 700, color: tokens.crimson }}>
+                    CHANNEL {ch.code}
                   </div>
-                  {i < steps.length - 1 && <span style={{ color: tokens.crimson, fontSize: 34 }}>→</span>}
-                </React.Fragment>
+                  <div style={{ marginTop: 10, fontSize: vertical ? 42 : 38, fontWeight: 800, color: tokens.creamInk, letterSpacing: "-0.02em" }}>
+                    {ch.name}
+                  </div>
+                  <div style={{ marginTop: 8, fontSize: 22, fontWeight: 500, color: tokens.creamMuted, lineHeight: 1.3 }}>
+                    {ch.desc}
+                  </div>
+                </div>
               );
             })}
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(15.1)} end={shift(19.5)}>
-        <Pad vertical={vertical}>
-          <div style={{ display: "grid", gridTemplateColumns: vertical ? "1fr" : "1.1fr 0.9fr", gap: 28, alignItems: "center" }}>
-            <div>
-              <Kicker dark>Under the pipeline</Kicker>
-              <Headline size={vertical ? 68 : 74} color={tokens.cream}>
-                Deliverability underneath. Replies in the <Em>CRM.</Em>
-              </Headline>
-            </div>
-            <Card dark>
-              <div style={{ fontFamily: tokens.mono, color: tokens.slateSoft, marginBottom: 12 }}>Pipeline sync</div>
-              {["Conversation captured", "Reply kept with context", "Booking handed to CRM"].map((line) => (
-                <div key={line} style={{ padding: "12px 0", borderTop: `1px solid ${tokens.navyLine}`, fontSize: 28, fontWeight: 700 }}>
-                  {line}
-                </div>
-              ))}
-            </Card>
+
+          <div style={{ marginTop: 36, display: "flex", alignItems: "center", gap: 18, flexWrap: "wrap" }}>
+            <PopChip label="→ Meetings booked on calendar" at={v(11.52)} accent />
+            <PopChip label="Team focuses on closing" at={v(13.10)} />
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(19.2)} end={40}>
-        <Pad vertical={vertical}>
-          <Kicker dark>marketio.net</Kicker>
-          <Headline size={vertical ? 84 : 96} color={tokens.cream}>
-            Stop building a sales team. <Em>Deploy one.</Em>
-          </Headline>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S4: Deliverability & CRM Sync Terminal (Cream + Glossy Navy Terminal) */}
+      <TransitionScene start={s[3].start} end={s[3].end} enter="whipLeft" glow="bl">
+        <SafeFrame>
           <div
             style={{
-              marginTop: 36,
-              alignSelf: "flex-start",
-              background: tokens.cream,
-              color: tokens.navy,
-              borderRadius: 14,
-              padding: "18px 28px",
-              fontWeight: 800,
-              fontSize: 32,
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: vertical ? "stretch" : "center",
+              gap: vertical ? 40 : 68,
             }}
           >
-            Visit marketio.net
+            <div style={{ flex: vertical ? "none" : 0.92 }}>
+              <Kicker at={v(14.00)}>Under the hood</Kicker>
+              <HeroLine size={vertical ? 76 : 86} at={v(14.09)}>
+                Clean inbox. Live <Em>CRM sync.</Em>
+              </HeroLine>
+              <div style={{ marginTop: 28, display: "flex", gap: 14, flexWrap: "wrap" }}>
+                <PopChip label="Deliverability active" at={v(14.86)} />
+                <PopChip label="Replies synced" at={v(15.99)} accent />
+              </div>
+            </div>
+
+            <div style={{ flex: vertical ? "none" : 1.08, position: "relative" }}>
+              <MacWindow title="pipeline-sync.log" badge="LIVE FLOW" at={v(14.05)}>
+                <div style={{ fontFamily: tokens.mono, fontSize: vertical ? 22 : 21, lineHeight: 1.9, display: "flex", flexDirection: "column", gap: 12 }}>
+                  {[
+                    { tag: "[DELIV]", msg: "domain health · routing active", color: "#5CE1A6", t: v(14.09) },
+                    { tag: "[REPLY]", msg: "interested prospect detected", color: tokens.creamInk, t: v(15.99) },
+                    { tag: "[SYNC ]", msg: "thread pushed -> CRM deal card", color: tokens.crimson, t: v(16.75) },
+                    { tag: "[NEXT ]", msg: "slot reserved · founder notified", color: "#5CE1A6", t: v(17.15) },
+                  ].map((ln) => {
+                    const lp = usePop(ln.t, "pop");
+                    return (
+                      <div
+                        key={ln.tag}
+                        style={{
+                          display: "flex",
+                          gap: 14,
+                          padding: "10px 14px",
+                          borderRadius: 12,
+                          background: "rgba(255,255,255,0.04)",
+                          borderLeft: `3px solid ${ln.color}`,
+                          opacity: Math.min(1, lp * 1.4),
+                          transform: `translateX(${(1 - lp) * 18}px)`,
+                        }}
+                      >
+                        <span style={{ color: ln.color, fontWeight: 700, flexShrink: 0 }}>{ln.tag}</span>
+                        <span style={{ color: tokens.creamInk }}>{ln.msg}</span>
+                      </div>
+                    );
+                  })}
+                </div>
+              </MacWindow>
+            </div>
           </div>
-        </Pad>
-      </Scene>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S5: Contrast Flip — Dark Navy Payoff */}
+      <TransitionScene start={s[4].start} end={s[4].end} enter="flipDark" dark glow="center">
+        <SafeFrame>
+          <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <Kicker dark at={v(17.90)}>The shift</Kicker>
+            <HeroLine dark align="center" size={vertical ? 82 : 104} at={v(17.97)}>
+              Stop building a sales team.
+            </HeroLine>
+            <div style={{ height: 22 }} />
+            <HeroLine dark align="center" size={vertical ? 116 : 148} at={v(19.76)}>
+              <Em>Deploy</Em> one.
+            </HeroLine>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S6: CTA Lock-in (Cream) */}
+      <TransitionScene start={s[5].start} end={s[5].end} enter="scalePush" isLast glow="tr">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: vertical ? "flex-start" : "center",
+              justifyContent: "space-between",
+              gap: vertical ? 44 : 60,
+            }}
+          >
+            <div>
+              <Kicker at={v(20.76)}>Marketio · concept sample</Kicker>
+              <HeroLine size={vertical ? 86 : 104} at={v(20.82)}>
+                Fill the calendar. Close <Em>more.</Em>
+              </HeroLine>
+              <div style={{ marginTop: 40 }}>
+                <CtaButton label="Visit marketio.net" at={v(21.19)} sub="Produced by Smesh.dev · Studio concept" />
+              </div>
+            </div>
+            <div
+              style={{
+                position: "relative",
+                width: vertical ? 320 : 340,
+                height: vertical ? 280 : 300,
+                flexShrink: 0,
+                alignSelf: vertical ? "center" : "center",
+              }}
+            >
+              <MacWindow title="status" style={{ padding: 0 }} at={v(21.00)}>
+                <div style={{ fontFamily: tokens.mono, fontSize: 18, color: tokens.creamInk, lineHeight: 1.7 }}>
+                  <div style={{ color: tokens.crimson, fontWeight: 700 }}>● READY</div>
+                  <div>marketio.net</div>
+                </div>
+              </MacWindow>
+              <AnchoredMascot
+                pose="celebrating"
+                at={v(21.25)}
+                size={215}
+                style={{ right: -22, bottom: -26 }}
+              />
+            </div>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
     </Stage>
   );
 };
 
-const ingredients = ["Raw mango", "Crunchy carrot", "Tangy lemon", "Green chilli", "Fresh ginger", "Whole garlic", "Pure mustard oil", "Signature spices"];
-
+// =====================================================================
+// 2. SHIKARPURI ACHAR PRODUCT AD (Concept sample · ShikarpuriAchar.pk)
+// =====================================================================
 export const AcharAd: React.FC = () => {
-  const { vertical, frame, fps } = useBeat();
-  const float = Math.sin(frame / 18) * 8;
+  const { vertical } = useBeat();
+  const tl = timelines["shikarpuri-achar-ad"];
+  const s = tl.scenes;
+
   return (
-    <Stage audio="audio/shikarpuri-achar-ad.mp3" sfx="audio/sfx-achar.wav" cues={acharCues} brand="achar" badge="Concept sample">
-      <Scene start={0} end={shift(2.6)}>
-        <Pad vertical={vertical}>
-          <div style={{ display: "grid", gridTemplateColumns: vertical ? "1fr" : "1fr 1fr", gap: 24, alignItems: "center" }}>
-            <div>
-              <Kicker>Since 1974 · ShikarpuriAchar.pk</Kicker>
-              <Headline size={vertical ? 86 : 92}>
-                One spoon changes <Em>the whole plate.</Em>
-              </Headline>
+    <Stage
+      audioMaster="audio/shikarpuri-achar-ad-master.wav"
+      captions={acharWords.captions as CaptionChunk[]}
+      brand="achar"
+      badge="Concept sample"
+      isDarkAt={(t) => inRange(t, s, ["heritage"])}
+    >
+      {/* S1: Hook (Cream · Produce Cutout Instant Hero!) */}
+      <TransitionScene start={s[0].start} end={s[0].end} isFirst glow="tr">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: vertical ? 36 : 56,
+            }}
+          >
+            <div style={{ flex: 1 }}>
+              <Kicker>Shikarpuri Achar · since 1974</Kicker>
+              <HeroLine size={vertical ? 88 : 108}>
+                One spoon changes the whole <Em>plate.</Em>
+              </HeroLine>
             </div>
-            <Img
-              src={staticFile("images/achar-produce.webp")}
-              style={{ width: "100%", transform: `translateY(${float}px) rotate(-3deg)`, filter: "drop-shadow(0 28px 30px rgba(11,18,32,0.22))" }}
-            />
+            <div style={{ flex: vertical ? "none" : 0.95, display: "flex", justifyContent: "center" }}>
+              <Img
+                src={staticFile("images/achar-produce.webp")}
+                style={{
+                  width: vertical ? 640 : 620,
+                  height: "auto",
+                  objectFit: "contain",
+                  filter: "drop-shadow(0 30px 44px rgba(11,18,32,0.28))",
+                }}
+              />
+            </div>
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(2.4)} end={shift(6.3)}>
-        <Pad vertical={vertical}>
-          <Kicker>Why most jars fall flat</Kicker>
-          <Headline size={vertical ? 68 : 76}>
-            Store-bought achar is oil, salt, and <Em>shortcuts.</Em>
-          </Headline>
-          <div style={{ display: "grid", gridTemplateColumns: vertical ? "1fr" : "1fr 1fr", gap: 22, marginTop: 32 }}>
-            <Card>
-              <div style={{ fontFamily: tokens.mono, fontSize: 18, letterSpacing: 1.5 }}>GENERIC FACTORY JAR</div>
-              <p style={{ fontSize: 30, fontWeight: 700, margin: "12px 0 0" }}>Built to sit on a shelf.</p>
-              <p style={{ fontSize: 26, margin: "10px 0 0" }}>Watered-down oil · harsh vinegar · mushy cuts</p>
-            </Card>
-            <Card dark>
-              <div style={{ fontFamily: tokens.mono, fontSize: 18, letterSpacing: 1.5, color: tokens.slateSoft }}>SHIKARPURIACHAR.PK</div>
-              <p style={{ fontSize: 30, fontWeight: 700, margin: "12px 0 0" }}>Made to finish the plate.</p>
-              <p style={{ fontSize: 26, margin: "10px 0 0" }}>Pure mustard oil · whole spices · crisp cuts</p>
-            </Card>
-          </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(6.1)} end={shift(17.0)}>
-        <Pad vertical={vertical}>
-          <div style={{ display: "grid", gridTemplateColumns: vertical ? "1fr" : "0.9fr 1.1fr", gap: 28, alignItems: "center" }}>
-            <Img src={staticFile("images/achar-label.webp")} style={{ width: "100%", borderRadius: 18, boxShadow: "0 24px 60px rgba(11,18,32,0.18)" }} />
-            <div>
-              <Kicker>Eight whole ingredients · zero fillers</Kicker>
-              <Headline size={vertical ? 58 : 64}>
-                Everything inside you can <Em>actually taste.</Em>
-              </Headline>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 12, marginTop: 24 }}>
-                {ingredients.map((item, i) => {
-                  const p = rise(frame, fps, 4 + i * 3);
-                  return (
-                    <span
-                      key={item}
-                      style={{
-                        background: i % 2 ? tokens.navy : tokens.paper,
-                        color: i % 2 ? tokens.cream : tokens.navy,
-                        borderRadius: 999,
-                        padding: "10px 16px",
-                        fontWeight: 700,
-                        fontSize: 24,
-                        opacity: p,
-                      }}
-                    >
-                      {item}
-                    </span>
-                  );
-                })}
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S2: Problem Contrast (Cream) */}
+      <TransitionScene start={s[1].start} end={s[1].end} enter="whipLeft" glow="bl">
+        <SafeFrame>
+          <Kicker at={v(2.08)}>Why most jars taste flat</Kicker>
+          <HeroLine size={vertical ? 78 : 92} at={v(2.14)}>
+            Store-bought achar cuts <Em>corners.</Em>
+          </HeroLine>
+
+          <div
+            style={{
+              marginTop: 46,
+              display: "grid",
+              gridTemplateColumns: vertical ? "1fr" : "1fr 1fr",
+              gap: 28,
+            }}
+          >
+            <div
+              style={{
+                borderRadius: 24,
+                padding: "32px 34px",
+                background: "rgba(217,30,42,0.08)",
+                border: "2px solid rgba(217,30,42,0.38)",
+              }}
+            >
+              <div style={{ fontFamily: tokens.mono, fontSize: 17, fontWeight: 700, color: tokens.crimson, letterSpacing: "0.1em" }}>
+                ✗ STORE-BOUGHT SHORTCUTS
+              </div>
+              <div style={{ marginTop: 22, display: "flex", gap: 14, flexWrap: "wrap" }}>
+                <PopChip label="Heavy Oil" at={v(3.32)} accent />
+                <PopChip label="Excess Salt" at={v(3.99)} accent />
+                <PopChip label="Shortcuts" at={v(4.68)} accent />
+              </div>
+            </div>
+
+            <div
+              style={{
+                borderRadius: 24,
+                padding: "32px 34px",
+                background: tokens.navy,
+                color: tokens.creamInk,
+                boxShadow: "0 26px 64px rgba(11,18,32,0.24)",
+              }}
+            >
+              <div style={{ fontFamily: tokens.mono, fontSize: 17, fontWeight: 700, color: "#5CE1A6", letterSpacing: "0.1em" }}>
+                ✓ REAL SHIKARPURI CRAFT
+              </div>
+              <div style={{ marginTop: 18, fontSize: vertical ? 40 : 38, fontWeight: 800, lineHeight: 1.15 }}>
+                Pure mustard oil. Whole hand-cut produce.
               </div>
             </div>
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(16.8)} end={shift(22.7)}>
-        <Pad vertical={vertical}>
-          <Kicker>Crafted in Sukkur · export grade</Kicker>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 28 }}>
-            <div style={{ fontSize: vertical ? 140 : 180, fontWeight: 800, letterSpacing: -6, lineHeight: 0.9 }}>1974</div>
-            <div style={{ fontFamily: tokens.serif, fontStyle: "italic", color: tokens.crimson, fontSize: vertical ? 72 : 90 }}>2026</div>
-          </div>
-          <Headline size={vertical ? 56 : 64}>Half a century in every single jar.</Headline>
-        </Pad>
-      </Scene>
-      <Scene start={shift(22.4)} end={40}>
-        <Pad vertical={vertical}>
-          <Kicker>Order direct · ShikarpuriAchar.pk</Kicker>
-          <Headline size={vertical ? 72 : 84}>
-            Bring real Shikarpuri flavor <Em>to your table.</Em>
-          </Headline>
-          <div style={{ marginTop: 32, display: "flex", gap: 18, alignItems: "center" }}>
-            <div style={{ background: tokens.crimson, color: "white", borderRadius: 14, padding: "18px 28px", fontWeight: 800, fontSize: 30 }}>
-              Order at ShikarpuriAchar.pk
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S3: Ingredients Showcase (Cream + Glossy Dark Card + Timed Ingredient Pops!) */}
+      <TransitionScene start={s[2].start} end={s[2].end} enter="whipUp" glow="tr">
+        <SafeFrame>
+          <Kicker at={v(5.60)}>Mixed golden pickle · pure mustard oil</Kicker>
+          <HeroLine size={vertical ? 72 : 84} at={v(5.67)}>
+            Real <Em>Shikarpuri</Em> Achar.
+          </HeroLine>
+
+          <div
+            style={{
+              marginTop: 36,
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              gap: vertical ? 30 : 44,
+              alignItems: "center",
+            }}
+          >
+            <MacWindow title="jar-ingredients.spec" badge="PURE MUSTARD OIL" at={v(6.00)} style={{ flex: vertical ? "none" : 1.05, width: "100%" }}>
+              <div style={{ display: "flex", justifyContent: "center", padding: "6px 0 18px" }}>
+                <Img
+                  src={staticFile("images/achar-produce.webp")}
+                  style={{ width: vertical ? 500 : 440, height: "auto", objectFit: "contain" }}
+                />
+              </div>
+            </MacWindow>
+
+            <div style={{ flex: 1, display: "flex", flexWrap: "wrap", gap: 14, alignContent: "center" }}>
+              {[
+                { label: "Mango", at: v(9.56) },
+                { label: "Carrot", at: v(10.33) },
+                { label: "Lemon", at: v(11.06) },
+                { label: "Green Chilli", at: v(11.98) },
+                { label: "Ginger", at: v(12.77) },
+                { label: "Garlic", at: v(13.51) },
+                { label: "Signature Spices", at: v(14.81), accent: true },
+              ].map((ing) => (
+                <PopChip key={ing.label} label={ing.label} at={ing.at} accent={ing.accent} />
+              ))}
             </div>
           </div>
-        </Pad>
-      </Scene>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S4: Heritage Contrast Flip (Dark Navy · Giant 1974 -> 2026) */}
+      <TransitionScene start={s[3].start} end={s[3].end} enter="flipDark" dark glow="center">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: vertical ? 40 : 60,
+            }}
+          >
+            <div>
+              <Kicker dark at={v(15.65)}>Crafted in Sukkur</Kicker>
+              <div style={{ display: "flex", alignItems: "baseline", gap: 24 }}>
+                <div style={{ fontSize: vertical ? 136 : 186, fontWeight: 800, color: tokens.creamInk, letterSpacing: "-0.05em", lineHeight: 0.9 }}>
+                  1974
+                </div>
+                <div style={{ fontFamily: tokens.serif, fontStyle: "italic", fontSize: vertical ? 64 : 84, fontWeight: 700, color: tokens.crimson }}>
+                  → 2026
+                </div>
+              </div>
+              <HeroLine dark size={vertical ? 54 : 62} at={v(16.28)} style={{ marginTop: 20 }}>
+                Over 50 years in every <Em>jar.</Em>
+              </HeroLine>
+            </div>
+            <div style={{ maxWidth: vertical ? 620 : 520, width: "100%" }}>
+              <div
+                style={{
+                  borderRadius: 22,
+                  overflow: "hidden",
+                  border: "1px solid rgba(243,231,220,0.2)",
+                  boxShadow: "0 30px 70px rgba(0,0,0,0.45)",
+                }}
+              >
+                <Img
+                  src={staticFile("images/achar-label.webp")}
+                  style={{ width: "100%", height: "auto", display: "block" }}
+                />
+              </div>
+            </div>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S5: Flavor Payoff (Cream) */}
+      <TransitionScene start={s[4].start} end={s[4].end} enter="whipLeft" glow="bl">
+        <SafeFrame>
+          <div style={{ textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
+            <Kicker at={v(18.68)}>Authentic taste</Kicker>
+            <HeroLine align="center" size={vertical ? 82 : 104} at={v(18.73)}>
+              Bring real Shikarpuri flavor to your <Em>table.</Em>
+            </HeroLine>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S6: CTA (Cream) */}
+      <TransitionScene start={s[5].start} end={s[5].end} enter="scalePush" isLast glow="tr">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 48,
+            }}
+          >
+            <div>
+              <Kicker at={v(21.15)}>Order direct · concept ad</Kicker>
+              <HeroLine size={vertical ? 80 : 96} at={v(21.23)}>
+                Mixed golden pickle. <Em>Done right.</Em>
+              </HeroLine>
+              <div style={{ marginTop: 38 }}>
+                <CtaButton label="Order at ShikarpuriAchar.pk" at={v(21.60)} sub="Concept sample produced by Smesh.dev" />
+              </div>
+            </div>
+            <Img
+              src={staticFile("images/achar-produce.webp")}
+              style={{ width: vertical ? 500 : 480, height: "auto", filter: "drop-shadow(0 24px 36px rgba(11,18,32,0.22))" }}
+            />
+          </div>
+        </SafeFrame>
+      </TransitionScene>
     </Stage>
   );
 };
 
+// =====================================================================
+// 3. SEASONAL OFFER AD (Concept sample · Alternating Dark / Cream)
+// =====================================================================
 export const OfferAd: React.FC = () => {
   const { vertical } = useBeat();
+  const tl = timelines["seasonal-offer-ad"];
+  const s = tl.scenes;
+
   return (
-    <Stage dark audio="audio/seasonal-offer-ad.mp3" sfx="audio/sfx-offer.wav" cues={offerCues} brand="offer">
-      <Scene start={0} end={shift(2.8)}>
-        <Pad vertical={vertical}>
+    <Stage
+      audioMaster="audio/seasonal-offer-ad-master.wav"
+      captions={offerWords.captions as CaptionChunk[]}
+      brand="offer"
+      badge="Concept sample"
+      isDarkAt={(t) => inRange(t, s, ["hook", "noclutter", "payoff"])}
+    >
+      {/* S1: Hook (Dark Navy) */}
+      <TransitionScene start={s[0].start} end={s[0].end} isFirst dark glow="tr">
+        <SafeFrame>
           <Kicker dark>Limited-time bundle</Kicker>
-          <Headline size={vertical ? 92 : 108} color={tokens.cream}>
-            A seasonal offer, <Em>said once.</Em>
-          </Headline>
-        </Pad>
-      </Scene>
-      <Scene start={shift(2.6)} end={shift(10.4)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>The bundle</Kicker>
-          <div style={{ display: "grid", gridTemplateColumns: vertical ? "1fr" : "1.2fr 0.8fr", gap: 22 }}>
-            <Card dark style={{ minHeight: vertical ? 280 : 340, background: tokens.cream, color: tokens.navy }}>
-              <div style={{ fontFamily: tokens.mono, fontSize: 18, letterSpacing: 2, color: tokens.crimson }}>HERO PRODUCT</div>
-              <div style={{ fontSize: vertical ? 64 : 72, fontWeight: 800, lineHeight: 1, marginTop: 18 }}>Season bundle</div>
-              <p style={{ fontSize: 28, marginTop: 16 }}>One clear product. One reason to look.</p>
-            </Card>
-            <div style={{ display: "grid", gap: 18 }}>
-              <Card delay={8}>
-                <div style={{ fontFamily: tokens.mono, fontSize: 16, letterSpacing: 1.4 }}>ADD-ON</div>
-                <strong style={{ fontSize: 34 }}>Gift wrap included</strong>
-              </Card>
-              <Card delay={12} style={{ background: tokens.crimson, color: "white", borderColor: tokens.crimson }}>
-                <div style={{ fontFamily: tokens.mono, fontSize: 16, letterSpacing: 1.4 }}>WINDOW</div>
-                <strong style={{ fontSize: 34 }}>This week only</strong>
-              </Card>
-            </div>
+          <HeroLine dark size={vertical ? 92 : 114}>
+            A limited bundle, made for the <Em>season.</Em>
+          </HeroLine>
+          <div style={{ marginTop: 34 }}>
+            <PopChip label="Fictional layout · zero fake claims" at={v(1.25)} dark mono />
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(10.1)} end={shift(17.9)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>Keep the decision small</Kicker>
-          <Headline size={vertical ? 68 : 78} color={tokens.cream}>
-            Price, deadline, and button <Em>stay on screen.</Em>
-          </Headline>
-          <div style={{ display: "flex", gap: 16, marginTop: 34, flexWrap: "wrap" }}>
-            {["Offer price on the card", "Deadline beside it", "One order button"].map((item) => (
-              <Card key={item} dark style={{ fontSize: 28, fontWeight: 700 }}>{item}</Card>
-            ))}
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S2: Clear Offer Anatomy (Cream + Glossy Navy Window + Mascot) */}
+      <TransitionScene start={s[1].start} end={s[1].end} enter="whipLeft" glow="bl">
+        <SafeFrame>
+          <Kicker at={v(2.32)}>Clear offer architecture</Kicker>
+          <HeroLine size={vertical ? 72 : 84} at={v(2.61)}>
+            One screen. Zero <Em>guesswork.</Em>
+          </HeroLine>
+
+          <div style={{ marginTop: 40, position: "relative", paddingRight: vertical ? 16 : 60 }}>
+            <MacWindow title="offer-layout.preview" badge="CONCEPT SAMPLE" at={v(3.00)} >
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: vertical ? "1fr" : "repeat(3, 1fr)",
+                  gap: 20,
+                  paddingRight: vertical ? 0 : 145,
+                }}
+              >
+                {[
+                  { num: "01", title: "Hero Product", sub: "Main item front & center", at: v(4.94) },
+                  { num: "02", title: "Clear Add-On", sub: "Simple bundled value", at: v(6.07) },
+                  { num: "03", title: "Reason Now", sub: "Visible order window", at: v(7.19) },
+                ].map((slot) => {
+                  const sp = usePop(slot.at, "pop");
+                  return (
+                    <div
+                      key={slot.num}
+                      style={{
+                        padding: "24px 22px",
+                        borderRadius: 18,
+                        background: "rgba(243,231,220,0.06)",
+                        border: "1px solid rgba(243,231,220,0.14)",
+                        transform: `scale(${0.86 + sp * 0.14}) translateY(${(1 - sp) * 20}px)`,
+                        opacity: Math.min(1, sp * 1.4),
+                      }}
+                    >
+                      <div style={{ fontFamily: tokens.mono, fontSize: 16, fontWeight: 700, color: tokens.crimson }}>
+                        {slot.num}
+                      </div>
+                      <div style={{ marginTop: 8, fontSize: 30, fontWeight: 800, color: tokens.creamInk }}>
+                        {slot.title}
+                      </div>
+                      <div style={{ marginTop: 6, fontSize: 20, color: tokens.creamMuted }}>{slot.sub}</div>
+                    </div>
+                  );
+                })}
+              </div>
+            </MacWindow>
+            <AnchoredMascot
+              pose="pointing"
+              at={v(5.05)}
+              size={vertical ? 200 : 225}
+              flipX
+              style={{ right: vertical ? -14 : -56, bottom: vertical ? -54 : -32 }}
+            />
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(17.6)} end={40}>
-        <Pad vertical={vertical}>
-          <Kicker dark>Concept sample · Smesh.dev</Kicker>
-          <Headline size={vertical ? 78 : 90} color={tokens.cream}>
-            Make the offer easy <Em>to take.</Em>
-          </Headline>
-        </Pad>
-      </Scene>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S3: Punch Cut — No clutter (Dark Navy) */}
+      <TransitionScene start={s[2].start} end={s[2].end} enter="flipDark" dark glow="center">
+        <SafeFrame>
+          <HeroLine dark align="center" size={vertical ? 116 : 164} at={v(8.36)}>
+            No <Em>clutter.</Em>
+          </HeroLine>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S4: Always-Visible Trio (Cream) */}
+      <TransitionScene start={s[3].start} end={s[3].end} enter="whipUp" glow="tr">
+        <SafeFrame>
+          <Kicker at={v(9.34)}>Always pinned on screen</Kicker>
+          <HeroLine size={vertical ? 72 : 84} at={v(9.41)}>
+            Three things stay <Em>locked.</Em>
+          </HeroLine>
+          <div
+            style={{
+              marginTop: 44,
+              display: "grid",
+              gridTemplateColumns: vertical ? "1fr" : "repeat(3, 1fr)",
+              gap: 24,
+            }}
+          >
+            {[
+              { k: "PRICE", val: "$XX Bundle", sub: "Sample price slot", at: v(9.59), accent: false },
+              { k: "DEADLINE", val: "Ends Sun", sub: "Clear countdown", at: v(10.39), accent: false },
+              { k: "ACTION", val: "Order Now →", sub: "Primary crimson CTA", at: v(11.37), accent: true },
+            ].map((item) => {
+              const p = usePop(item.at, "pop");
+              return (
+                <div
+                  key={item.k}
+                  style={{
+                    borderRadius: 24,
+                    padding: "32px 28px",
+                    background: item.accent ? tokens.crimson : tokens.navy,
+                    color: tokens.creamInk,
+                    boxShadow: item.accent
+                      ? "0 28px 60px rgba(217,30,42,0.34)"
+                      : "0 24px 56px rgba(11,18,32,0.22)",
+                    transform: `translateY(${(1 - p) * 28}px) scale(${0.92 + p * 0.08})`,
+                    opacity: Math.min(1, p * 1.4),
+                  }}
+                >
+                  <div style={{ fontFamily: tokens.mono, fontSize: 16, fontWeight: 700, opacity: 0.85, letterSpacing: "0.1em" }}>
+                    {item.k}
+                  </div>
+                  <div style={{ marginTop: 12, fontSize: vertical ? 44 : 42, fontWeight: 800, letterSpacing: "-0.025em" }}>
+                    {item.val}
+                  </div>
+                  <div style={{ marginTop: 8, fontSize: 21, opacity: 0.8 }}>{item.sub}</div>
+                </div>
+              );
+            })}
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S5: Payoff (Dark Navy) */}
+      <TransitionScene start={s[4].start} end={s[4].end} enter="flipDark" dark glow="bl">
+        <SafeFrame>
+          <Kicker dark at={v(12.70)}>Why clear ads convert</Kicker>
+          <HeroLine dark size={vertical ? 82 : 104} at={v(12.74)}>
+            Easy to see.
+          </HeroLine>
+          <div style={{ height: 14 }} />
+          <HeroLine dark size={vertical ? 82 : 104} at={v(14.48)}>
+            Easy to <Em>take.</Em>
+          </HeroLine>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S6: CTA (Cream) */}
+      <TransitionScene start={s[5].start} end={s[5].end} enter="scalePush" isLast glow="tr">
+        <SafeFrame>
+          <Kicker at={v(16.30)}>Studio concept sample</Kicker>
+          <HeroLine size={vertical ? 84 : 102} at={v(16.36)}>
+            Concept sample by <Em>Smesh.dev</Em>
+          </HeroLine>
+          <div style={{ marginTop: 40 }}>
+            <CtaButton label="Book a video brief" at={v(17.10)} sub="smesh.dev · Product & offer ads" />
+          </div>
+        </SafeFrame>
+      </TransitionScene>
     </Stage>
   );
 };
 
+// =====================================================================
+// 4. TECH WEBSITE & AI ENGINEERING EXPLAINER (Studio explainer · smesh.dev)
+// =====================================================================
 export const TechExplainer: React.FC = () => {
   const { vertical } = useBeat();
+  const tl = timelines["tech-website-explainer"];
+  const s = tl.scenes;
+
   return (
-    <Stage audio="audio/tech-website-explainer.mp3" sfx="audio/sfx-tech.wav" cues={techCues} brand="smesh" badge="Studio explainer">
-      <Img
-        src={staticFile("images/mascot-stand.webp")}
-        style={{
-          position: "absolute",
-          right: vertical ? -20 : 40,
-          bottom: vertical ? 210 : 150,
-          width: vertical ? 220 : 250,
-          opacity: 0.96,
-        }}
-      />
-      <Scene start={0} end={shift(2.8)}>
-        <Pad vertical={vertical}>
-          <Kicker>Smesh.dev · web apps and AI</Kicker>
-          <Headline size={vertical ? 84 : 96}>
-            A website should do more than <Em>look finished.</Em>
-          </Headline>
-        </Pad>
-      </Scene>
-      <Scene start={shift(2.6)} end={shift(9.7)}>
-        <Pad vertical={vertical}>
-          <Kicker>Production engineering</Kicker>
-          <Headline size={vertical ? 64 : 74}>
-            Web apps, SaaS, and AI features. <Em>You own the code.</Em>
-          </Headline>
-          <div style={{ display: "flex", gap: 16, marginTop: 32, flexWrap: "wrap", maxWidth: vertical ? "100%" : 980 }}>
-            {["Web apps & SaaS", "AI products", "100% code ownership"].map((item, i) => (
-              <Card key={item} dark={i === 1} delay={4 + i * 4} style={{ fontSize: 30, fontWeight: 800 }}>{item}</Card>
-            ))}
+    <Stage
+      audioMaster="audio/tech-website-explainer-master.wav"
+      captions={techWords.captions as CaptionChunk[]}
+      brand="smesh"
+      badge="Studio explainer"
+      isDarkAt={(t) => inRange(t, s, ["stack", "direct"])}
+    >
+      {/* S1: Hook (Cream) */}
+      <TransitionScene start={s[0].start} end={s[0].end} isFirst glow="tr">
+        <SafeFrame>
+          <Kicker>Independent Software &amp; AI Studio</Kicker>
+          <HeroLine size={vertical ? 88 : 112}>
+            A website should do more than look <Em>finished.</Em>
+          </HeroLine>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S2: Stack Cards (Dark Navy Flip + Mascot Working!) */}
+      <TransitionScene start={s[1].start} end={s[1].end} enter="flipDark" dark glow="center">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: vertical ? "stretch" : "center",
+              gap: vertical ? 38 : 64,
+            }}
+          >
+            <div style={{ flex: 1 }}>
+              <Kicker dark at={v(2.38)}>What we ship</Kicker>
+              <HeroLine dark size={vertical ? 72 : 84} at={v(2.41)}>
+                Production software you <Em>own.</Em>
+              </HeroLine>
+              <div style={{ marginTop: 32, display: "flex", gap: 14, flexWrap: "wrap" }}>
+                <PopChip label="Web Apps" at={v(4.06)} dark />
+                <PopChip label="SaaS Products" at={v(4.77)} dark />
+                <PopChip label="AI Features" at={v(6.04)} accent />
+              </div>
+            </div>
+
+            <div style={{ flex: 1, position: "relative", paddingRight: vertical ? 10 : 54 }}>
+              <MacWindow title="smesh.dev / ownership" badge="100% YOURS" at={v(3.25)} >
+                <div style={{ fontFamily: tokens.mono, fontSize: 21, lineHeight: 1.85, color: tokens.creamInk }}>
+                  <div><span style={{ color: tokens.crimson }}>export</span> repo = <span style={{ color: "#5CE1A6" }}>&quot;client-owned&quot;</span>;</div>
+                  <div><span style={{ color: tokens.crimson }}>export</span> license = <span style={{ color: "#5CE1A6" }}>&quot;full-handover&quot;</span>;</div>
+                  <div><span style={{ color: tokens.crimson }}>export</span> lockIn = <span style={{ color: tokens.creamMuted }}>false</span>;</div>
+                </div>
+              </MacWindow>
+              <AnchoredMascot
+                pose="working"
+                at={v(4.20)}
+                size={vertical ? 230 : 250}
+                style={{ right: vertical ? -12 : -40, bottom: vertical ? -54 : -38 }}
+              />
+            </div>
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(9.4)} end={shift(16.0)}>
-        <Pad vertical={vertical}>
-          <Kicker>How a build moves</Kicker>
-          <div style={{ display: "grid", gap: 16, maxWidth: 860 }}>
-            {[
-              ["01", "Scope the release"],
-              ["02", "Design the data model"],
-              ["03", "Ship screens you can review"],
-              ["04", "Hand over the repository"],
-            ].map(([n, label], i) => (
-              <Card key={n} delay={3 + i * 4} dark={i === 3} style={{ display: "flex", gap: 22, alignItems: "center", padding: "18px 24px" }}>
-                <span style={{ fontFamily: tokens.mono, color: tokens.crimson, fontSize: 26 }}>{n}</span>
-                <strong style={{ fontSize: 34 }}>{label}</strong>
-              </Card>
-            ))}
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S3: Scope First Terminal Process (Cream) */}
+      <TransitionScene start={s[2].start} end={s[2].end} enter="whipLeft" glow="bl">
+        <SafeFrame>
+          <Kicker at={v(8.72)}>Disciplined delivery</Kicker>
+          <HeroLine size={vertical ? 78 : 92} at={v(8.78)}>
+            Scope comes <Em>first.</Em>
+          </HeroLine>
+
+          <div style={{ marginTop: 36 }}>
+            <MacWindow title="sprint-blueprint.sh" badge="2-4 WEEK MVP" at={v(9.20)}>
+              <div style={{ display: "grid", gridTemplateColumns: vertical ? "1fr" : "repeat(2, 1fr)", gap: 18 }}>
+                {[
+                  { step: "01", file: "scope.md", desc: "Fixed boundaries & milestones", at: v(9.20) },
+                  { step: "02", file: "schema.sql", desc: "Clean data model first", at: v(10.58) },
+                  { step: "03", file: "screens/", desc: "Responsive production UI", at: v(11.48) },
+                  { step: "04", file: "git repo", desc: "Reviewable working code", at: v(12.81) },
+                ].map((row) => {
+                  const p = usePop(row.at, "pop");
+                  return (
+                    <div
+                      key={row.step}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 18,
+                        padding: "18px 22px",
+                        borderRadius: 16,
+                        background: "rgba(243,231,220,0.06)",
+                        border: "1px solid rgba(243,231,220,0.12)",
+                        transform: `translateX(${(1 - p) * 20}px)`,
+                        opacity: Math.min(1, p * 1.4),
+                      }}
+                    >
+                      <span style={{ fontFamily: tokens.mono, fontSize: 22, fontWeight: 800, color: tokens.crimson }}>
+                        {row.step}
+                      </span>
+                      <div>
+                        <div style={{ fontFamily: tokens.mono, fontSize: 22, fontWeight: 700, color: tokens.creamInk }}>
+                          {row.file}
+                        </div>
+                        <div style={{ fontSize: 19, color: tokens.creamMuted }}>{row.desc}</div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </MacWindow>
           </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(15.7)} end={40}>
-        <Pad vertical={vertical}>
-          <Kicker>Direct with the engineer</Kicker>
-          <Headline size={vertical ? 70 : 82}>
-            Book a free 30-minute <Em>scoping call.</Em>
-          </Headline>
-          <div style={{ marginTop: 28, fontSize: 32, fontWeight: 700 }}>smesh.dev · 8+ years building custom digital systems</div>
-        </Pad>
-      </Scene>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S4: Direct Engineer Contrast Flip (Dark Navy + Mascot Welcome!) */}
+      <TransitionScene start={s[3].start} end={s[3].end} enter="flipDark" dark glow="tr">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 48,
+            }}
+          >
+            <div>
+              <Kicker dark at={v(14.50)}>Zero agency layers</Kicker>
+              <HeroLine dark size={vertical ? 82 : 102} at={v(14.57)}>
+                You work <Em>directly</Em> with the engineer.
+              </HeroLine>
+            </div>
+            <div style={{ position: "relative", width: vertical ? 280 : 310, height: vertical ? 280 : 310, flexShrink: 0 }}>
+              <AnchoredMascot
+                pose="welcome"
+                at={v(14.95)}
+                size={vertical ? 280 : 310}
+                style={{ right: 0, bottom: 0 }}
+              />
+            </div>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S5: CTA (Cream) */}
+      <TransitionScene start={s[4].start} end={s[4].end} enter="scalePush" isLast glow="tr">
+        <SafeFrame>
+          <Kicker at={v(16.50)}>Start your build</Kicker>
+          <HeroLine size={vertical ? 82 : 100} at={v(16.55)}>
+            Free <Em>30-minute</Em> scoping call.
+          </HeroLine>
+          <div style={{ marginTop: 40 }}>
+            <CtaButton label="Book at smesh.dev" at={v(17.12)} sub="100% code ownership · Direct engineer access" />
+          </div>
+        </SafeFrame>
+      </TransitionScene>
     </Stage>
   );
 };
 
+// =====================================================================
+// 5. AUTO LEAD-HANDLING WALKTHROUGH (Concept sample · smesh.dev)
+// =====================================================================
 export const LeadWalkthrough: React.FC = () => {
-  const { vertical, t } = useBeat();
-  const pulse = interpolate(Math.sin(t * 4), [-1, 1], [0.7, 1]);
+  const { vertical } = useBeat();
+  const tl = timelines["auto-lead-walkthrough"];
+  const s = tl.scenes;
+
   return (
-    <Stage dark audio="audio/auto-lead-walkthrough.mp3" sfx="audio/sfx-lead.wav" cues={leadCues} brand="smesh" badge="Simulated flow">
-      <Scene start={0} end={shift(3.3)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>Enquiry in</Kicker>
-          <Headline size={vertical ? 78 : 90} color={tokens.cream}>
-            A message arrives on the site or <Em>WhatsApp.</Em>
-          </Headline>
-        </Pad>
-      </Scene>
-      <Scene start={shift(3.1)} end={shift(6.3)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>The leak</Kicker>
-          <Headline size={vertical ? 76 : 88} color={tokens.cream}>
-            If nobody answers quickly, that lead <Em>goes cold.</Em>
-          </Headline>
-        </Pad>
-      </Scene>
-      <Scene start={shift(6.1)} end={shift(13.2)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>Capture · qualify · alert</Kicker>
-          <div style={{ display: "grid", gridTemplateColumns: vertical ? "1fr" : "1fr 1fr", gap: 22 }}>
-            <Card>
-              <div style={{ fontFamily: tokens.mono, fontSize: 16, letterSpacing: 1.4, color: tokens.crimson }}>CUSTOMER</div>
-              <p style={{ fontSize: 30, fontWeight: 700, margin: "14px 0" }}>“We need a booking flow for our clinic.”</p>
-              <p style={{ fontSize: 24, margin: 0 }}>Budget · timeline · preferred channel</p>
-            </Card>
-            <Card dark delay={10}>
-              <div style={{ fontFamily: tokens.mono, fontSize: 16, letterSpacing: 1.4, color: tokens.slateSoft }}>QUALIFIED SUMMARY</div>
-              <p style={{ fontSize: 28, fontWeight: 700, margin: "14px 0 8px" }}>Project: clinic booking</p>
-              <p style={{ fontSize: 24, margin: 0 }}>Next step: owner reviews and replies</p>
-            </Card>
-          </div>
-        </Pad>
-      </Scene>
-      <Scene start={shift(12.9)} end={shift(17.2)}>
-        <Pad vertical={vertical}>
-          <Kicker dark>Owner alert</Kicker>
-          <Card dark style={{ maxWidth: 820 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-              <strong style={{ fontSize: 36 }}>New qualified lead</strong>
-              <span style={{ width: 16, height: 16, borderRadius: 99, background: tokens.crimson, opacity: pulse }} />
+    <Stage
+      audioMaster="audio/auto-lead-walkthrough-master.wav"
+      captions={leadWords.captions as CaptionChunk[]}
+      brand="smesh"
+      badge="Concept sample"
+      isDarkAt={(t) => inRange(t, s, ["pain", "summary"])}
+    >
+      {/* S1: Hook (Cream · Live Incoming Chat Bubbles!) */}
+      <TransitionScene start={s[0].start} end={s[0].end} isFirst glow="tr">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: vertical ? "stretch" : "center",
+              gap: vertical ? 40 : 68,
+            }}
+          >
+            <div style={{ flex: 1 }}>
+              <Kicker>Lead handling walkthrough</Kicker>
+              <HeroLine size={vertical ? 82 : 100}>
+                An enquiry hits your site or <Em>WhatsApp.</Em>
+              </HeroLine>
             </div>
-            <p style={{ fontSize: 28, marginBottom: 0 }}>Who wrote · what they need · what to do next</p>
-          </Card>
-        </Pad>
-      </Scene>
-      <Scene start={shift(16.9)} end={40}>
-        <Pad vertical={vertical}>
-          <Img src={staticFile("images/mascot-console.webp")} style={{ width: vertical ? 180 : 200, marginBottom: 18 }} />
-          <Headline size={vertical ? 68 : 80} color={tokens.cream}>
-            See the simulated demo at <Em>smesh.dev.</Em>
-          </Headline>
-        </Pad>
-      </Scene>
+            <div style={{ flex: 1 }}>
+              <MacWindow title="inbox / incoming" badge="NEW LEAD">
+                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                  <div
+                    style={{
+                      background: "rgba(243,231,220,0.08)",
+                      border: "1px solid rgba(243,231,220,0.14)",
+                      borderRadius: 16,
+                      padding: "18px 22px",
+                    }}
+                  >
+                    <div style={{ fontFamily: tokens.mono, fontSize: 15, color: "#5CE1A6", fontWeight: 700 }}>
+                      ● WEBSITE FORM
+                    </div>
+                    <div style={{ marginTop: 6, fontSize: 24, fontWeight: 700, color: tokens.creamInk }}>
+                      &quot;Need a custom portal built fast.&quot;
+                    </div>
+                  </div>
+                  <div
+                    style={{
+                      background: "rgba(217,30,42,0.16)",
+                      border: "1px solid rgba(217,30,42,0.4)",
+                      borderRadius: 16,
+                      padding: "18px 22px",
+                      opacity: usePop(v(1.90), "pop"),
+                      transform: `translateY(${(1 - usePop(v(1.90), "pop")) * 16}px)`,
+                    }}
+                  >
+                    <div style={{ fontFamily: tokens.mono, fontSize: 15, color: tokens.creamInk, fontWeight: 700 }}>
+                      ● WHATSAPP
+                    </div>
+                    <div style={{ marginTop: 6, fontSize: 24, fontWeight: 700, color: tokens.creamInk }}>
+                      &quot;Are you available this month?&quot;
+                    </div>
+                  </div>
+                </div>
+              </MacWindow>
+            </div>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S2: Pain Contrast Flip (Dark Navy + Mascot Confused!) */}
+      <TransitionScene start={s[1].start} end={s[1].end} enter="flipDark" dark glow="center">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 48,
+            }}
+          >
+            <div>
+              <Kicker dark at={v(2.86)}>Slow response cost</Kicker>
+              <HeroLine dark size={vertical ? 82 : 104} at={v(2.90)}>
+                No quick reply? That lead goes <Em>cold.</Em>
+              </HeroLine>
+              <div style={{ marginTop: 32 }}>
+                <PopChip label="Delayed follow-up = missed enquiry" at={v(4.51)} accent />
+              </div>
+            </div>
+            <div style={{ position: "relative", width: vertical ? 260 : 290, height: vertical ? 260 : 290, flexShrink: 0 }}>
+              <AnchoredMascot
+                pose="confused"
+                at={v(3.15)}
+                size={vertical ? 260 : 290}
+                style={{ right: 0, bottom: 0 }}
+              />
+            </div>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S3: Capture -> Qualify -> Alert Pipeline (Cream) */}
+      <TransitionScene start={s[2].start} end={s[2].end} enter="whipLeft" glow="bl">
+        <SafeFrame>
+          <Kicker at={v(5.60)}>Automated first response</Kicker>
+          <HeroLine size={vertical ? 72 : 84} at={v(5.66)}>
+            Capture. Qualify. <Em>Alert.</Em>
+          </HeroLine>
+
+          <div
+            style={{
+              marginTop: 44,
+              display: "grid",
+              gridTemplateColumns: vertical ? "1fr" : "repeat(3, 1fr)",
+              gap: 24,
+            }}
+          >
+            {[
+              { step: "01", title: "Capture", desc: "Logs the message instantly", at: v(6.61), accent: false },
+              { step: "02", title: "Qualify", desc: "Asks scope & timeline Qs", at: v(8.26), accent: false },
+              { step: "03", title: "Owner Alert", desc: "Sends clear summary now", at: v(10.84), accent: true },
+            ].map((st) => {
+              const p = usePop(st.at, "pop");
+              return (
+                <div
+                  key={st.step}
+                  style={{
+                    borderRadius: 24,
+                    padding: "32px 28px",
+                    background: st.accent ? tokens.crimson : tokens.navy,
+                    color: tokens.creamInk,
+                    boxShadow: st.accent
+                      ? "0 28px 60px rgba(217,30,42,0.34)"
+                      : "0 24px 56px rgba(11,18,32,0.22)",
+                    transform: `translateY(${(1 - p) * 28}px) scale(${0.92 + p * 0.08})`,
+                    opacity: Math.min(1, p * 1.4),
+                  }}
+                >
+                  <div style={{ fontFamily: tokens.mono, fontSize: 18, fontWeight: 800, opacity: 0.85 }}>
+                    STEP {st.step}
+                  </div>
+                  <div style={{ marginTop: 12, fontSize: 42, fontWeight: 800, letterSpacing: "-0.025em" }}>
+                    {st.title}
+                  </div>
+                  <div style={{ marginTop: 8, fontSize: 22, opacity: 0.86 }}>{st.desc}</div>
+                </div>
+              );
+            })}
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S4: Owner Summary Glossy Card (Dark Navy + Anchored Mascot!) */}
+      <TransitionScene start={s[3].start} end={s[3].end} enter="flipDark" dark glow="tr">
+        <SafeFrame>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: vertical ? "column" : "row",
+              alignItems: vertical ? "stretch" : "center",
+              gap: vertical ? 42 : 66,
+            }}
+          >
+            <div style={{ flex: 0.9 }}>
+              <Kicker dark at={v(12.00)}>Zero inbox digging</Kicker>
+              <HeroLine dark size={vertical ? 74 : 86} at={v(12.06)}>
+                One clear owner <Em>summary.</Em>
+              </HeroLine>
+            </div>
+            <div style={{ flex: 1.1, position: "relative", paddingRight: vertical ? 10 : 54 }}>
+              <MacWindow title="owner-alert.json" badge="SIMULATED" at={v(12.25)} >
+                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                  {[
+                    { k: "WHO WROTE", val: "Sample founder enquiry", t: v(12.84) },
+                    { k: "WHAT THEY NEED", val: "Custom SaaS MVP · Q1", t: v(13.70) },
+                    { k: "NEXT STEP", val: "Reply & book scoping call", t: v(14.79) },
+                  ].map((r) => {
+                    const rp = usePop(r.t, "pop");
+                    return (
+                      <div
+                        key={r.k}
+                        style={{
+                          padding: "16px 20px",
+                          borderRadius: 14,
+                          background: "rgba(243,231,220,0.07)",
+                          borderLeft: `4px solid ${tokens.crimson}`,
+                          transform: `translateX(${(1 - rp) * 20}px)`,
+                          opacity: Math.min(1, rp * 1.4),
+                        }}
+                      >
+                        <div style={{ fontFamily: tokens.mono, fontSize: 15, color: tokens.crimson, fontWeight: 700 }}>
+                          {r.k}
+                        </div>
+                        <div style={{ marginTop: 4, fontSize: 26, fontWeight: 800, color: tokens.creamInk }}>
+                          {r.val}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </MacWindow>
+              <AnchoredMascot
+                pose="pointing"
+                at={v(13.10)}
+                size={vertical ? 215 : 235}
+                flipX
+                style={{ right: vertical ? -14 : -56, bottom: vertical ? -54 : -34 }}
+              />
+            </div>
+          </div>
+        </SafeFrame>
+      </TransitionScene>
+
+      {/* S5: CTA (Cream) */}
+      <TransitionScene start={s[4].start} end={s[4].end} enter="scalePush" isLast glow="tr">
+        <SafeFrame>
+          <Kicker at={v(15.70)}>Try the flow</Kicker>
+          <HeroLine size={vertical ? 82 : 100} at={v(15.77)}>
+            See the simulated demo at <Em>smesh.dev</Em>
+          </HeroLine>
+          <div style={{ marginTop: 40 }}>
+            <CtaButton label="Open smesh.dev/demos" at={v(16.68)} sub="Concept sample · Zero real client data" />
+          </div>
+        </SafeFrame>
+      </TransitionScene>
     </Stage>
   );
 };

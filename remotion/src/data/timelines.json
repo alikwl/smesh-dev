@@ -1,0 +1,662 @@
+{
+  "marketio-ad": {
+    "leadIn": 0.4,
+    "fps": 30,
+    "voiceDuration": 22.728,
+    "totalSeconds": 24.7,
+    "totalFrames": 741,
+    "bpm": 108,
+    "scenes": [
+      {
+        "id": "hook",
+        "start": 0,
+        "end": 3.36
+      },
+      {
+        "id": "brand",
+        "start": 3.36,
+        "end": 6.7
+      },
+      {
+        "id": "agents",
+        "start": 6.7,
+        "end": 14.38
+      },
+      {
+        "id": "infra",
+        "start": 14.38,
+        "end": 18.25
+      },
+      {
+        "id": "payoff",
+        "start": 18.25,
+        "end": 21.12
+      },
+      {
+        "id": "cta",
+        "start": 21.12,
+        "end": 24.7
+      }
+    ],
+    "sfx": [
+      {
+        "type": "thump",
+        "at": 0.04,
+        "gain": 0.9
+      },
+      {
+        "type": "pop",
+        "at": 2.38,
+        "gain": 0.55
+      },
+      {
+        "type": "whoosh",
+        "at": 3.36,
+        "gain": 0.85
+      },
+      {
+        "type": "thump",
+        "at": 3.46,
+        "gain": 0.78
+      },
+      {
+        "type": "pop",
+        "at": 4.84,
+        "gain": 0.6
+      },
+      {
+        "type": "whoosh",
+        "at": 6.7,
+        "gain": 0.85
+      },
+      {
+        "type": "pop",
+        "at": 9.42,
+        "gain": 0.72
+      },
+      {
+        "type": "pop",
+        "at": 10.28,
+        "gain": 0.72
+      },
+      {
+        "type": "pop",
+        "at": 11.02,
+        "gain": 0.72
+      },
+      {
+        "type": "thump",
+        "at": 11.92,
+        "gain": 0.75
+      },
+      {
+        "type": "pop",
+        "at": 13.67,
+        "gain": 0.62
+      },
+      {
+        "type": "whoosh",
+        "at": 14.38,
+        "gain": 0.82
+      },
+      {
+        "type": "pop",
+        "at": 14.49,
+        "gain": 0.65
+      },
+      {
+        "type": "pop",
+        "at": 16.39,
+        "gain": 0.68
+      },
+      {
+        "type": "pop",
+        "at": 17.43,
+        "gain": 0.72
+      },
+      {
+        "type": "whoosh",
+        "at": 18.25,
+        "gain": 0.95
+      },
+      {
+        "type": "thump",
+        "at": 18.37,
+        "gain": 0.85
+      },
+      {
+        "type": "thump",
+        "at": 20.16,
+        "gain": 0.98
+      },
+      {
+        "type": "whoosh",
+        "at": 21.12,
+        "gain": 0.78
+      },
+      {
+        "type": "pop",
+        "at": 21.59,
+        "gain": 0.68
+      },
+      {
+        "type": "chime",
+        "at": 21.7,
+        "gain": 0.88
+      }
+    ],
+    "posterTime": 5.4
+  },
+  "shikarpuri-achar-ad": {
+    "leadIn": 0.4,
+    "fps": 30,
+    "voiceDuration": 23.88,
+    "totalSeconds": 25.9,
+    "totalFrames": 777,
+    "bpm": 102,
+    "scenes": [
+      {
+        "id": "hook",
+        "start": 0,
+        "end": 2.44
+      },
+      {
+        "id": "problem",
+        "start": 2.44,
+        "end": 5.95
+      },
+      {
+        "id": "ingredients",
+        "start": 5.95,
+        "end": 16
+      },
+      {
+        "id": "heritage",
+        "start": 16,
+        "end": 19.02
+      },
+      {
+        "id": "payoff",
+        "start": 19.02,
+        "end": 21.52
+      },
+      {
+        "id": "cta",
+        "start": 21.52,
+        "end": 25.9
+      }
+    ],
+    "sfx": [
+      {
+        "type": "thump",
+        "at": 0.04,
+        "gain": 0.88
+      },
+      {
+        "type": "pop",
+        "at": 1.86,
+        "gain": 0.6
+      },
+      {
+        "type": "whoosh",
+        "at": 2.44,
+        "gain": 0.85
+      },
+      {
+        "type": "pop",
+        "at": 3.72,
+        "gain": 0.58
+      },
+      {
+        "type": "pop",
+        "at": 4.39,
+        "gain": 0.58
+      },
+      {
+        "type": "pop",
+        "at": 5.08,
+        "gain": 0.65
+      },
+      {
+        "type": "whoosh",
+        "at": 5.95,
+        "gain": 0.88
+      },
+      {
+        "type": "thump",
+        "at": 6.07,
+        "gain": 0.78
+      },
+      {
+        "type": "pop",
+        "at": 9.96,
+        "gain": 0.65
+      },
+      {
+        "type": "pop",
+        "at": 10.73,
+        "gain": 0.65
+      },
+      {
+        "type": "pop",
+        "at": 11.46,
+        "gain": 0.65
+      },
+      {
+        "type": "pop",
+        "at": 12.38,
+        "gain": 0.65
+      },
+      {
+        "type": "pop",
+        "at": 13.17,
+        "gain": 0.65
+      },
+      {
+        "type": "pop",
+        "at": 13.91,
+        "gain": 0.65
+      },
+      {
+        "type": "pop",
+        "at": 15.21,
+        "gain": 0.72
+      },
+      {
+        "type": "whoosh",
+        "at": 16,
+        "gain": 0.92
+      },
+      {
+        "type": "thump",
+        "at": 17.99,
+        "gain": 0.92
+      },
+      {
+        "type": "whoosh",
+        "at": 19.02,
+        "gain": 0.84
+      },
+      {
+        "type": "thump",
+        "at": 19.66,
+        "gain": 0.75
+      },
+      {
+        "type": "whoosh",
+        "at": 21.52,
+        "gain": 0.8
+      },
+      {
+        "type": "pop",
+        "at": 22,
+        "gain": 0.7
+      },
+      {
+        "type": "chime",
+        "at": 22.15,
+        "gain": 0.9
+      }
+    ],
+    "posterTime": 15.6
+  },
+  "seasonal-offer-ad": {
+    "leadIn": 0.4,
+    "fps": 30,
+    "voiceDuration": 18.696,
+    "totalSeconds": 20.7,
+    "totalFrames": 621,
+    "bpm": 112,
+    "scenes": [
+      {
+        "id": "hook",
+        "start": 0,
+        "end": 2.68
+      },
+      {
+        "id": "anatomy",
+        "start": 2.68,
+        "end": 8.72
+      },
+      {
+        "id": "noclutter",
+        "start": 8.72,
+        "end": 9.7
+      },
+      {
+        "id": "trio",
+        "start": 9.7,
+        "end": 13.04
+      },
+      {
+        "id": "payoff",
+        "start": 13.04,
+        "end": 16.65
+      },
+      {
+        "id": "cta",
+        "start": 16.65,
+        "end": 20.7
+      }
+    ],
+    "sfx": [
+      {
+        "type": "thump",
+        "at": 0.04,
+        "gain": 0.9
+      },
+      {
+        "type": "pop",
+        "at": 1.99,
+        "gain": 0.58
+      },
+      {
+        "type": "whoosh",
+        "at": 2.68,
+        "gain": 0.86
+      },
+      {
+        "type": "pop",
+        "at": 5.34,
+        "gain": 0.74
+      },
+      {
+        "type": "pop",
+        "at": 6.47,
+        "gain": 0.74
+      },
+      {
+        "type": "pop",
+        "at": 7.59,
+        "gain": 0.74
+      },
+      {
+        "type": "whoosh",
+        "at": 8.72,
+        "gain": 0.95
+      },
+      {
+        "type": "thump",
+        "at": 8.83,
+        "gain": 0.95
+      },
+      {
+        "type": "whoosh",
+        "at": 9.7,
+        "gain": 0.85
+      },
+      {
+        "type": "pop",
+        "at": 9.99,
+        "gain": 0.7
+      },
+      {
+        "type": "pop",
+        "at": 10.79,
+        "gain": 0.7
+      },
+      {
+        "type": "pop",
+        "at": 11.77,
+        "gain": 0.76
+      },
+      {
+        "type": "whoosh",
+        "at": 13.04,
+        "gain": 0.88
+      },
+      {
+        "type": "thump",
+        "at": 15.19,
+        "gain": 0.8
+      },
+      {
+        "type": "whoosh",
+        "at": 16.65,
+        "gain": 0.8
+      },
+      {
+        "type": "chime",
+        "at": 17.81,
+        "gain": 0.9
+      }
+    ],
+    "posterTime": 8.1
+  },
+  "tech-website-explainer": {
+    "leadIn": 0.4,
+    "fps": 30,
+    "voiceDuration": 19.704,
+    "totalSeconds": 21.7,
+    "totalFrames": 651,
+    "bpm": 106,
+    "scenes": [
+      {
+        "id": "hook",
+        "start": 0,
+        "end": 2.72
+      },
+      {
+        "id": "stack",
+        "start": 2.72,
+        "end": 9.08
+      },
+      {
+        "id": "scope",
+        "start": 9.08,
+        "end": 14.86
+      },
+      {
+        "id": "direct",
+        "start": 14.86,
+        "end": 16.84
+      },
+      {
+        "id": "cta",
+        "start": 16.84,
+        "end": 21.7
+      }
+    ],
+    "sfx": [
+      {
+        "type": "thump",
+        "at": 0.04,
+        "gain": 0.88
+      },
+      {
+        "type": "whoosh",
+        "at": 2.72,
+        "gain": 0.88
+      },
+      {
+        "type": "pop",
+        "at": 4.46,
+        "gain": 0.72
+      },
+      {
+        "type": "pop",
+        "at": 5.17,
+        "gain": 0.72
+      },
+      {
+        "type": "pop",
+        "at": 6.44,
+        "gain": 0.72
+      },
+      {
+        "type": "thump",
+        "at": 8.24,
+        "gain": 0.78
+      },
+      {
+        "type": "whoosh",
+        "at": 9.08,
+        "gain": 0.86
+      },
+      {
+        "type": "thump",
+        "at": 9.18,
+        "gain": 0.74
+      },
+      {
+        "type": "pop",
+        "at": 10.98,
+        "gain": 0.68
+      },
+      {
+        "type": "pop",
+        "at": 11.88,
+        "gain": 0.68
+      },
+      {
+        "type": "pop",
+        "at": 13.21,
+        "gain": 0.75
+      },
+      {
+        "type": "whoosh",
+        "at": 14.86,
+        "gain": 0.9
+      },
+      {
+        "type": "thump",
+        "at": 15.4,
+        "gain": 0.82
+      },
+      {
+        "type": "whoosh",
+        "at": 16.84,
+        "gain": 0.8
+      },
+      {
+        "type": "pop",
+        "at": 17.52,
+        "gain": 0.7
+      },
+      {
+        "type": "chime",
+        "at": 18.83,
+        "gain": 0.92
+      }
+    ],
+    "posterTime": 7.4
+  },
+  "auto-lead-walkthrough": {
+    "leadIn": 0.4,
+    "fps": 30,
+    "voiceDuration": 18.456,
+    "totalSeconds": 20.5,
+    "totalFrames": 615,
+    "bpm": 110,
+    "scenes": [
+      {
+        "id": "hook",
+        "start": 0,
+        "end": 3.2
+      },
+      {
+        "id": "pain",
+        "start": 3.2,
+        "end": 5.96
+      },
+      {
+        "id": "pipeline",
+        "start": 5.96,
+        "end": 12.36
+      },
+      {
+        "id": "summary",
+        "start": 12.36,
+        "end": 16.06
+      },
+      {
+        "id": "cta",
+        "start": 16.06,
+        "end": 20.5
+      }
+    ],
+    "sfx": [
+      {
+        "type": "thump",
+        "at": 0.04,
+        "gain": 0.86
+      },
+      {
+        "type": "pop",
+        "at": 1.79,
+        "gain": 0.68
+      },
+      {
+        "type": "pop",
+        "at": 2.44,
+        "gain": 0.72
+      },
+      {
+        "type": "whoosh",
+        "at": 3.2,
+        "gain": 0.9
+      },
+      {
+        "type": "thump",
+        "at": 5.33,
+        "gain": 0.88
+      },
+      {
+        "type": "whoosh",
+        "at": 5.96,
+        "gain": 0.85
+      },
+      {
+        "type": "pop",
+        "at": 7.01,
+        "gain": 0.72
+      },
+      {
+        "type": "pop",
+        "at": 8.66,
+        "gain": 0.72
+      },
+      {
+        "type": "pop",
+        "at": 11.24,
+        "gain": 0.76
+      },
+      {
+        "type": "whoosh",
+        "at": 12.36,
+        "gain": 0.86
+      },
+      {
+        "type": "pop",
+        "at": 13.24,
+        "gain": 0.66
+      },
+      {
+        "type": "pop",
+        "at": 14.1,
+        "gain": 0.66
+      },
+      {
+        "type": "pop",
+        "at": 15.19,
+        "gain": 0.72
+      },
+      {
+        "type": "whoosh",
+        "at": 16.06,
+        "gain": 0.8
+      },
+      {
+        "type": "pop",
+        "at": 17.08,
+        "gain": 0.68
+      },
+      {
+        "type": "chime",
+        "at": 17.55,
+        "gain": 0.9
+      }
+    ],
+    "posterTime": 15.7
+  }
+}

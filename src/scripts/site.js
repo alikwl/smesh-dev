@@ -4,11 +4,45 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
 function initNav() {
   const toggle = document.querySelector('[data-menu-toggle]');
   const drawer = document.querySelector('[data-mobile-drawer]');
+  const backdrop = document.querySelector('[data-menu-backdrop]');
   if (!toggle || !drawer) return;
 
-  toggle.addEventListener('click', () => {
-    const open = drawer.classList.toggle('is-open');
+  const setOpen = (open, restoreFocus = false) => {
+    drawer.hidden = !open;
+    drawer.classList.toggle('is-open', open);
+    if (backdrop) {
+      backdrop.hidden = !open;
+      backdrop.classList.toggle('is-open', open);
+    }
     toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    document.body.classList.toggle('nav-locked', open);
+    if (!open && restoreFocus) toggle.focus();
+  };
+
+  toggle.addEventListener('click', () => {
+    const next = toggle.getAttribute('aria-expanded') !== 'true';
+    setOpen(next);
+  });
+
+  if (backdrop) {
+    backdrop.addEventListener('click', () => setOpen(false));
+  }
+
+  drawer.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false, true);
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 980 && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+    }
   });
 }
 
@@ -348,3 +382,38 @@ function initAutoplayLoops() {
 }
 
 initAutoplayLoops();
+
+// Global playback guard: only ONE audible video may play at a time across the site.
+function initMediaGuard() {
+  const isMutedDecorative = (v) => v.hasAttribute('data-autoplay-loop') && v.muted;
+
+  const pauseOtherAudible = (active) => {
+    if (!(active instanceof HTMLVideoElement) || isMutedDecorative(active)) return;
+    document.querySelectorAll('video').forEach((other) => {
+      if (other !== active && !other.paused && !isMutedDecorative(other)) {
+        other.pause();
+      }
+    });
+  };
+
+  document.addEventListener(
+    'play',
+    (event) => {
+      pauseOtherAudible(event.target);
+    },
+    true
+  );
+
+  document.addEventListener(
+    'volumechange',
+    (event) => {
+      const target = event.target;
+      if (target instanceof HTMLVideoElement && !target.paused && !target.muted) {
+        pauseOtherAudible(target);
+      }
+    },
+    true
+  );
+}
+
+initMediaGuard();

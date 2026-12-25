@@ -64,3 +64,194 @@ body.cookie-pending .cookie-banner[hidden] {
   transform: none;
   transition: none;
 }
+
+/* === Mobile Navigation Drawer (v3 polish: clean editorial cream/navy surface, zero overlap) === */
+body.nav-locked {
+  overflow: hidden;
+}
+body.nav-locked .wa-float,
+body.nav-locked .cookie-banner {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}
+
+.menu-toggle {
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+.menu-toggle[aria-expanded="true"] {
+  background: var(--navy);
+  border-color: var(--navy);
+}
+.menu-toggle span,
+.menu-toggle span::before,
+.menu-toggle span::after {
+  transition: transform 200ms ease, opacity 160ms ease, background-color 160ms ease;
+}
+.menu-toggle[aria-expanded="true"] span {
+  background: transparent;
+}
+.menu-toggle[aria-expanded="true"] span::before {
+  background: var(--cream);
+  top: 0;
+  transform: rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] span::after {
+  background: var(--cream);
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: var(--nav-h) 0 0 0;
+  z-index: 54;
+  background: rgba(11, 18, 32, 0.42);
+  backdrop-filter: blur(4px);
+}
+.mobile-drawer-backdrop[hidden] {
+  display: none !important;
+}
+
+.mobile-drawer {
+  display: none;
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  right: 0;
+  z-index: 55;
+  max-height: calc(100dvh - var(--nav-h));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #F3E7DC;
+  border-bottom: 1px solid rgba(11, 18, 32, 0.14);
+  box-shadow: 0 24px 60px rgba(11, 18, 32, 0.24);
+}
+.mobile-drawer[hidden] {
+  display: none !important;
+}
+@media (max-width: 980px) {
+  .mobile-drawer.is-open {
+    display: block;
+    padding: 0;
+    background: #F3E7DC;
+    position: fixed;
+    z-index: 55;
+  }
+}
+
+.mobile-drawer-inner {
+  padding: 1rem 0 1.4rem;
+}
+
+.mobile-drawer-kicker {
+  margin: 0 0 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(11, 18, 32, 0.64);
+}
+
+.mobile-drawer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  border-top: 1px solid rgba(11, 18, 32, 0.12);
+}
+
+.mobile-drawer-list li {
+  border-bottom: 1px solid rgba(11, 18, 32, 0.10);
+}
+
+.mobile-drawer .mobile-drawer-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0.6rem 0.65rem;
+  border: 0;
+  border-left: 3px solid transparent;
+  font-family: var(--sans);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--navy);
+  text-decoration: none;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.mobile-drawer .mobile-drawer-list a:hover,
+.mobile-drawer .mobile-drawer-list a:focus-visible {
+  background: rgba(11, 18, 32, 0.05);
+}
+
+.mobile-drawer .mobile-drawer-list a.is-active,
+.mobile-drawer .mobile-drawer-list a[aria-current="page"] {
+  border-left-color: var(--crimson);
+  background: rgba(217, 30, 42, 0.07);
+  color: var(--navy);
+  font-weight: 800;
+}
+
+.mobile-drawer-arrow {
+  font-size: 1rem;
+  color: rgba(11, 18, 32, 0.45);
+}
+.mobile-drawer .mobile-drawer-list a.is-active .mobile-drawer-arrow {
+  color: var(--crimson);
+}
+
+.mobile-drawer-actions {
+  margin-top: 1.15rem;
+  display: grid;
+  gap: 0.65rem;
+}
+
+.mobile-drawer .mobile-cta-primary,
+.mobile-drawer .mobile-cta-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 50px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 14px;
+  border: 0;
+  font-weight: 800;
+  font-size: 0.98rem;
+  text-decoration: none;
+}
+
+.mobile-drawer .mobile-cta-primary {
+  background: var(--navy);
+  color: var(--cream);
+  box-shadow: 0 10px 24px rgba(11, 18, 32, 0.18);
+}
+
+.mobile-drawer .mobile-cta-secondary {
+  background: #FFFBF7;
+  color: var(--navy);
+  border: 1.5px solid rgba(11, 18, 32, 0.22);
+}
+
+@media (min-width: 981px) {
+  .mobile-drawer,
+  .mobile-drawer-backdrop {
+    display: none !important;
+  }
+}
+
+/* Media controls polish: concept badge never blocks clicking play/pause */
+.sample-media .concept-badge,
+.gallery-media .concept-badge {
+  pointer-events: none;
+}
+.service-sample video,
+.sample-media video,
+.gallery-media video,
+.video-frame video {
+  display: block;
+}
