@@ -1,0 +1,287 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ServiceDemo from '../../components/ServiceDemo.astro';
+import { services } from '../../data/services';
+import { contact } from '../../data/site';
+
+export function getStaticPaths() {
+  return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
+}
+
+const { service } = Astro.props;
+const url = `https://smesh.dev/services/${service.slug}/`;
+const others = services.filter((s) => s.slug !== service.slug);
+
+const demoTitles: Record<string, string> = {
+  scope: 'Estimate the shape of your first release',
+  video: 'Preview your video in every format',
+  lead: 'Watch a sample enquiry get captured and routed',
+  whatsapp: 'Chat with a sample WhatsApp assistant',
+  agent: 'See how a grounded answer looks',
+  ops: 'Try a sample review queue',
+};
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.summary,
+    serviceType: service.title,
+    provider: { '@type': 'Organization', name: 'Smesh.dev', url: 'https://smesh.dev' },
+    areaServed: 'Worldwide',
+    url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://smesh.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://smesh.dev/services/' },
+      { '@type': 'ListItem', position: 3, name: service.title, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={`${service.title} — ${service.price}`} description={service.summary} path={`/services/${service.slug}`} schema={schema}>
+  <section class="svc-hero">
+    <div class="shell">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li aria-current="page">{service.title}</li>
+        </ol>
+      </nav>
+      <div class="svc-hero-grid">
+        <div data-reveal>
+          <p class="kicker"><span class="live-dot"></span> {service.kicker}</p>
+          <h1>{service.headline} <em>{service.headlineEm}</em></h1>
+          <p class="lede">{service.summary}</p>
+          <div class="svc-facts">
+            <div><span>Timeline</span><strong>{service.timeline}</strong></div>
+            <div><span>Price</span><strong>{service.price}</strong></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
+            <a class="text-link" href="#demo">See the simulated demo</a>
+          </div>
+        </div>
+
+        <div class="svc-stage" data-reveal aria-label={`${service.title} preview`}>
+          <div class="svc-stage-glow" aria-hidden="true"></div>
+          {service.preview.video ? (
+            <div class="stage-card stage-video">
+              <div class="stage-bar"><span></span><span></span><span></span><em>{service.preview.video.label}</em></div>
+              <video autoplay muted loop playsinline controls preload="metadata" poster={service.preview.video.poster}>
+                <source src={service.preview.video.src} type="video/mp4" />
+              </video>
+            </div>
+          ) : (
+            <div class="stage-card stage-main">
+              <div class="stage-bar"><span></span><span></span><span></span><em>{service.slug}</em></div>
+              <span class="concept-badge">{service.preview.cards[0].label}</span>
+              <strong class="stage-title">{service.preview.cards[0].title}</strong>
+              <ul class="stage-lines">
+                {service.preview.cards[0].lines.map((l) => <li>{l}</li>)}
+              </ul>
+            </div>
+          )}
+          {(service.preview.video ? service.preview.cards : service.preview.cards.slice(1)).map((card) => (
+            <div class="stage-card stage-float">
+              <span class="concept-badge">{card.label}</span>
+              <strong class="stage-title">{card.title}</strong>
+              <ul class="stage-lines">
+                {card.lines.map((l) => <li>{l}</li>)}
+              </ul>
+            </div>
+          ))}
+          <div class="stage-chip" aria-hidden="true"><span class="live-dot"></span> {service.price}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-problem" aria-labelledby="problem-title">
+    <div class="shell svc-two">
+      <article class="svc-panel svc-panel-problem" data-reveal>
+        <p class="kicker">The problem</p>
+        <h2 id="problem-title">{service.problem.title}</h2>
+        <p>{service.problem.body}</p>
+        <ul class="pain-list">
+          {service.problem.pains.map((p) => <li>{p}</li>)}
+        </ul>
+      </article>
+      <article class="svc-panel svc-panel-outcome" data-reveal>
+        <p class="kicker">The outcome</p>
+        <h2>{service.outcome.title}</h2>
+        <p>{service.outcome.body}</p>
+        <ul class="deliverable-list">
+          {service.outcome.points.map((p) => <li>{p}</li>)}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" aria-labelledby="who-title">
+    <div class="shell svc-who">
+      <div data-reveal>
+        <p class="kicker">Who it's for</p>
+        <h2 id="who-title">Built for teams like <em>these.</em></h2>
+        <ul class="who-list">
+          {service.audience.map((a, i) => <li><span>0{i + 1}</span>{a}</li>)}
+        </ul>
+      </div>
+      <div class="svc-deliver" data-reveal>
+        <p class="kicker">Deliverables</p>
+        <h2>What you <em>receive.</em></h2>
+        <ul class="deliverable-list deliver-grid">
+          {service.deliverables.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-process" aria-labelledby="process-title">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Process</p>
+        <h2 id="process-title">Four clear steps, start to <em>handoff.</em></h2>
+      </div>
+      <ol class="step-flow">
+        {service.process.map((step, i) => (
+          <li class:list={['step-card', { 'step-card-dark': i === service.process.length - 1 }]} data-reveal>
+            <span class="step-num">0{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <div class="step-ui">{step.ui}</div>
+            {i < service.process.length - 1 && <span class="step-link" aria-hidden="true"></span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="scope-title">
+    <div class="shell">
+      <h2 id="scope-title" class="sr-only">Timeline and price</h2>
+      <div class="price-band" data-reveal>
+        <div>
+          <p class="kicker">Timeline</p>
+          <p class="price-big">{service.timeline}</p>
+        </div>
+        <div class="price-accent">
+          <p class="kicker">Price range</p>
+          <p class="price-big">{service.price}</p>
+          <p class="price-note">{service.priceNote}</p>
+        </div>
+        <div>
+          <p class="kicker">Ownership</p>
+          <p class="price-big">100% yours</p>
+          <p class="price-note">Repository, files, and handover included.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" aria-labelledby="preview-title">
+    <div class="shell svc-preview">
+      <div data-reveal>
+        <p class="kicker">Preview</p>
+        <h2 id="preview-title">See what the work <em>looks like.</em></h2>
+        <p class="muted">Studio motion from smesh.dev, plus concept samples of the screens and alerts this service produces. Dedicated Remotion videos for this service are coming next.</p>
+      </div>
+      <div class="preview-stack" data-reveal>
+        {service.preview.video && (
+          <figure class="preview-video">
+            <video muted loop playsinline controls preload="none" poster={service.preview.video.poster}>
+              <source src={service.preview.video.src} type="video/mp4" />
+            </video>
+            <figcaption>{service.preview.video.label}</figcaption>
+          </figure>
+        )}
+        <div class="preview-cards">
+          {service.preview.cards.map((card, i) => (
+            <div class:list={['preview-card', { 'preview-card-dark': i % 2 === 1 }]}>
+              <span class="concept-badge">{card.label}</span>
+              <strong>{card.title}</strong>
+              <ul>{card.lines.map((l) => <li>{l}</li>)}</ul>
+            </div>
+          ))}
+          <div class="preview-card preview-card-soon">
+            <span class="concept-badge">Concept sample</span>
+            <strong>{service.title} video preview</strong>
+            <ul><li>Scripted explainer in production</li><li>Vertical and landscape versions</li></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-demo" id="demo" aria-labelledby="demo-title">
+    <div class="shell" data-reveal>
+      <ServiceDemo kind={service.demo} title={demoTitles[service.demo]} />
+    </div>
+  </section>
+
+  <section class="section" aria-label="Mascot note">
+    <div class="shell">
+      <aside class="mascot-note" data-reveal>
+        <img src={service.mascot.image} alt="Smesh.dev 3D clay mascot" width="220" height="220" loading="lazy" />
+        <div>
+          <p class="kicker">A note from the studio mascot</p>
+          <p class="mascot-line">“{service.mascot.line}”</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" aria-labelledby="faq-title">
+    <div class="shell faq-wrap">
+      <div data-reveal>
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">{service.title} <em>questions.</em></h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        {service.faqs.map((f) => (
+          <details class="faq-detail">
+            <summary><h3>{f.question}</h3></summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" aria-labelledby="more-title">
+    <div class="shell">
+      <p class="kicker" id="more-title">Other services</p>
+      <ul class="more-list">
+        {others.map((o) => <li><a href={`/services/${o.slug}/`}>{o.title}<span>{o.price}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="shell cta-inner" data-reveal>
+      <p class="kicker">Next step</p>
+      <h2>Talk through your {service.title.toLowerCase()} project in <em>30 minutes.</em></h2>
+      <p class="muted">Free scoping call. You leave with a clear next step. {contact.responseTime}.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
+        <a class="btn btn-cream" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsappDisplay}</a>
+        <a class="btn btn-ghost btn-ghost-light" href="/contact/">Send a project brief</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

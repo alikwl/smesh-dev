@@ -132,3 +132,14 @@ These are generated likenesses, not documentary photographs. Haider should confi
 ## Voice
 
 Plain, direct, founder-to-founder English. Specific about what gets built and what the client owns. No hype metrics. Professional and calm.
+
+## Layered visual craft (Phase 2)
+
+Inspired by the clarity of Calendly's product sections, applied only inside this palette:
+
+- **Layered preview cards.** One main UI card on a tinted warm stage (`#F8EFE6` → `--cream-deep`), with a smaller navy card overlapping it at a slight rotation, plus one crimson price chip. Stages clip overflow.
+- **Tinted accent surfaces.** Warm cream-deep bands for process sections, `#FFFAF5` paper cards, navy panels for outcomes and final steps, and crimson only for the price block or one chip.
+- **Workflow connectors.** Dashed crimson connectors with arrowheads between process steps on desktop; stacked cards on mobile.
+- **Asymmetry.** Alternate step cards shift vertically; feature cards span wider than supporting cards.
+- **Honest labels.** Mock screens say **Concept sample**. Interactive demos say **Simulated demo** and run only in the browser.
+- Never copy Calendly blue, purple gradients, or its typography.

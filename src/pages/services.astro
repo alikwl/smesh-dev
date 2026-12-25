@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { services } from '../data/services';
+import { contact } from '../data/site';
 
 const serviceSchema = services.map((service) => ({
   '@context': 'https://schema.org',
@@ -9,64 +10,116 @@ const serviceSchema = services.map((service) => ({
   description: service.summary,
   provider: { '@type': 'Organization', name: 'Smesh.dev', url: 'https://smesh.dev' },
   areaServed: 'Worldwide',
-  url: `https://smesh.dev/services#${service.slug}`,
+  url: `https://smesh.dev/services/${service.slug}/`,
 }));
+
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://smesh.dev/' },
+    { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://smesh.dev/services/' },
+  ],
+};
+
+const groups = [
+  { id: 'Build', title: 'Build the product', em: 'you own.', copy: 'Web apps, AI products, internal consoles, and first releases, handed over as a repository.' },
+  { id: 'Grow', title: 'Grow with video and', em: 'automation.', copy: 'Short videos, automatic lead handling, and WhatsApp assistants that keep enquiries moving.' },
+] as const;
 ---
 
 <BaseLayout
-  title="Services — Web Apps, AI Products, Custom Tools, MVPs"
-  description="Detailed Smesh.dev services: web apps and SaaS, AI products and agents, internal ops consoles, and 14-day production MVP sprints, with deliverables, stack, and engagement model."
+  title="Services — Web Apps, AI, Video Creation, Lead Handling, WhatsApp Bots"
+  description="Seven Smesh.dev services: web apps and SaaS, AI products and agents, ops consoles, MVP sprints, video creation, auto lead handling, and AI automation with WhatsApp bots."
   path="/services"
-  schema={serviceSchema}
+  schema={[...serviceSchema, breadcrumb]}
 >
-  <section class="page-hero">
-    <div class="shell" data-reveal>
-      <p class="kicker">Services</p>
-      <h1>What gets built, and what you <em>receive.</em></h1>
-      <p class="lede">Each service lists the audience, technical deliverables, architecture, timeline, stack, and engagement model. No vague retainers. No hidden ownership terms.</p>
+  <section class="svc-hero hub-hero">
+    <div class="shell">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li aria-current="page">Services</li>
+        </ol>
+      </nav>
+      <div class="svc-hero-grid">
+        <div data-reveal>
+          <p class="kicker"><span class="live-dot"></span> Services</p>
+          <h1>Seven services. Each one ends with something you <em>own.</em></h1>
+          <p class="lede">Pick the problem closest to yours. Every service page shows the problem, the outcome, deliverables, process, timeline, starting price, and a simulated demo.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
+            <a class="text-link" href="#build">Browse the services</a>
+          </div>
+        </div>
+        <div class="hub-stack" data-reveal aria-hidden="true">
+          <div class="hub-stack-card hub-stack-back">
+            <span class="concept-badge">Concept sample</span>
+            <strong>Owner alert</strong>
+            <span>New qualified lead · WhatsApp</span>
+          </div>
+          <div class="hub-stack-card hub-stack-mid">
+            <span class="concept-badge">Concept sample</span>
+            <strong>9:16 product ad</strong>
+            <span>Hook → show → act</span>
+          </div>
+          <div class="hub-stack-card hub-stack-front">
+            <div class="stage-bar"><span></span><span></span><span></span><em>smesh.dev/services</em></div>
+            <strong>From enquiry to shipped product</strong>
+            <ol class="hub-mini-flow">
+              <li>Capture</li><li>Qualify</li><li>Build</li><li>Hand off</li>
+            </ol>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  {services.map((service, index) => (
-    <section class="shell service-block" id={service.slug} data-reveal>
-      <div>
-        <p class="kicker">{service.kicker}</p>
-        <h2>{service.title}</h2>
-        <p class="lede">{service.summary}</p>
-        <table class="meta-table">
-          <tbody>
-            <tr><th>Who it is for</th><td>{service.audience}</td></tr>
-            <tr><th>Typical timeline</th><td>{service.timeline}</td></tr>
-            <tr><th>Engagement model</th><td>{service.engagement}</td></tr>
-            <tr><th>Stack used</th><td>{service.stack.join(' · ')}</td></tr>
-          </tbody>
-        </table>
-        <h3 style="margin-top:1.4rem;">Exact technical deliverables</h3>
-        <ul class="deliverable-list">
-          {service.deliverables.map((item) => <li>{item}</li>)}
-        </ul>
-        <p style="margin-top:1.3rem;"><a class="btn btn-primary" href="/contact/">Start a Project Brief</a></p>
-      </div>
-      <div>
-        <div class="diagram-card">
-          <img
-            src={['/images/arch-saas.webp', '/images/mascot-console.webp', '/images/og-art.webp', '/images/mascot-stand.webp'][index]}
-            alt={`${service.title} architecture visual`}
-            width="960"
-            height="640"
-          />
+  {groups.map((group) => (
+    <section class="section hub-group" id={group.id.toLowerCase()} aria-labelledby={`group-${group.id}`}>
+      <div class="shell">
+        <div class="section-head hub-head" data-reveal>
+          <p class="kicker">{group.id}</p>
+          <h2 id={`group-${group.id}`}>{group.title} <em>{group.em}</em></h2>
+          <p class="muted">{group.copy}</p>
         </div>
-        <div class="mac" style="margin-top:1rem;">
-          <div class="mac-bar">
-            <span class="dot dot-c"></span><span class="dot dot-s"></span><span class="dot dot-m"></span>
-            <span>architecture/{service.slug}</span>
-          </div>
-          <div class="mac-body">
-            <p class="telemetry" style="margin:0;color:#9CA3AF;font-size:0.82rem;">client → typed API → Postgres → GitHub handoff</p>
-            <p style="margin:0.7rem 0 0;">The diagram is the contract: every service ends with a repository, an environment map, and a walkthrough.</p>
-          </div>
+        <div class="hub-grid">
+          {services.filter((s) => s.group === group.id).map((service, index) => (
+            <article class:list={['hub-card', { 'hub-card-feature': index === 0 }]} data-reveal>
+              <div class="hub-card-copy">
+                <p class="kicker">{service.kicker}</p>
+                <h3><a href={`/services/${service.slug}/`}>{service.title}</a></h3>
+                <p class="muted">{service.summary}</p>
+                <dl class="hub-meta">
+                  <div><dt>Timeline</dt><dd>{service.timeline}</dd></div>
+                  <div><dt>Price</dt><dd>{service.price}</dd></div>
+                </dl>
+                <a class="btn btn-navy" href={`/services/${service.slug}/`}>Explore {service.shortTitle}</a>
+              </div>
+              <div class="hub-card-visual" aria-hidden="true">
+                <span class="concept-badge">{service.preview.cards[0].label}</span>
+                <strong>{service.preview.cards[0].title}</strong>
+                <ul>
+                  {service.preview.cards[0].lines.map((l) => <li>{l}</li>)}
+                </ul>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
   ))}
+
+  <section class="cta-band">
+    <div class="shell cta-inner" data-reveal>
+      <p class="kicker">Not sure which fits?</p>
+      <h2>Describe the problem. We will map the <em>right scope.</em></h2>
+      <p class="muted">{contact.responseTime}.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
+        <a class="btn btn-cream" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsappDisplay}</a>
+        <a class="btn btn-ghost btn-ghost-light" href="/contact/">Send a project brief</a>
+      </div>
+    </div>
+  </section>
 </BaseLayout>

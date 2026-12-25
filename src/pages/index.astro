@@ -236,26 +236,20 @@ const skills = [
     <div class="shell">
       <div class="section-head" data-reveal>
         <p class="kicker">Services</p>
-        <h2>Four ways to put a <em>real product</em> in production.</h2>
-        <p class="muted">Each engagement is scoped around a working system, a readable repository, and a founder who can explain every decision.</p>
+        <h2>Seven ways to build, launch, and <em>grow.</em></h2>
+        <p class="muted">Software you own, plus the video and lead systems that bring customers in. Each engagement is scoped around a working result and a founder who can explain every decision.</p>
       </div>
-      <div class="service-showcase">
-        {services.map((service, index) => (
-          <article class="service-row" data-reveal>
-            <div class="service-copy">
-              <p class="kicker">{service.kicker}</p>
-              <h3>{service.title}</h3>
-              <p class="muted">{service.summary}</p>
-              <p><a class="btn btn-navy" href="/services/">Read the deliverables</a></p>
+      <div class="home-svc-grid">
+        {services.map((service) => (
+          <article class="home-svc" data-reveal>
+            <p class="kicker">{service.kicker}</p>
+            <h3>{service.title}</h3>
+            <p class="muted">{service.summary}</p>
+            <div class="home-svc-foot">
+              <span>{service.price}</span>
+              <span class="home-svc-arrow" aria-hidden="true">Explore →</span>
             </div>
-            <div class="visual-card">
-              <img
-                src={['/images/arch-saas.webp', '/images/mascot-console.webp', '/images/og-art.webp', '/images/mascot-stand.webp'][index]}
-                alt={`${service.title} studio visual`}
-                width="960"
-                height="640"
-              />
-            </div>
+            <a class="home-svc-link" href={`/services/${service.slug}/`} aria-label={`Explore ${service.title}`}></a>
           </article>
         ))}
       </div>

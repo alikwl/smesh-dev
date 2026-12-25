@@ -1,0 +1,398 @@
+---
+import type { DemoKind } from '../data/services';
+
+interface Props {
+  kind: DemoKind;
+  title: string;
+}
+const { kind, title } = Astro.props;
+
+const scopeOptions = [
+  { id: 'auth', label: 'Accounts and login', weeks: 0.5 },
+  { id: 'roles', label: 'Roles and permissions', weeks: 0.5 },
+  { id: 'billing', label: 'Plans and billing', weeks: 1 },
+  { id: 'admin', label: 'Admin dashboard', weeks: 1 },
+  { id: 'ai', label: 'AI feature', weeks: 1 },
+  { id: 'integrations', label: 'Third-party integrations', weeks: 0.5 },
+];
+
+const ratios = [
+  { id: '9:16', label: '9:16 · Reels', w: 9, h: 16 },
+  { id: '4:5', label: '4:5 · Feed', w: 4, h: 5 },
+  { id: '1:1', label: '1:1 · Square', w: 1, h: 1 },
+  { id: '16:9', label: '16:9 · Landscape', w: 16, h: 9 },
+];
+
+const leadScenarios = [
+  { id: 'ready', label: 'Ready buyer', name: 'Ayesha (sample)', service: 'Web app build', budget: '$4,500+', timeline: 'This month', result: 'Qualified', route: 'Founder · priority queue' },
+  { id: 'explore', label: 'Just exploring', name: 'Daniel (sample)', service: 'Video creation', budget: 'Not decided', timeline: 'Later this year', result: 'Needs review', route: 'Nurture list · follow up' },
+  { id: 'spam', label: 'Spam submission', name: 'Bot (sample)', service: '—', budget: '—', timeline: '—', result: 'Filtered as spam', route: 'Not delivered' },
+];
+
+const chatScenarios = [
+  {
+    id: 'booking',
+    label: 'Book an appointment',
+    messages: [
+      { from: 'customer', text: 'Hi, can I book an appointment this Saturday?' },
+      { from: 'bot', text: 'Hello! Yes. Saturday has openings at 11:00, 14:00 and 16:30. Which time suits you?' },
+      { from: 'customer', text: '14:00 please.' },
+      { from: 'bot', text: 'Great. May I have your name to hold the 14:00 slot?' },
+      { from: 'customer', text: 'Sara.' },
+      { from: 'bot', text: 'Thanks, Sara. Your Saturday 14:00 request is sent to the team for confirmation.' },
+    ],
+    alert: 'New booking request · Sara · Saturday 14:00 · Needs confirmation',
+  },
+  {
+    id: 'price',
+    label: 'Ask about prices',
+    messages: [
+      { from: 'customer', text: 'How much is a product video?' },
+      { from: 'bot', text: 'Video creation starts from $450 for a single short video. Would you like a fixed quote for your product?' },
+      { from: 'customer', text: 'Yes, I have 3 products.' },
+      { from: 'bot', text: 'Noted: 3 products. I am passing this to the team, who will reply with a fixed quote.' },
+    ],
+    alert: 'Qualified enquiry · 3 product videos · Quote requested',
+  },
+  {
+    id: 'human',
+    label: 'Ask for a person',
+    messages: [
+      { from: 'customer', text: 'I have a question about an existing order.' },
+      { from: 'bot', text: 'Of course. I am connecting you with the team now, and they will reply here.' },
+    ],
+    alert: 'Human handoff requested · Existing order question',
+  },
+];
+
+const agentQuestions = [
+  { q: 'What is your refund window?', a: 'Refunds are accepted within 14 days of delivery.', src: 'Returns policy · section 2', refused: false },
+  { q: 'Do you ship internationally?', a: 'International shipping is available to selected countries listed at checkout.', src: 'Shipping FAQ · section 1', refused: false },
+  { q: 'Who is your biggest competitor?', a: 'I can only answer from the documents provided, and they do not cover this. I have passed your question to the team.', src: 'No supporting source · refused', refused: true },
+];
+
+const opsRows = [
+  { id: '1042', item: 'Order #1042', owner: 'Admin', status: 'Awaiting approval' },
+  { id: '1043', item: 'Order #1043', owner: 'Reviewer', status: 'In review' },
+  { id: '1044', item: 'Order #1044', owner: 'Admin', status: 'Ready to ship' },
+  { id: '1045', item: 'Order #1045', owner: 'Reviewer', status: 'Awaiting approval' },
+];
+---
+
+<div class="demo-shell" data-demo={kind}>
+  <div class="demo-head">
+    <div>
+      <p class="kicker">Try it</p>
+      <h2 id="demo-title">{title}</h2>
+    </div>
+    <span class="sim-badge">Simulated demo</span>
+  </div>
+  <p class="demo-note">Runs entirely in your browser. Nothing you click or type here is sent or stored.</p>
+
+  {kind === 'scope' && (
+    <div class="demo-grid">
+      <fieldset class="demo-panel">
+        <legend>Pick the pieces your first release needs</legend>
+        <label class="check"><input type="checkbox" checked disabled /> <span>Core workflow <em>included</em></span></label>
+        {scopeOptions.map((o) => (
+          <label class="check"><input type="checkbox" data-scope data-weeks={o.weeks} /> <span>{o.label}</span></label>
+        ))}
+      </fieldset>
+      <div class="demo-panel demo-panel-dark" aria-live="polite">
+        <p class="mini-label">Estimated shape</p>
+        <p class="demo-big" data-scope-weeks>2–3 weeks</p>
+        <p class="demo-soft" data-scope-summary>Core workflow only. Add pieces to see how scope changes the timeline.</p>
+        <ul class="demo-list" data-scope-list></ul>
+        <p class="demo-soft small">An estimate for discussion, not a quote. The fixed quote comes after the scoping call.</p>
+      </div>
+    </div>
+  )}
+
+  {kind === 'video' && (
+    <div class="demo-grid">
+      <div class="demo-panel">
+        <p class="mini-label">Choose a format</p>
+        <div class="ratio-row" role="group" aria-label="Video format">
+          {ratios.map((r, i) => (
+            <button type="button" class:list={['ratio-btn', { 'is-active': i === 0 }]} data-ratio data-w={r.w} data-h={r.h} data-label={r.id} aria-pressed={i === 0 ? 'true' : 'false'}>{r.label}</button>
+          ))}
+        </div>
+        <p class="mini-label" style="margin-top:1.2rem;">Ad beats</p>
+        <ol class="beat-list">
+          <li><strong>Hook</strong><span>Say the offer in the first seconds.</span></li>
+          <li><strong>Show</strong><span>Product or service detail, with captions.</span></li>
+          <li><strong>Act</strong><span>One clear call to action.</span></li>
+        </ol>
+      </div>
+      <div class="demo-panel demo-stage">
+        <span class="concept-badge">Concept sample</span>
+        <div class="ratio-frame" data-ratio-frame style="aspect-ratio: 9 / 16;">
+          <span class="ratio-kicker">SMESH.DEV</span>
+          <strong class="ratio-title">Your product,<br />explained in seconds.</strong>
+          <span class="ratio-caption">Captions stay readable in every format</span>
+          <span class="ratio-cta">Shop now</span>
+        </div>
+        <p class="demo-soft small" data-ratio-label aria-live="polite">9:16 · vertical</p>
+      </div>
+    </div>
+  )}
+
+  {(kind === 'lead' || kind === 'whatsapp') && (
+    <div class="demo-grid">
+      <div class="demo-panel">
+        <p class="mini-label">{kind === 'lead' ? 'Send a sample enquiry' : 'Customer view · WhatsApp'}</p>
+        <div class="scenario-row" role="group" aria-label="Sample scenarios">
+          {(kind === 'lead' ? leadScenarios : chatScenarios).map((s, i) => (
+            <button type="button" class:list={['ratio-btn', { 'is-active': i === 0 }]} data-scenario={s.id} aria-pressed={i === 0 ? 'true' : 'false'}>{s.label}</button>
+          ))}
+        </div>
+
+        {kind === 'lead' && leadScenarios.map((s, i) => (
+          <div class="lead-card" data-scenario-panel={s.id} hidden={i !== 0}>
+            <dl>
+              <div><dt>Name</dt><dd>{s.name}</dd></div>
+              <div><dt>Service</dt><dd>{s.service}</dd></div>
+              <div><dt>Budget</dt><dd>{s.budget}</dd></div>
+              <div><dt>Timeline</dt><dd>{s.timeline}</dd></div>
+            </dl>
+            <button type="button" class="btn btn-navy" data-run-lead>Submit sample enquiry</button>
+          </div>
+        ))}
+
+        {kind === 'whatsapp' && chatScenarios.map((s, i) => (
+          <div class="phone" data-scenario-panel={s.id} hidden={i !== 0}>
+            <div class="phone-bar"><span class="phone-avatar" aria-hidden="true">S</span><span>Business assistant</span></div>
+            <div class="phone-body" data-chat>
+              {s.messages.map((m) => (
+                <p class:list={['bubble', m.from === 'bot' ? 'bubble-bot' : 'bubble-customer']} data-msg>{m.text}</p>
+              ))}
+            </div>
+            <button type="button" class="btn btn-navy" data-replay>Replay conversation</button>
+          </div>
+        ))}
+      </div>
+
+      <div class="demo-panel demo-panel-dark" aria-live="polite">
+        <p class="mini-label">Owner alert view</p>
+        {kind === 'lead' && leadScenarios.map((s, i) => (
+          <div data-owner-panel={s.id} hidden={i !== 0}>
+            <ol class="pipe">
+              <li data-step>Captured</li>
+              <li data-step>Spam check</li>
+              <li data-step>Qualified</li>
+              <li data-step>Routed</li>
+              <li data-step>Owner notified</li>
+            </ol>
+            <div class="alert-card" data-alert>
+              <span class="mini-label">Result</span>
+              <strong>{s.result}</strong>
+              <span>{s.route}</span>
+            </div>
+          </div>
+        ))}
+        {kind === 'whatsapp' && chatScenarios.map((s, i) => (
+          <div data-owner-panel={s.id} hidden={i !== 0}>
+            <div class="alert-card">
+              <span class="mini-label">WhatsApp / email alert</span>
+              <strong>{s.alert}</strong>
+              <span>Sent when the conversation reaches this point.</span>
+            </div>
+            <p class="demo-soft small">The owner sees who wrote in, what they need, and whether a person should reply.</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {kind === 'agent' && (
+    <div class="demo-grid">
+      <div class="demo-panel">
+        <p class="mini-label">Ask a sample question</p>
+        <div class="scenario-row" role="group" aria-label="Sample questions">
+          {agentQuestions.map((q, i) => (
+            <button type="button" class:list={['ratio-btn', { 'is-active': i === 0 }]} data-agent={i} aria-pressed={i === 0 ? 'true' : 'false'}>{q.q}</button>
+          ))}
+        </div>
+      </div>
+      <div class="demo-panel demo-panel-dark" aria-live="polite">
+        <p class="mini-label">Grounded answer</p>
+        {agentQuestions.map((q, i) => (
+          <div data-agent-panel={i} hidden={i !== 0}>
+            <p class="demo-answer">{q.a}</p>
+            <span class:list={['cite', { 'cite-refuse': q.refused }]}>{q.src}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  )}
+
+  {kind === 'ops' && (
+    <div class="demo-panel">
+      <div class="scenario-row" role="group" aria-label="Filter queue">
+        {['All', 'Awaiting approval', 'In review', 'Ready to ship'].map((f, i) => (
+          <button type="button" class:list={['ratio-btn', { 'is-active': i === 0 }]} data-ops-filter={f} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>
+        ))}
+      </div>
+      <div class="ops-table" role="table" aria-label="Sample review queue">
+        {opsRows.map((r) => (
+          <div class="ops-row" role="row" data-ops-row data-status={r.status}>
+            <span role="cell"><strong>{r.item}</strong></span>
+            <span role="cell" class="demo-soft">{r.owner}</span>
+            <span role="cell"><span class="status-pill">{r.status}</span></span>
+            <span role="cell"><button type="button" class="mini-btn" data-ops-advance>Advance</button></span>
+          </div>
+        ))}
+      </div>
+      <p class="demo-soft small" data-ops-log aria-live="polite">Audit log: no changes yet.</p>
+    </div>
+  )}
+</div>
+
+<script>
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-demo]').forEach((root) => {
+    const kind = root.dataset.demo;
+
+    const press = (buttons: HTMLElement[], active: HTMLElement) => {
+      buttons.forEach((b) => {
+        const on = b === active;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    };
+
+    if (kind === 'scope') {
+      const boxes = Array.from(root.querySelectorAll<HTMLInputElement>('[data-scope]'));
+      const weeksEl = root.querySelector('[data-scope-weeks]');
+      const summary = root.querySelector('[data-scope-summary]');
+      const list = root.querySelector('[data-scope-list]');
+      const update = () => {
+        let extra = 0;
+        const picked: string[] = [];
+        boxes.forEach((b) => {
+          if (b.checked) {
+            extra += Number(b.dataset.weeks || 0);
+            picked.push(b.parentElement?.textContent?.trim() || '');
+          }
+        });
+        const low = Math.max(2, Math.round(2 + extra));
+        const high = Math.min(8, low + 1 + Math.floor(extra / 2));
+        if (weeksEl) weeksEl.textContent = low + '–' + high + ' weeks';
+        if (summary) summary.textContent = picked.length ? 'Core workflow plus ' + picked.length + ' added piece' + (picked.length > 1 ? 's' : '') + '.' : 'Core workflow only. Add pieces to see how scope changes the timeline.';
+        if (list) {
+          list.innerHTML = '';
+          ['Core workflow', ...picked].forEach((p) => {
+            const li = document.createElement('li');
+            li.textContent = p;
+            list.appendChild(li);
+          });
+        }
+      };
+      boxes.forEach((b) => b.addEventListener('change', update));
+      update();
+    }
+
+    if (kind === 'video') {
+      const buttons = Array.from(root.querySelectorAll<HTMLElement>('[data-ratio]'));
+      const frame = root.querySelector<HTMLElement>('[data-ratio-frame]');
+      const label = root.querySelector('[data-ratio-label]');
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        press(buttons, b);
+        const w = Number(b.dataset.w);
+        const h = Number(b.dataset.h);
+        if (frame) {
+          frame.style.aspectRatio = w + ' / ' + h;
+          frame.style.width = w >= h ? '100%' : Math.round((w / h) * 100 * 1.05) + '%';
+          frame.classList.toggle('is-wide', w > h);
+        }
+        if (label) label.textContent = b.dataset.label + (h > w ? ' · vertical' : w === h ? ' · square' : ' · landscape');
+      }));
+    }
+
+    if (kind === 'lead' || kind === 'whatsapp') {
+      const buttons = Array.from(root.querySelectorAll<HTMLElement>('[data-scenario]'));
+      const showScenario = (id: string) => {
+        root.querySelectorAll<HTMLElement>('[data-scenario-panel]').forEach((p) => { p.hidden = p.dataset.scenarioPanel !== id; });
+        root.querySelectorAll<HTMLElement>('[data-owner-panel]').forEach((p) => { p.hidden = p.dataset.ownerPanel !== id; });
+      };
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        press(buttons, b);
+        showScenario(b.dataset.scenario || '');
+        if (kind === 'whatsapp') replay(root.querySelector<HTMLElement>('[data-scenario-panel="' + b.dataset.scenario + '"]'));
+      }));
+
+      const runLead = (panel: HTMLElement) => {
+        const id = panel.dataset.scenarioPanel;
+        const owner = root.querySelector<HTMLElement>('[data-owner-panel="' + id + '"]');
+        if (!owner) return;
+        const steps = Array.from(owner.querySelectorAll<HTMLElement>('[data-step]'));
+        const alert = owner.querySelector<HTMLElement>('[data-alert]');
+        const spam = id === 'spam';
+        steps.forEach((s) => s.classList.remove('is-done', 'is-stop'));
+        alert?.classList.remove('is-visible');
+        const limit = spam ? 2 : steps.length;
+        steps.forEach((s, i) => {
+          const apply = () => {
+            if (i < limit) s.classList.add('is-done');
+            if (spam && i === 1) s.classList.add('is-stop');
+            if (i === limit - 1) alert?.classList.add('is-visible');
+          };
+          if (reduce) apply(); else window.setTimeout(apply, 350 * (i + 1));
+        });
+      };
+      root.querySelectorAll<HTMLElement>('[data-run-lead]').forEach((btn) => {
+        btn.addEventListener('click', () => runLead(btn.closest<HTMLElement>('[data-scenario-panel]')!));
+      });
+      const first = root.querySelector<HTMLElement>('[data-scenario-panel]');
+      if (kind === 'lead' && first) runLead(first);
+
+      function replay(panel: HTMLElement | null) {
+        if (!panel) return;
+        const msgs = Array.from(panel.querySelectorAll<HTMLElement>('[data-msg]'));
+        if (reduce) { msgs.forEach((m) => m.classList.remove('is-waiting')); return; }
+        msgs.forEach((m) => m.classList.add('is-waiting'));
+        msgs.forEach((m, i) => window.setTimeout(() => m.classList.remove('is-waiting'), 650 * (i + 1)));
+      }
+      root.querySelectorAll<HTMLElement>('[data-replay]').forEach((btn) => {
+        btn.addEventListener('click', () => replay(btn.closest<HTMLElement>('[data-scenario-panel]')));
+      });
+    }
+
+    if (kind === 'agent') {
+      const buttons = Array.from(root.querySelectorAll<HTMLElement>('[data-agent]'));
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        press(buttons, b);
+        root.querySelectorAll<HTMLElement>('[data-agent-panel]').forEach((p) => { p.hidden = p.dataset.agentPanel !== b.dataset.agent; });
+      }));
+    }
+
+    if (kind === 'ops') {
+      const buttons = Array.from(root.querySelectorAll<HTMLElement>('[data-ops-filter]'));
+      const rows = Array.from(root.querySelectorAll<HTMLElement>('[data-ops-row]'));
+      const log = root.querySelector('[data-ops-log]');
+      const order = ['Awaiting approval', 'In review', 'Ready to ship', 'Shipped'];
+      let active = 'All';
+      const apply = () => rows.forEach((r) => { r.hidden = active !== 'All' && r.dataset.status !== active; });
+      buttons.forEach((b) => b.addEventListener('click', () => {
+        press(buttons, b);
+        active = b.dataset.opsFilter || 'All';
+        apply();
+      }));
+      root.querySelectorAll<HTMLElement>('[data-ops-advance]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const row = btn.closest<HTMLElement>('[data-ops-row]');
+          if (!row) return;
+          const current = row.dataset.status || '';
+          const next = order[Math.min(order.indexOf(current) + 1, order.length - 1)];
+          row.dataset.status = next;
+          const pill = row.querySelector('.status-pill');
+          if (pill) pill.textContent = next;
+          const name = row.querySelector('strong')?.textContent || 'Item';
+          if (log) log.textContent = 'Audit log: ' + name + ' · ' + current + ' → ' + next + ' · just now (simulated)';
+          apply();
+        });
+      });
+    }
+  });
+</script>
