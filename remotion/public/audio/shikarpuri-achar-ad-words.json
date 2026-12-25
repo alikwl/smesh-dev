@@ -2,7 +2,7 @@
   "slug": "shikarpuri-achar-ad",
   "voice": "en-US-AndrewNeural",
   "rate": "+4%",
-  "tts_text": "One spoon changes the whole plate. Store-bought ah-char is oil, salt, and shortcuts. Shi-kar-poori Ah-char is mixed golden pickle in pure mustard oil, with mango, carrot, lemon, green chilli, ginger, garlic, and signature spices. Crafted in Suk-kur since 1974. Bring real Shi-kar-poori flavor to your table. Order at Shi-kar-poori Ah-char dot P K.",
+  "tts_text": "One spoon changes the whole plate. Store-bought ah chaar is oil, salt, and shortcuts. Shee kar poo ree Ah chaar is mixed golden pickle in pure mustard oil, with mango, carrot, lemon, green chilli, ginger, garlic, and signature spices. Crafted in Suk-kur since 1974. Bring real Shee kar poo ree flavor to your table. Order at Shee kar poo ree Ah chaar dot P K.",
   "sentences": [
     "One spoon changes the whole plate.",
     "Store-bought achar is oil, salt, and shortcuts.",
@@ -50,207 +50,207 @@
     {
       "text": "achar",
       "start": 2.694,
-      "end": 3.103
+      "end": 3.115
     },
     {
       "text": "is",
       "start": 3.139,
-      "end": 3.307
+      "end": 3.283
     },
     {
       "text": "oil,",
-      "start": 3.319,
-      "end": 3.692
+      "start": 3.295,
+      "end": 3.668
     },
     {
       "text": "salt,",
-      "start": 3.992,
-      "end": 4.341
+      "start": 3.968,
+      "end": 4.317
     },
     {
       "text": "and",
-      "start": 4.617,
-      "end": 4.665
+      "start": 4.605,
+      "end": 4.653
     },
     {
       "text": "shortcuts.",
-      "start": 4.677,
-      "end": 5.326
+      "start": 4.665,
+      "end": 5.302
     },
     {
       "text": "Shikarpuri Achar",
-      "start": 5.675,
-      "end": 6.901
+      "start": 5.651,
+      "end": 7.021
     },
     {
       "text": "is",
-      "start": 6.937,
-      "end": 7.057
+      "start": 7.045,
+      "end": 7.165
     },
     {
       "text": "mixed",
-      "start": 7.069,
-      "end": 7.346
+      "start": 7.177,
+      "end": 7.454
     },
     {
       "text": "golden",
-      "start": 7.358,
-      "end": 7.694
+      "start": 7.466,
+      "end": 7.802
     },
     {
       "text": "pickle",
-      "start": 7.706,
-      "end": 8.007
+      "start": 7.814,
+      "end": 8.079
     },
     {
       "text": "in",
-      "start": 8.019,
-      "end": 8.151
+      "start": 8.091,
+      "end": 8.211
     },
     {
       "text": "pure",
-      "start": 8.163,
-      "end": 8.439
+      "start": 8.223,
+      "end": 8.487
     },
     {
       "text": "mustard",
-      "start": 8.451,
-      "end": 8.872
+      "start": 8.499,
+      "end": 8.932
     },
     {
       "text": "oil,",
-      "start": 8.884,
-      "end": 9.137
+      "start": 8.944,
+      "end": 9.209
     },
     {
       "text": "with",
-      "start": 9.425,
-      "end": 9.545
+      "start": 9.485,
+      "end": 9.605
     },
     {
       "text": "mango,",
-      "start": 9.557,
-      "end": 10.038
+      "start": 9.617,
+      "end": 10.098
     },
     {
       "text": "carrot,",
-      "start": 10.326,
-      "end": 10.699
+      "start": 10.374,
+      "end": 10.747
     },
     {
       "text": "lemon,",
-      "start": 11.06,
-      "end": 11.348
+      "start": 11.084,
+      "end": 11.396
     },
     {
       "text": "green",
-      "start": 11.685,
-      "end": 11.973
+      "start": 11.721,
+      "end": 11.997
     },
     {
       "text": "chilli,",
-      "start": 11.985,
-      "end": 12.394
+      "start": 12.009,
+      "end": 12.418
     },
     {
       "text": "ginger,",
-      "start": 12.766,
-      "end": 13.211
+      "start": 12.778,
+      "end": 13.235
     },
     {
       "text": "garlic,",
-      "start": 13.512,
-      "end": 13.956
+      "start": 13.536,
+      "end": 13.968
     },
     {
       "text": "and",
-      "start": 14.269,
-      "end": 14.329
+      "start": 14.281,
+      "end": 14.341
     },
     {
       "text": "signature",
-      "start": 14.341,
-      "end": 14.798
+      "start": 14.353,
+      "end": 14.81
     },
     {
       "text": "spices.",
-      "start": 14.81,
-      "end": 15.375
+      "start": 14.822,
+      "end": 15.387
     },
     {
       "text": "Crafted",
-      "start": 15.723,
-      "end": 16.168
+      "start": 15.735,
+      "end": 16.18
     },
     {
       "text": "in",
-      "start": 16.18,
-      "end": 16.264
+      "start": 16.192,
+      "end": 16.276
     },
     {
       "text": "Sukkur",
-      "start": 16.276,
-      "end": 16.781
+      "start": 16.288,
+      "end": 16.793
     },
     {
       "text": "since",
-      "start": 16.793,
-      "end": 17.586
+      "start": 16.805,
+      "end": 17.598
     },
     {
-      "text": "1974",
-      "start": 17.586,
-      "end": 18.379
+      "text": "1974.",
+      "start": 17.598,
+      "end": 18.391
     },
     {
       "text": "Bring",
-      "start": 18.728,
-      "end": 19.028
+      "start": 18.74,
+      "end": 19.04
     },
     {
       "text": "real",
-      "start": 19.04,
-      "end": 19.245
+      "start": 19.052,
+      "end": 19.233
     },
     {
       "text": "Shikarpuri",
-      "start": 19.257,
-      "end": 19.942
+      "start": 19.245,
+      "end": 20.05
     },
     {
       "text": "flavor",
-      "start": 19.954,
-      "end": 20.278
+      "start": 20.062,
+      "end": 20.411
     },
     {
       "text": "to",
-      "start": 20.29,
-      "end": 20.363
+      "start": 20.423,
+      "end": 20.495
     },
     {
       "text": "your",
-      "start": 20.375,
-      "end": 20.471
+      "start": 20.507,
+      "end": 20.591
     },
     {
       "text": "table.",
-      "start": 20.483,
-      "end": 20.879
+      "start": 20.603,
+      "end": 20.988
     },
     {
       "text": "Order",
-      "start": 21.228,
-      "end": 21.516
+      "start": 21.336,
+      "end": 21.624
     },
     {
       "text": "at",
-      "start": 21.528,
-      "end": 21.588
+      "start": 21.637,
+      "end": 21.697
     },
     {
       "text": "ShikarpuriAchar.pk.",
-      "start": 21.601,
-      "end": 23.524
+      "start": 21.709,
+      "end": 23.692
     }
   ],
   "captions": [
@@ -293,7 +293,7 @@
     },
     {
       "start": 2.141,
-      "end": 4.665,
+      "end": 4.653,
       "text": "Store-bought achar is oil, salt, and",
       "words": [
         {
@@ -304,266 +304,273 @@
         {
           "text": "achar",
           "start": 2.694,
-          "end": 3.103
+          "end": 3.115
         },
         {
           "text": "is",
           "start": 3.139,
-          "end": 3.307
+          "end": 3.283
         },
         {
           "text": "oil,",
-          "start": 3.319,
-          "end": 3.692
+          "start": 3.295,
+          "end": 3.668
         },
         {
           "text": "salt,",
-          "start": 3.992,
-          "end": 4.341
+          "start": 3.968,
+          "end": 4.317
         },
         {
           "text": "and",
-          "start": 4.617,
-          "end": 4.665
+          "start": 4.605,
+          "end": 4.653
         }
       ]
     },
     {
-      "start": 4.677,
-      "end": 5.326,
+      "start": 4.665,
+      "end": 5.302,
       "text": "shortcuts.",
       "words": [
         {
           "text": "shortcuts.",
-          "start": 4.677,
-          "end": 5.326
+          "start": 4.665,
+          "end": 5.302
         }
       ]
     },
     {
-      "start": 5.675,
-      "end": 8.007,
+      "start": 5.651,
+      "end": 8.079,
       "text": "Shikarpuri Achar is mixed golden pickle",
       "words": [
         {
           "text": "Shikarpuri Achar",
-          "start": 5.675,
-          "end": 6.901
+          "start": 5.651,
+          "end": 7.021
         },
         {
           "text": "is",
-          "start": 6.937,
-          "end": 7.057
+          "start": 7.045,
+          "end": 7.165
         },
         {
           "text": "mixed",
-          "start": 7.069,
-          "end": 7.346
+          "start": 7.177,
+          "end": 7.454
         },
         {
           "text": "golden",
-          "start": 7.358,
-          "end": 7.694
+          "start": 7.466,
+          "end": 7.802
         },
         {
           "text": "pickle",
-          "start": 7.706,
-          "end": 8.007
+          "start": 7.814,
+          "end": 8.079
         }
       ]
     },
     {
-      "start": 8.019,
-      "end": 10.038,
+      "start": 8.091,
+      "end": 10.098,
       "text": "in pure mustard oil, with mango,",
       "words": [
         {
           "text": "in",
-          "start": 8.019,
-          "end": 8.151
+          "start": 8.091,
+          "end": 8.211
         },
         {
           "text": "pure",
-          "start": 8.163,
-          "end": 8.439
+          "start": 8.223,
+          "end": 8.487
         },
         {
           "text": "mustard",
-          "start": 8.451,
-          "end": 8.872
+          "start": 8.499,
+          "end": 8.932
         },
         {
           "text": "oil,",
-          "start": 8.884,
-          "end": 9.137
+          "start": 8.944,
+          "end": 9.209
         },
         {
           "text": "with",
-          "start": 9.425,
-          "end": 9.545
+          "start": 9.485,
+          "end": 9.605
         },
         {
           "text": "mango,",
-          "start": 9.557,
-          "end": 10.038
+          "start": 9.617,
+          "end": 10.098
         }
       ]
     },
     {
-      "start": 10.326,
-      "end": 13.211,
+      "start": 10.374,
+      "end": 13.235,
       "text": "carrot, lemon, green chilli, ginger,",
       "words": [
         {
           "text": "carrot,",
-          "start": 10.326,
-          "end": 10.699
+          "start": 10.374,
+          "end": 10.747
         },
         {
           "text": "lemon,",
-          "start": 11.06,
-          "end": 11.348
+          "start": 11.084,
+          "end": 11.396
         },
         {
           "text": "green",
-          "start": 11.685,
-          "end": 11.973
+          "start": 11.721,
+          "end": 11.997
         },
         {
           "text": "chilli,",
-          "start": 11.985,
-          "end": 12.394
+          "start": 12.009,
+          "end": 12.418
         },
         {
           "text": "ginger,",
-          "start": 12.766,
-          "end": 13.211
+          "start": 12.778,
+          "end": 13.235
         }
       ]
     },
     {
-      "start": 13.512,
-      "end": 15.375,
+      "start": 13.536,
+      "end": 15.387,
       "text": "garlic, and signature spices.",
       "words": [
         {
           "text": "garlic,",
-          "start": 13.512,
-          "end": 13.956
+          "start": 13.536,
+          "end": 13.968
         },
         {
           "text": "and",
-          "start": 14.269,
-          "end": 14.329
+          "start": 14.281,
+          "end": 14.341
         },
         {
           "text": "signature",
-          "start": 14.341,
-          "end": 14.798
+          "start": 14.353,
+          "end": 14.81
         },
         {
           "text": "spices.",
-          "start": 14.81,
-          "end": 15.375
+          "start": 14.822,
+          "end": 15.387
         }
       ]
     },
     {
-      "start": 15.723,
-      "end": 19.028,
-      "text": "Crafted in Sukkur since 1974 Bring",
+      "start": 15.735,
+      "end": 18.391,
+      "text": "Crafted in Sukkur since 1974.",
       "words": [
         {
           "text": "Crafted",
-          "start": 15.723,
-          "end": 16.168
+          "start": 15.735,
+          "end": 16.18
         },
         {
           "text": "in",
-          "start": 16.18,
-          "end": 16.264
+          "start": 16.192,
+          "end": 16.276
         },
         {
           "text": "Sukkur",
-          "start": 16.276,
-          "end": 16.781
+          "start": 16.288,
+          "end": 16.793
         },
         {
           "text": "since",
-          "start": 16.793,
-          "end": 17.586
+          "start": 16.805,
+          "end": 17.598
         },
         {
-          "text": "1974",
-          "start": 17.586,
-          "end": 18.379
-        },
-        {
-          "text": "Bring",
-          "start": 18.728,
-          "end": 19.028
+          "text": "1974.",
+          "start": 17.598,
+          "end": 18.391
         }
       ]
     },
     {
-      "start": 19.04,
-      "end": 20.879,
-      "text": "real Shikarpuri flavor to your table.",
+      "start": 18.74,
+      "end": 20.591,
+      "text": "Bring real Shikarpuri flavor to your",
       "words": [
         {
+          "text": "Bring",
+          "start": 18.74,
+          "end": 19.04
+        },
+        {
           "text": "real",
-          "start": 19.04,
-          "end": 19.245
+          "start": 19.052,
+          "end": 19.233
         },
         {
           "text": "Shikarpuri",
-          "start": 19.257,
-          "end": 19.942
+          "start": 19.245,
+          "end": 20.05
         },
         {
           "text": "flavor",
-          "start": 19.954,
-          "end": 20.278
+          "start": 20.062,
+          "end": 20.411
         },
         {
           "text": "to",
-          "start": 20.29,
-          "end": 20.363
+          "start": 20.423,
+          "end": 20.495
         },
         {
           "text": "your",
-          "start": 20.375,
-          "end": 20.471
-        },
-        {
-          "text": "table.",
-          "start": 20.483,
-          "end": 20.879
+          "start": 20.507,
+          "end": 20.591
         }
       ]
     },
     {
-      "start": 21.228,
-      "end": 23.524,
+      "start": 20.603,
+      "end": 20.988,
+      "text": "table.",
+      "words": [
+        {
+          "text": "table.",
+          "start": 20.603,
+          "end": 20.988
+        }
+      ]
+    },
+    {
+      "start": 21.336,
+      "end": 23.692,
       "text": "Order at ShikarpuriAchar.pk.",
       "words": [
         {
           "text": "Order",
-          "start": 21.228,
-          "end": 21.516
+          "start": 21.336,
+          "end": 21.624
         },
         {
           "text": "at",
-          "start": 21.528,
-          "end": 21.588
+          "start": 21.637,
+          "end": 21.697
         },
         {
           "text": "ShikarpuriAchar.pk.",
-          "start": 21.601,
-          "end": 23.524
+          "start": 21.709,
+          "end": 23.692
         }
       ]
     }
   ],
-  "last_end": 23.524
+  "last_end": 23.692
 }

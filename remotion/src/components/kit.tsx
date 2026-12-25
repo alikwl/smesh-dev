@@ -371,14 +371,6 @@ export const TransitionScene: React.FC<{
     op = Math.min(op, 1 - exitRaw * 0.92);
   }
 
-  // Subtle crimson kinetic wipe bar at start of flipDark transitions
-  const showWipe = !isFirst && enter === "flipDark" && frame >= startF && frame <= startF + 14;
-  const wipeX = showWipe
-    ? interpolate(frame, [startF, startF + 14], [width, -width * 0.15], {
-        easing: Easing.out(Easing.cubic),
-      })
-    : 0;
-
   return (
     <AbsoluteFill
       style={{
@@ -391,20 +383,6 @@ export const TransitionScene: React.FC<{
     >
       <PaperBackdrop dark={dark} glow={glow} />
       {children}
-      {showWipe && (
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: wipeX,
-            width: 14,
-            background: tokens.crimson,
-            boxShadow: "0 0 60px rgba(217,30,42,0.7)",
-            zIndex: 30,
-          }}
-        />
-      )}
     </AbsoluteFill>
   );
 };

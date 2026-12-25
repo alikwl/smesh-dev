@@ -2,7 +2,7 @@
   "slug": "marketio-ad",
   "voice": "en-US-AndrewNeural",
   "rate": "+4%",
-  "tts_text": "Your pipeline should not wait on another sales hire. Mar-kee-tee-oh is built for established marketing agencies. It deploys AI agents that prospect across LinkedIn, email, and social, then book meetings while your team focuses on closing. Deliverability runs underneath, and replies sync into your CRM. Stop building a sales team. Deploy one. Visit Mar-kee-tee-oh dot net.",
+  "tts_text": "Your pipeline should not wait on another sales hire. Mar key tee oh is built for established marketing agencies. It deploys AI agents that prospect across LinkedIn, email, and social, then book meetings while your team focuses on closing. Deliverability runs underneath, and replies sync into your CRM. Stop building a sales team. Deploy one. Visit Mar key tee oh dot net.",
   "sentences": [
     "Your pipeline should not wait on another sales hire.",
     "Marketio is built for established marketing agencies.",
@@ -61,227 +61,227 @@
     {
       "text": "Marketio",
       "start": 3.055,
-      "end": 3.896
+      "end": 3.968
     },
     {
       "text": "is",
-      "start": 3.908,
-      "end": 4.04
+      "start": 3.98,
+      "end": 4.1
     },
     {
       "text": "built",
-      "start": 4.052,
-      "end": 4.257
+      "start": 4.112,
+      "end": 4.329
     },
     {
       "text": "for",
-      "start": 4.269,
-      "end": 4.425
+      "start": 4.341,
+      "end": 4.497
     },
     {
       "text": "established",
-      "start": 4.437,
-      "end": 5.002
+      "start": 4.509,
+      "end": 5.038
     },
     {
       "text": "marketing",
-      "start": 5.014,
-      "end": 5.435
+      "start": 5.05,
+      "end": 5.471
     },
     {
       "text": "agencies.",
-      "start": 5.447,
-      "end": 6.048
+      "start": 5.483,
+      "end": 6.072
     },
     {
       "text": "It",
-      "start": 6.396,
-      "end": 6.552
+      "start": 6.42,
+      "end": 6.576
     },
     {
       "text": "deploys",
-      "start": 6.564,
-      "end": 7.045
+      "start": 6.588,
+      "end": 7.069
     },
     {
       "text": "AI",
-      "start": 7.057,
-      "end": 7.442
+      "start": 7.081,
+      "end": 7.466
     },
     {
       "text": "agents",
-      "start": 7.466,
-      "end": 7.899
+      "start": 7.49,
+      "end": 7.923
     },
     {
       "text": "that",
-      "start": 7.911,
-      "end": 8.043
+      "start": 7.935,
+      "end": 8.067
     },
     {
       "text": "prospect",
-      "start": 8.055,
-      "end": 8.62
+      "start": 8.079,
+      "end": 8.644
     },
     {
       "text": "across",
-      "start": 8.632,
-      "end": 9.004
+      "start": 8.656,
+      "end": 9.028
     },
     {
       "text": "LinkedIn,",
-      "start": 9.016,
-      "end": 9.509
+      "start": 9.04,
+      "end": 9.533
     },
     {
       "text": "email,",
-      "start": 9.882,
-      "end": 10.266
+      "start": 9.906,
+      "end": 10.29
     },
     {
       "text": "and",
-      "start": 10.543,
-      "end": 10.603
+      "start": 10.567,
+      "end": 10.627
     },
     {
       "text": "social,",
-      "start": 10.615,
-      "end": 11.072
+      "start": 10.639,
+      "end": 11.096
     },
     {
       "text": "then",
-      "start": 11.372,
-      "end": 11.504
+      "start": 11.396,
+      "end": 11.528
     },
     {
       "text": "book",
-      "start": 11.516,
-      "end": 11.697
+      "start": 11.54,
+      "end": 11.721
     },
     {
       "text": "meetings",
-      "start": 11.709,
-      "end": 12.105
+      "start": 11.733,
+      "end": 12.129
     },
     {
       "text": "while",
-      "start": 12.117,
-      "end": 12.262
+      "start": 12.141,
+      "end": 12.286
     },
     {
       "text": "your",
-      "start": 12.274,
-      "end": 12.394
+      "start": 12.298,
+      "end": 12.418
     },
     {
       "text": "team",
-      "start": 12.406,
-      "end": 12.634
+      "start": 12.43,
+      "end": 12.658
     },
     {
       "text": "focuses",
-      "start": 12.646,
-      "end": 13.127
+      "start": 12.67,
+      "end": 13.151
     },
     {
       "text": "on",
-      "start": 13.139,
-      "end": 13.259
+      "start": 13.163,
+      "end": 13.283
     },
     {
       "text": "closing.",
-      "start": 13.271,
-      "end": 13.74
+      "start": 13.295,
+      "end": 13.764
     },
     {
       "text": "Deliverability",
-      "start": 14.088,
-      "end": 14.846
+      "start": 14.113,
+      "end": 14.87
     },
     {
       "text": "runs",
-      "start": 14.858,
-      "end": 15.086
+      "start": 14.882,
+      "end": 15.11
     },
     {
       "text": "underneath,",
-      "start": 15.098,
-      "end": 15.603
+      "start": 15.122,
+      "end": 15.627
     },
     {
       "text": "and",
-      "start": 15.879,
-      "end": 15.975
+      "start": 15.903,
+      "end": 16.0
     },
     {
       "text": "replies",
-      "start": 15.988,
-      "end": 16.468
+      "start": 16.012,
+      "end": 16.492
     },
     {
       "text": "sync",
-      "start": 16.48,
-      "end": 16.733
+      "start": 16.504,
+      "end": 16.757
     },
     {
       "text": "into",
-      "start": 16.745,
-      "end": 16.889
+      "start": 16.769,
+      "end": 16.913
     },
     {
       "text": "your",
-      "start": 16.901,
-      "end": 17.021
+      "start": 16.925,
+      "end": 17.045
     },
     {
       "text": "CRM.",
-      "start": 17.033,
-      "end": 17.622
+      "start": 17.057,
+      "end": 17.646
     },
     {
       "text": "Stop",
-      "start": 17.971,
-      "end": 18.355
+      "start": 17.995,
+      "end": 18.379
     },
     {
       "text": "building",
-      "start": 18.367,
-      "end": 18.632
+      "start": 18.391,
+      "end": 18.656
     },
     {
       "text": "a",
-      "start": 18.644,
-      "end": 18.692
+      "start": 18.668,
+      "end": 18.716
     },
     {
       "text": "sales",
-      "start": 18.704,
-      "end": 19.1
+      "start": 18.728,
+      "end": 19.125
     },
     {
       "text": "team.",
-      "start": 19.113,
-      "end": 19.413
+      "start": 19.137,
+      "end": 19.437
     },
     {
       "text": "Deploy",
-      "start": 19.762,
-      "end": 20.182
+      "start": 19.786,
+      "end": 20.206
     },
     {
       "text": "one.",
-      "start": 20.194,
-      "end": 20.471
+      "start": 20.218,
+      "end": 20.495
     },
     {
       "text": "Visit",
-      "start": 20.819,
-      "end": 21.18
+      "start": 20.843,
+      "end": 21.204
     },
     {
       "text": "marketio.net.",
-      "start": 21.192,
-      "end": 22.394
+      "start": 21.216,
+      "end": 22.454
     }
   ],
   "captions": [
@@ -346,306 +346,306 @@
     },
     {
       "start": 3.055,
-      "end": 5.002,
+      "end": 5.038,
       "text": "Marketio is built for established",
       "words": [
         {
           "text": "Marketio",
           "start": 3.055,
-          "end": 3.896
+          "end": 3.968
         },
         {
           "text": "is",
-          "start": 3.908,
-          "end": 4.04
+          "start": 3.98,
+          "end": 4.1
         },
         {
           "text": "built",
-          "start": 4.052,
-          "end": 4.257
+          "start": 4.112,
+          "end": 4.329
         },
         {
           "text": "for",
-          "start": 4.269,
-          "end": 4.425
+          "start": 4.341,
+          "end": 4.497
         },
         {
           "text": "established",
-          "start": 4.437,
-          "end": 5.002
+          "start": 4.509,
+          "end": 5.038
         }
       ]
     },
     {
-      "start": 5.014,
-      "end": 6.048,
+      "start": 5.05,
+      "end": 6.072,
       "text": "marketing agencies.",
       "words": [
         {
           "text": "marketing",
-          "start": 5.014,
-          "end": 5.435
+          "start": 5.05,
+          "end": 5.471
         },
         {
           "text": "agencies.",
-          "start": 5.447,
-          "end": 6.048
+          "start": 5.483,
+          "end": 6.072
         }
       ]
     },
     {
-      "start": 6.396,
-      "end": 8.62,
+      "start": 6.42,
+      "end": 8.644,
       "text": "It deploys AI agents that prospect",
       "words": [
         {
           "text": "It",
-          "start": 6.396,
-          "end": 6.552
+          "start": 6.42,
+          "end": 6.576
         },
         {
           "text": "deploys",
-          "start": 6.564,
-          "end": 7.045
+          "start": 6.588,
+          "end": 7.069
         },
         {
           "text": "AI",
-          "start": 7.057,
-          "end": 7.442
+          "start": 7.081,
+          "end": 7.466
         },
         {
           "text": "agents",
-          "start": 7.466,
-          "end": 7.899
+          "start": 7.49,
+          "end": 7.923
         },
         {
           "text": "that",
-          "start": 7.911,
-          "end": 8.043
+          "start": 7.935,
+          "end": 8.067
         },
         {
           "text": "prospect",
-          "start": 8.055,
-          "end": 8.62
+          "start": 8.079,
+          "end": 8.644
         }
       ]
     },
     {
-      "start": 8.632,
-      "end": 11.504,
+      "start": 8.656,
+      "end": 11.528,
       "text": "across LinkedIn, email, and social, then",
       "words": [
         {
           "text": "across",
-          "start": 8.632,
-          "end": 9.004
+          "start": 8.656,
+          "end": 9.028
         },
         {
           "text": "LinkedIn,",
-          "start": 9.016,
-          "end": 9.509
+          "start": 9.04,
+          "end": 9.533
         },
         {
           "text": "email,",
-          "start": 9.882,
-          "end": 10.266
+          "start": 9.906,
+          "end": 10.29
         },
         {
           "text": "and",
-          "start": 10.543,
-          "end": 10.603
+          "start": 10.567,
+          "end": 10.627
         },
         {
           "text": "social,",
-          "start": 10.615,
-          "end": 11.072
+          "start": 10.639,
+          "end": 11.096
         },
         {
           "text": "then",
-          "start": 11.372,
-          "end": 11.504
+          "start": 11.396,
+          "end": 11.528
         }
       ]
     },
     {
-      "start": 11.516,
-      "end": 13.127,
+      "start": 11.54,
+      "end": 13.151,
       "text": "book meetings while your team focuses",
       "words": [
         {
           "text": "book",
-          "start": 11.516,
-          "end": 11.697
+          "start": 11.54,
+          "end": 11.721
         },
         {
           "text": "meetings",
-          "start": 11.709,
-          "end": 12.105
+          "start": 11.733,
+          "end": 12.129
         },
         {
           "text": "while",
-          "start": 12.117,
-          "end": 12.262
+          "start": 12.141,
+          "end": 12.286
         },
         {
           "text": "your",
-          "start": 12.274,
-          "end": 12.394
+          "start": 12.298,
+          "end": 12.418
         },
         {
           "text": "team",
-          "start": 12.406,
-          "end": 12.634
+          "start": 12.43,
+          "end": 12.658
         },
         {
           "text": "focuses",
-          "start": 12.646,
-          "end": 13.127
+          "start": 12.67,
+          "end": 13.151
         }
       ]
     },
     {
-      "start": 13.139,
-      "end": 13.74,
+      "start": 13.163,
+      "end": 13.764,
       "text": "on closing.",
       "words": [
         {
           "text": "on",
-          "start": 13.139,
-          "end": 13.259
+          "start": 13.163,
+          "end": 13.283
         },
         {
           "text": "closing.",
-          "start": 13.271,
-          "end": 13.74
+          "start": 13.295,
+          "end": 13.764
         }
       ]
     },
     {
-      "start": 14.088,
-      "end": 15.975,
+      "start": 14.113,
+      "end": 16.0,
       "text": "Deliverability runs underneath, and",
       "words": [
         {
           "text": "Deliverability",
-          "start": 14.088,
-          "end": 14.846
+          "start": 14.113,
+          "end": 14.87
         },
         {
           "text": "runs",
-          "start": 14.858,
-          "end": 15.086
+          "start": 14.882,
+          "end": 15.11
         },
         {
           "text": "underneath,",
-          "start": 15.098,
-          "end": 15.603
+          "start": 15.122,
+          "end": 15.627
         },
         {
           "text": "and",
-          "start": 15.879,
-          "end": 15.975
+          "start": 15.903,
+          "end": 16.0
         }
       ]
     },
     {
-      "start": 15.988,
-      "end": 17.622,
+      "start": 16.012,
+      "end": 17.646,
       "text": "replies sync into your CRM.",
       "words": [
         {
           "text": "replies",
-          "start": 15.988,
-          "end": 16.468
+          "start": 16.012,
+          "end": 16.492
         },
         {
           "text": "sync",
-          "start": 16.48,
-          "end": 16.733
+          "start": 16.504,
+          "end": 16.757
         },
         {
           "text": "into",
-          "start": 16.745,
-          "end": 16.889
+          "start": 16.769,
+          "end": 16.913
         },
         {
           "text": "your",
-          "start": 16.901,
-          "end": 17.021
+          "start": 16.925,
+          "end": 17.045
         },
         {
           "text": "CRM.",
-          "start": 17.033,
-          "end": 17.622
+          "start": 17.057,
+          "end": 17.646
         }
       ]
     },
     {
-      "start": 17.971,
-      "end": 19.413,
+      "start": 17.995,
+      "end": 19.437,
       "text": "Stop building a sales team.",
       "words": [
         {
           "text": "Stop",
-          "start": 17.971,
-          "end": 18.355
+          "start": 17.995,
+          "end": 18.379
         },
         {
           "text": "building",
-          "start": 18.367,
-          "end": 18.632
+          "start": 18.391,
+          "end": 18.656
         },
         {
           "text": "a",
-          "start": 18.644,
-          "end": 18.692
+          "start": 18.668,
+          "end": 18.716
         },
         {
           "text": "sales",
-          "start": 18.704,
-          "end": 19.1
+          "start": 18.728,
+          "end": 19.125
         },
         {
           "text": "team.",
-          "start": 19.113,
-          "end": 19.413
+          "start": 19.137,
+          "end": 19.437
         }
       ]
     },
     {
-      "start": 19.762,
-      "end": 20.471,
+      "start": 19.786,
+      "end": 20.495,
       "text": "Deploy one.",
       "words": [
         {
           "text": "Deploy",
-          "start": 19.762,
-          "end": 20.182
+          "start": 19.786,
+          "end": 20.206
         },
         {
           "text": "one.",
-          "start": 20.194,
-          "end": 20.471
+          "start": 20.218,
+          "end": 20.495
         }
       ]
     },
     {
-      "start": 20.819,
-      "end": 22.394,
+      "start": 20.843,
+      "end": 22.454,
       "text": "Visit marketio.net.",
       "words": [
         {
           "text": "Visit",
-          "start": 20.819,
-          "end": 21.18
+          "start": 20.843,
+          "end": 21.204
         },
         {
           "text": "marketio.net.",
-          "start": 21.192,
-          "end": 22.394
+          "start": 21.216,
+          "end": 22.454
         }
       ]
     }
   ],
-  "last_end": 22.394
+  "last_end": 22.454
 }

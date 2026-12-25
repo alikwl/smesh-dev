@@ -2,10 +2,13 @@ import asyncio
 import json
 import os
 import re
+import shutil
 import edge_tts
 
 OUT_DIR = "/workspace/smesh-dev-work/remotion/public/audio"
+SRC_DATA_DIR = "/workspace/smesh-dev-work/remotion/src/data"
 os.makedirs(OUT_DIR, exist_ok=True)
+os.makedirs(SRC_DATA_DIR, exist_ok=True)
 
 VOICE = "en-US-AndrewNeural"
 RATE = "+4%"
@@ -15,16 +18,16 @@ DEMOS = {
     "marketio-ad": {
         "tts_text": (
             "Your pipeline should not wait on another sales hire. "
-            "Mar-kee-tee-oh is built for established marketing agencies. "
+            "Mar key tee oh is built for established marketing agencies. "
             "It deploys AI agents that prospect across LinkedIn, email, and social, "
             "then book meetings while your team focuses on closing. "
             "Deliverability runs underneath, and replies sync into your CRM. "
             "Stop building a sales team. Deploy one. "
-            "Visit Mar-kee-tee-oh dot net."
+            "Visit Mar key tee oh dot net."
         ),
         "replacements": [
-            ("Mar-kee-tee-oh dot net", "marketio.net"),
-            ("Mar-kee-tee-oh", "Marketio"),
+            ("Mar key tee oh dot net", "marketio.net"),
+            ("Mar key tee oh", "Marketio"),
         ],
         "sentences": [
             "Your pipeline should not wait on another sales hire.",
@@ -39,19 +42,19 @@ DEMOS = {
     "shikarpuri-achar-ad": {
         "tts_text": (
             "One spoon changes the whole plate. "
-            "Store-bought ah-char is oil, salt, and shortcuts. "
-            "Shi-kar-poori Ah-char is mixed golden pickle in pure mustard oil, "
+            "Store-bought ah chaar is oil, salt, and shortcuts. "
+            "Shee kar poo ree Ah chaar is mixed golden pickle in pure mustard oil, "
             "with mango, carrot, lemon, green chilli, ginger, garlic, and signature spices. "
             "Crafted in Suk-kur since 1974. "
-            "Bring real Shi-kar-poori flavor to your table. "
-            "Order at Shi-kar-poori Ah-char dot P K."
+            "Bring real Shee kar poo ree flavor to your table. "
+            "Order at Shee kar poo ree Ah chaar dot P K."
         ),
         "replacements": [
-            ("Shi-kar-poori Ah-char dot P K", "ShikarpuriAchar.pk"),
-            ("Shi-kar-poori Ah-char", "Shikarpuri Achar"),
-            ("Shi-kar-poori", "Shikarpuri"),
-            ("ah-char", "achar"),
-            ("Ah-char", "Achar"),
+            ("Shee kar poo ree Ah chaar dot P K", "ShikarpuriAchar.pk"),
+            ("Shee kar poo ree Ah chaar", "Shikarpuri Achar"),
+            ("Shee kar poo ree", "Shikarpuri"),
+            ("ah chaar", "achar"),
+            ("Ah chaar", "Achar"),
             ("Suk-kur", "Sukkur"),
         ],
         "sentences": [
@@ -129,11 +132,19 @@ DEMOS = {
     },
 }
 
+# Hard pronunciation lock guard: zero raw brand strings in TTS inputs!
+for _slug, _cfg in DEMOS.items():
+    low = _cfg["tts_text"].lower()
+    assert "marketio" not in low, f"Raw 'marketio' leaked into TTS input for {_slug}"
+    assert "markeetio" not in low, f"Raw 'markeetio' leaked into TTS input for {_slug}"
+    assert "mar-kee-tee-oh" not in low, f"Old hyphenated 'mar-kee-tee-oh' leaked into TTS input for {_slug}"
+    assert "shikarpuri" not in low, f"Raw 'shikarpuri' leaked into TTS input for {_slug}"
+    assert "shi-kar-poori" not in low, f"Old 'shi-kar-poori' leaked into TTS input for {_slug}"
+
 def norm_tok(s):
     return re.sub(r"[^a-z0-9]", "", s.lower())
 
 def clean_words(words, replacements):
-    # Split any multi-word boundary like "since 1974" into individual words sharing interpolated time
     expanded = []
     for w in words:
         parts = w["text"].split()
@@ -148,7 +159,6 @@ def clean_words(words, replacements):
         else:
             expanded.append(dict(w))
 
-    # Apply replacements sorted longest first
     parsed = sorted([(src.split(), dst) for src, dst in replacements], key=lambda x: -len(x[0]))
     out = []
     i = 0
@@ -190,7 +200,6 @@ def restore_punctuation(raw_words, tts_text):
                 ti = look + 1
                 break
         else:
-            # Handle merged "since 1974."
             parts = w["text"].split()
             if len(parts) > 1 and ti + len(parts) <= len(tts_tokens):
                 last_t = tts_tokens[min(ti + len(parts) - 1, len(tts_tokens) - 1)]
@@ -238,6 +247,7 @@ def chunk_captions(words, max_words=6, max_chars=40):
 async def synth_one(slug, cfg):
     mp3_path = os.path.join(OUT_DIR, f"{slug}.mp3")
     json_path = os.path.join(OUT_DIR, f"{slug}-words.json")
+    src_json_path = os.path.join(SRC_DATA_DIR, f"{slug}-words.json")
     for attempt in range(1, 5):
         try:
             comm = edge_tts.Communicate(cfg["tts_text"], voice=VOICE, rate=RATE, pitch=PITCH, boundary="WordBoundary")
@@ -256,6 +266,9 @@ async def synth_one(slug, cfg):
                 f.write(audio_bytes)
             raw_words = restore_punctuation(raw_words, cfg["tts_text"])
             disp_words = clean_words(raw_words, cfg["replacements"])
+            joined_low = " ".join(w["text"] for w in disp_words).lower()
+            for bad in ["key tee oh", "kar poo ree", "ah chaar", "smesh dot dev"]:
+                assert bad not in joined_low, f"Phonetic token '{bad}' leaked into captions for {slug}: {joined_low}"
             captions = chunk_captions(disp_words)
             payload = {
                 "slug": slug,
@@ -269,10 +282,11 @@ async def synth_one(slug, cfg):
             }
             with open(json_path, "w") as f:
                 json.dump(payload, f, indent=2)
+            shutil.copyfile(json_path, src_json_path)
             print(f"OK {slug} (try {attempt}): {len(audio_bytes)}B, {len(disp_words)} words, {len(captions)} caps, end={payload['last_end']:.3f}s")
             return
         except Exception as e:
-            print(f"RETRY {slug} try {attempt}: {type(e).__name__}: {str(e)[:100]}")
+            print(f"RETRY {slug} try {attempt}: {type(e).__name__}: {str(e)[:120]}")
             await asyncio.sleep(1.2 * attempt)
     raise RuntimeError(f"Failed to synthesize {slug}")
 

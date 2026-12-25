@@ -21,6 +21,6 @@ export const tokens = {
 export const FPS = 30;
 export const LEAD_IN = 0.4;
 
-export const SPRING_WHIP = { damping: 18, stiffness: 190, mass: 0.85 } as const;
+export const SPRING_WHIP = { damping: 20, stiffness: 210, mass: 0.85 } as const;
 export const SPRING_POP = { damping: 15, stiffness: 220, mass: 0.7 } as const;
 export const SPRING_MASCOT = { damping: 13, stiffness: 210, mass: 0.78 } as const;

@@ -292,23 +292,63 @@ export const MarketioAd: React.FC = () => {
             <div
               style={{
                 position: "relative",
-                width: vertical ? 320 : 340,
-                height: vertical ? 280 : 300,
+                width: vertical ? "100%" : 610,
                 flexShrink: 0,
-                alignSelf: vertical ? "center" : "center",
+                paddingRight: vertical ? 16 : 64,
+                paddingBottom: vertical ? 36 : 16,
               }}
             >
-              <MacWindow title="status" style={{ padding: 0 }} at={v(21.00)}>
-                <div style={{ fontFamily: tokens.mono, fontSize: 18, color: tokens.creamInk, lineHeight: 1.7 }}>
-                  <div style={{ color: tokens.crimson, fontWeight: 700 }}>● READY</div>
-                  <div>marketio.net</div>
+              <MacWindow title="marketio / launch-ready" badge="READY" at={v(21.00)} tilt={1.0}>
+                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                  {[
+                    { k: "STATUS", val: "Pipeline active · meetings booking", accent: true },
+                    { k: "CHANNELS", val: "LinkedIn · Email · Social" },
+                    { k: "DESTINATION", val: "marketio.net" },
+                  ].map((row) => (
+                    <div
+                      key={row.k}
+                      style={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: 5,
+                        padding: "16px 20px",
+                        borderRadius: 14,
+                        background: row.accent ? "rgba(217,30,42,0.14)" : "rgba(243,231,220,0.06)",
+                        border: row.accent
+                          ? "1px solid rgba(217,30,42,0.42)"
+                          : "1px solid rgba(243,231,220,0.10)",
+                      }}
+                    >
+                      <span
+                        style={{
+                          fontFamily: tokens.mono,
+                          fontSize: 15,
+                          color: tokens.crimson,
+                          fontWeight: 700,
+                          letterSpacing: "0.08em",
+                        }}
+                      >
+                        {row.k}
+                      </span>
+                      <span
+                        style={{
+                          fontFamily: row.k === "DESTINATION" ? tokens.mono : tokens.sans,
+                          fontSize: vertical ? 26 : 24,
+                          fontWeight: 700,
+                          color: tokens.creamInk,
+                        }}
+                      >
+                        {row.val}
+                      </span>
+                    </div>
+                  ))}
                 </div>
               </MacWindow>
               <AnchoredMascot
                 pose="celebrating"
                 at={v(21.25)}
-                size={215}
-                style={{ right: -22, bottom: -26 }}
+                size={vertical ? 255 : 275}
+                style={{ right: vertical ? -12 : -44, bottom: vertical ? -36 : -40 }}
               />
             </div>
           </div>
