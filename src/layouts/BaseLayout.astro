@@ -1,12 +1,16 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/phase3.css';
 import '../styles/phase4.css';
+import '../styles/phase5.css';
+import '../styles/phase6.css';
+import '../styles/phase7.css';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
 import CookieConsent from '../components/CookieConsent.astro';
-import { site } from '../data/site';
+import { site, contact } from '../data/site';
 
 interface Props {
   title: string;
@@ -15,16 +19,28 @@ interface Props {
   type?: 'website' | 'article';
   schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  /** Short name for this page in the BreadcrumbList (defaults to the title). */
+  breadcrumb?: string;
+  /** Override the Open Graph card slug (defaults to the path). */
+  ogSlug?: string;
 }
 
-const { title, description, path = Astro.url.pathname, type = 'website', schema, noindex = false } = Astro.props;
+const { title, description, path = Astro.url.pathname, type = 'website', schema, noindex = false, breadcrumb, ogSlug } = Astro.props;
 const normalized = path === '/' ? '/' : path.replace(/\/$/, '') + '/';
 const canonical = new URL(normalized, site.url).href;
 const pageTitle = title.includes('Smesh.dev') ? title : `${title} | Smesh.dev`;
 
+const address = {
+  '@type': 'PostalAddress',
+  addressLocality: 'Khanewal',
+  addressRegion: 'Punjab',
+  addressCountry: 'PK',
+};
+
 const orgSchema = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${site.url}/#organization`,
   name: site.name,
   url: site.url,
   logo: {
@@ -33,20 +49,33 @@ const orgSchema = {
     width: 1024,
     height: 1024,
   },
+  image: `${site.url}/images/og/home.png`,
   email: site.email,
-  founder: { '@type': 'Person', name: site.founder },
+  telephone: contact.whatsappDisplay,
+  address,
+  founder: { '@id': `${site.url}/#founder` },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    contactType: 'sales',
+    email: site.email,
+    telephone: contact.whatsappDisplay,
+    url: `${site.url}/contact/`,
+    availableLanguage: 'English',
+  },
   sameAs: Object.values(site.socials),
 };
 
 const personSchema = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${site.url}/#founder`,
   name: site.founder,
   jobTitle: site.role,
   url: `${site.url}/about/`,
   image: `${site.url}/images/founder/haider-main.webp`,
   email: site.email,
-  worksFor: { '@type': 'Organization', name: site.name, url: site.url },
+  address,
+  worksFor: { '@id': `${site.url}/#organization` },
   sameAs: [
     site.socials.linkedin,
     site.socials.x,
@@ -59,13 +88,44 @@ const personSchema = {
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': `${site.url}/#website`,
   name: site.name,
   url: site.url,
   description: site.description,
-  publisher: { '@type': 'Organization', name: site.name },
+  inLanguage: 'en',
+  publisher: { '@id': `${site.url}/#organization` },
 };
 
-const schemas = [orgSchema, personSchema, websiteSchema, ...(schema ? (Array.isArray(schema) ? schema : [schema]) : [])];
+const isHome = normalized === '/';
+const extra = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const hasBreadcrumb = extra.some((item) => item['@type'] === 'BreadcrumbList');
+
+const sectionNames: Record<string, string> = {
+  services: 'Services',
+  resources: 'Resources',
+};
+
+function buildBreadcrumb() {
+  const parts = normalized.split('/').filter(Boolean);
+  const items: Record<string, unknown>[] = [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${site.url}/` }];
+  if (parts.length === 2 && sectionNames[parts[0]]) {
+    items.push({ '@type': 'ListItem', position: 2, name: sectionNames[parts[0]], item: `${site.url}/${parts[0]}/` });
+  }
+  items.push({ '@type': 'ListItem', position: items.length + 1, name: breadcrumb ?? title, item: canonical });
+  return { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items };
+}
+
+const schemas: Record<string, unknown>[] = [
+  orgSchema,
+  personSchema,
+  websiteSchema,
+  ...(!isHome && !noindex && !hasBreadcrumb ? [buildBreadcrumb()] : []),
+  ...extra,
+];
+
+const ogKey = ogSlug ?? (noindex ? 'not-found' : isHome ? 'home' : normalized.replace(/^\/|\/$/g, '').replace(/\//g, '-'));
+const ogImage = `${site.url}/images/og/${ogKey}.png`;
+const ogAlt = `${pageTitle} — branded Smesh.dev share card`;
 ---
 
 <!DOCTYPE html>
@@ -77,33 +137,37 @@ const schemas = [orgSchema, personSchema, websiteSchema, ...(schema ? (Array.isA
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content="Haider Ali, Smesh.dev" />
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:site_name" content="Smesh.dev" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={site.ogImage} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:secure_url" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={type} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={site.ogImage} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogAlt} />
     <meta name="twitter:creator" content="@Haider_Aly1" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" href="/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/playfair-display-var.woff2" as="font" type="font/woff2" crossorigin />
+    <meta name="theme-color" content="#F3E7DC" />
     {schemas.map((item) => <script type="application/ld+json" set:html={JSON.stringify(item)} />)}
     <slot name="head" />
   </head>
   <body>
+    <script is:inline>try{if(!localStorage.getItem("smesh_cookie_consent"))document.body.classList.add("cookie-pending")}catch(e){}</script>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
     <Navigation />

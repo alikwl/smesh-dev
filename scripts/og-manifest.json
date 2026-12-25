@@ -1,0 +1,158 @@
+{
+  "home": {
+    "kicker": "Independent software & AI studio",
+    "title": "Software that ships. Code you own.",
+    "theme": "cream",
+    "alt": "Software that ships. Code you own. — Smesh.dev"
+  },
+  "services": {
+    "kicker": "Services",
+    "title": "Seven ways to build, launch, and grow.",
+    "theme": "navy",
+    "alt": "Seven ways to build, launch, and grow. — Smesh.dev"
+  },
+  "services-web-apps-saas": {
+    "kicker": "Service · Web Apps & SaaS",
+    "title": "A SaaS product your customers can log into, and your team can own.",
+    "theme": "cream",
+    "alt": "A SaaS product your customers can log into, and your team can own. — Smesh.dev"
+  },
+  "services-ai-products-agents": {
+    "kicker": "Service · AI Products & Agents",
+    "title": "AI products grounded in your sources, with checks you can read.",
+    "theme": "navy",
+    "alt": "AI products grounded in your sources, with checks you can read. — Smesh.dev"
+  },
+  "services-ops-consoles-custom-tools": {
+    "kicker": "Service · Ops Consoles & Custom Tools",
+    "title": "Internal consoles that replace the spreadsheet chase.",
+    "theme": "cream",
+    "alt": "Internal consoles that replace the spreadsheet chase. — Smesh.dev"
+  },
+  "services-mvp-sprints": {
+    "kicker": "Service · MVP Sprints",
+    "title": "A first release with a calendar, not a mood board.",
+    "theme": "navy",
+    "alt": "A first release with a calendar, not a mood board. — Smesh.dev"
+  },
+  "services-video-creation": {
+    "kicker": "Service · Video Creation",
+    "title": "Short product and brand videos, scripted around one offer.",
+    "theme": "cream",
+    "alt": "Short product and brand videos, scripted around one offer. — Smesh.dev"
+  },
+  "services-auto-lead-handling": {
+    "kicker": "Service · Auto Lead Handling",
+    "title": "Every enquiry captured, qualified, and summarised for you.",
+    "theme": "navy",
+    "alt": "Every enquiry captured, qualified, and summarised for you. — Smesh.dev"
+  },
+  "services-ai-automation-whatsapp-bots": {
+    "kicker": "Service · AI Automation & WhatsApp Bots",
+    "title": "WhatsApp assistants that keep enquiries moving.",
+    "theme": "cream",
+    "alt": "WhatsApp assistants that keep enquiries moving. — Smesh.dev"
+  },
+  "work": {
+    "kicker": "Work · Representative builds",
+    "title": "Showcases that explain the system, not a slogan.",
+    "theme": "navy",
+    "alt": "Showcases that explain the system, not a slogan. — Smesh.dev"
+  },
+  "demos": {
+    "kicker": "Demos · Concept samples",
+    "title": "See the work move.",
+    "theme": "cream",
+    "alt": "See the work move. — Smesh.dev"
+  },
+  "process": {
+    "kicker": "Process",
+    "title": "How a Smesh.dev project goes from brief to handoff.",
+    "theme": "navy",
+    "alt": "How a Smesh.dev project goes from brief to handoff. — Smesh.dev"
+  },
+  "about": {
+    "kicker": "About · Haider Ali",
+    "title": "Haider Ali builds the product himself.",
+    "theme": "cream",
+    "alt": "Haider Ali builds the product himself. — Smesh.dev"
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Tell me what you want built.",
+    "theme": "navy",
+    "alt": "Tell me what you want built. — Smesh.dev"
+  },
+  "resources": {
+    "kicker": "Resources",
+    "title": "AI walkthroughs, prompt packs, and ad samples.",
+    "theme": "cream",
+    "alt": "AI walkthroughs, prompt packs, and ad samples. — Smesh.dev"
+  },
+  "resources-photo-to-ad-with-voiceover": {
+    "kicker": "Walkthrough 01 · Gemini & Google AI Studio",
+    "title": "Photo-to-ad with voiceover.",
+    "theme": "navy",
+    "alt": "Photo-to-ad with voiceover. — Smesh.dev"
+  },
+  "resources-customer-enquiry-handling-with-claude": {
+    "kicker": "Walkthrough 02 · Claude",
+    "title": "Customer enquiry handling with Claude.",
+    "theme": "cream",
+    "alt": "Customer enquiry handling with Claude. — Smesh.dev"
+  },
+  "resources-one-page-shop-with-claude": {
+    "kicker": "Walkthrough 03 · Claude",
+    "title": "No-code one-page shop site with Claude.",
+    "theme": "navy",
+    "alt": "No-code one-page shop site with Claude. — Smesh.dev"
+  },
+  "blog": {
+    "kicker": "Blog · Editorial outlines",
+    "title": "Seven articles, outlined first.",
+    "theme": "cream",
+    "alt": "Seven articles, outlined first. — Smesh.dev"
+  },
+  "privacy": {
+    "kicker": "Legal & trust",
+    "title": "Privacy Policy.",
+    "theme": "navy",
+    "alt": "Privacy Policy. — Smesh.dev"
+  },
+  "terms": {
+    "kicker": "Legal & trust",
+    "title": "Terms of Service.",
+    "theme": "cream",
+    "alt": "Terms of Service. — Smesh.dev"
+  },
+  "cookies": {
+    "kicker": "Legal & trust",
+    "title": "Cookie Policy.",
+    "theme": "navy",
+    "alt": "Cookie Policy. — Smesh.dev"
+  },
+  "refund-policy": {
+    "kicker": "Legal & trust",
+    "title": "Refund & Cancellation Policy.",
+    "theme": "cream",
+    "alt": "Refund & Cancellation Policy. — Smesh.dev"
+  },
+  "ai-usage-rights": {
+    "kicker": "Legal & trust",
+    "title": "Content & AI Usage Rights.",
+    "theme": "navy",
+    "alt": "Content & AI Usage Rights. — Smesh.dev"
+  },
+  "disclaimer": {
+    "kicker": "Legal & trust",
+    "title": "Site Disclaimer.",
+    "theme": "cream",
+    "alt": "Site Disclaimer. — Smesh.dev"
+  },
+  "not-found": {
+    "kicker": "Error 404",
+    "title": "This page is not in the repository.",
+    "theme": "navy",
+    "alt": "This page is not in the repository. — Smesh.dev"
+  }
+}

@@ -30,7 +30,7 @@ import { showcases } from '../data/work';
           </div>
         </div>
         <div class="video-frame">
-          <video autoplay muted loop playsinline controls preload="metadata" poster={item.poster}>
+          <video data-autoplay-loop muted loop playsinline controls preload="none" poster={item.poster}>
             <source src={item.video} type="video/mp4" />
           </video>
         </div>

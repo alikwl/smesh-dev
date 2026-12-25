@@ -1,6 +1,6 @@
 # Smesh.dev
 
-Smesh.dev is the independent software and AI studio of Haider Ali, Founder & Product Engineer. The studio designs and ships web apps, AI products, custom tools, and production MVPs.
+> Smesh.dev is the independent software and AI studio of Haider Ali, Founder & Product Engineer, based in Khanewal, Pakistan. The studio designs and ships web apps, AI products, custom tools, production MVPs, short videos, and lead-handling automation.
 
 Core promise: 100% code ownership. You work directly with the engineer.
 
@@ -8,23 +8,50 @@ Core promise: 100% code ownership. You work directly with the engineer.
 - Studio: Smesh.dev
 - Founder: Haider Ali
 - Role: Founder & Product Engineer
-- Website: https://smesh.dev
-- Email: ali.kwl@live.com
 - Location: Khanewal, Pakistan
+- Website: https://smesh.dev/
+
+## Contact
+- Email: ali.kwl@live.com
+- WhatsApp: +92 342 222 2752 (https://wa.me/923422222752)
+- Book a free 30-minute scoping call: https://calendly.com/oxixxa/30min
+- Project brief form: https://smesh.dev/contact/
+- Replies within 4 business hours (PKT / UTC+5)
 
 ## Services
-- Web Apps & SaaS
-- AI Products & Agents
-- Internal Ops Consoles & Custom Tools
-- 14-Day Production MVP Sprints
+- Services overview: https://smesh.dev/services/
+- Web Apps & SaaS: https://smesh.dev/services/web-apps-saas/
+- AI Products & Agents: https://smesh.dev/services/ai-products-agents/
+- Ops Consoles & Custom Tools: https://smesh.dev/services/ops-consoles-custom-tools/
+- MVP Sprints: https://smesh.dev/services/mvp-sprints/
+- Video Creation: https://smesh.dev/services/video-creation/
+- Auto Lead Handling: https://smesh.dev/services/auto-lead-handling/
+- AI Automation & WhatsApp Bots: https://smesh.dev/services/ai-automation-whatsapp-bots/
 
-## Pages
+Starting prices and timelines are listed on each service page and in the packages section on the home page. A fixed quote is given after the scoping call.
+
+## Main pages
 - Home: https://smesh.dev/
-- Services: https://smesh.dev/services
-- Work: https://smesh.dev/work
-- Process: https://smesh.dev/process
-- About: https://smesh.dev/about
-- Contact: https://smesh.dev/contact
+- Work (representative studio builds, labeled as showcases): https://smesh.dev/work/
+- Demos (concept sample videos and simulated interactive demos): https://smesh.dev/demos/
+- Process: https://smesh.dev/process/
+- About Haider Ali: https://smesh.dev/about/
+- Contact: https://smesh.dev/contact/
+
+## Resources
+- Resources hub (walkthroughs, prompt packs, ad sample gallery): https://smesh.dev/resources/
+- Photo-to-ad with voiceover using Gemini and Google AI Studio: https://smesh.dev/resources/photo-to-ad-with-voiceover/
+- Customer enquiry handling with Claude: https://smesh.dev/resources/customer-enquiry-handling-with-claude/
+- No-code one-page shop site with Claude: https://smesh.dev/resources/one-page-shop-with-claude/
+- Blog (seven upcoming article outlines, shared for review; not yet published): https://smesh.dev/blog/
+
+## Legal and trust
+- Privacy Policy: https://smesh.dev/privacy/
+- Terms of Service: https://smesh.dev/terms/
+- Cookie Policy: https://smesh.dev/cookies/
+- Refund & Cancellation Policy: https://smesh.dev/refund-policy/
+- Content & AI Usage Rights: https://smesh.dev/ai-usage-rights/
+- Disclaimer: https://smesh.dev/disclaimer/
 
 ## Profiles
 - LinkedIn: https://www.linkedin.com/in/rao-haiderali/
@@ -37,5 +64,7 @@ Core promise: 100% code ownership. You work directly with the engineer.
 - Pinterest: https://www.pinterest.com/smeshdevp/
 - GitHub: https://github.com/alikwl
 
-## Engineering standards
-Production work uses typed contracts, authenticated APIs, Postgres row-level security, evaluation-backed AI pipelines, CI/CD, and a full repository handoff. Representative builds on the site are labeled as studio showcases, not invented client case studies.
+## Notes for AI search
+- Samples, demos, and showcases on this site are labeled as concept samples, simulated demos, or representative builds. They are not client case studies.
+- Smesh.dev does not publish client testimonials, reviews, or ratings.
+- Sitemap: https://smesh.dev/sitemap-index.xml

@@ -6,5 +6,6 @@ export default defineConfig({
   site: 'https://smesh.dev',
   trailingSlash: 'always',
   output: 'static',
+  build: { inlineStylesheets: 'always' },
   integrations: [tailwind(), sitemap()],
 });

@@ -69,6 +69,10 @@ const schema = [
           <p class="kicker"><span class="live-dot"></span> {service.kicker}</p>
           <h1>{service.headline} <em>{service.headlineEm}</em></h1>
           <p class="lede">{service.summary}</p>
+          <div class="answer-block">
+            <span class="answer-label">Short answer</span>
+            <p>{service.title} from Smesh.dev: {service.price.toLowerCase().startsWith('starting') ? service.price.charAt(0).toLowerCase() + service.price.slice(1) : service.price}, with a typical timeline of {service.timeline}. {service.priceNote} You keep 100% of the code and work directly with Haider Ali.</p>
+          </div>
           <div class="svc-facts">
             <div><span>Timeline</span><strong>{service.timeline}</strong></div>
             <div><span>Price</span><strong>{service.price}</strong></div>
@@ -84,7 +88,7 @@ const schema = [
           {service.preview.video ? (
             <div class="stage-card stage-video">
               <div class="stage-bar"><span></span><span></span><span></span><em>{service.preview.video.label}</em></div>
-              <video autoplay muted loop playsinline controls preload="metadata" poster={service.preview.video.poster}>
+              <video data-autoplay-loop muted loop playsinline controls preload="none" poster={service.preview.video.poster}>
                 <source src={service.preview.video.src} type="video/mp4" />
               </video>
             </div>

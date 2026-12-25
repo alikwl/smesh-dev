@@ -1,0 +1,66 @@
+/* Phase 7: accessibility contrast fixes and answer-first summary blocks. */
+.mascot-theme-dark .mascot-bubble-label {
+  color: var(--cream);
+}
+.pack-num {
+  color: var(--navy);
+}
+.previewer-controls .chip,
+.idemo > .chip-row .chip,
+.chip-row[role="group"] .chip {
+  background: var(--navy);
+  color: var(--cream);
+}
+.previewer-controls .chip[aria-pressed="true"],
+.chip-row[role="group"] .chip[aria-pressed="true"] {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.answer-block {
+  margin-top: 1.4rem;
+  max-width: 62ch;
+  padding: 1rem 1.2rem;
+  border-left: 4px solid var(--crimson);
+  background: rgba(11, 18, 32, 0.04);
+  border-radius: 0 12px 12px 0;
+}
+.answer-block .answer-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 0.35rem;
+}
+.answer-block p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+.section-navy .answer-block,
+.answer-block.on-dark {
+  background: rgba(243, 231, 220, 0.08);
+}
+.section-navy .answer-block p,
+.answer-block.on-dark p {
+  color: var(--cream);
+}
+.section-navy .answer-block .answer-label,
+.answer-block.on-dark .answer-label {
+  color: var(--cream);
+}
+
+/* Show the first-visit cookie notice with the first paint instead of after scripts run. */
+body.cookie-pending .cookie-banner[hidden] {
+  display: block;
+}
+
+/* Above-the-fold hero content must paint immediately (no reveal delay on the LCP element). */
+.hero [data-reveal] {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

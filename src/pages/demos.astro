@@ -12,13 +12,30 @@ const schema = {
   url: 'https://smesh.dev/demos/',
   description: 'Concept sample videos and simulated interactive demos from Smesh.dev.',
 };
+
+const isoDuration = (seconds: string) => `PT${Math.round(Number.parseFloat(seconds))}S`;
+const videoSchemas = demoVideos.map((video) => ({
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  '@id': `https://smesh.dev/demos/#${video.id}`,
+  name: video.title,
+  description: `${video.label}: ${video.summary}`,
+  thumbnailUrl: [`https://smesh.dev${video.posterLandscape}`, `https://smesh.dev${video.posterVertical}`],
+  contentUrl: `https://smesh.dev${video.landscape}`,
+  uploadDate: '2026-12-26',
+  duration: isoDuration(video.duration),
+  width: 1920,
+  height: 1080,
+  transcript: video.transcript.join(' '),
+  publisher: { '@type': 'Organization', '@id': 'https://smesh.dev/#organization', name: 'Smesh.dev' },
+}));
 ---
 
 <BaseLayout
   title="Demos — sample videos and interactive walkthroughs"
   description="Watch Smesh.dev concept sample videos and try simulated lead-handling, ad preview, and before/after demos. Nothing in the interactive demos is sent anywhere."
   path="/demos"
-  schema={schema}
+  schema={[schema, ...videoSchemas]}
 >
   <section class="demos-hero">
     <div class="shell demos-hero-grid">
@@ -122,7 +139,7 @@ const schema = {
           <p>Switch samples, switch frames, play with sound, and open the transcript.</p>
         </header>
         <div class="previewer-controls">
-          <div class="chip-row" role="list">
+          <div class="chip-row" role="group" aria-label="Choose a sample video">
             {demoVideos.map((video, i) => (
               <button
                 type="button"

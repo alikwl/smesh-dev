@@ -77,6 +77,10 @@ const skills = [
         <p class="kicker"><span class="live-dot"></span> For founders, startups, and growing businesses</p>
         <h1>Software that <em>ships.</em> Code you <em>own.</em></h1>
         <p class="lede">Smesh.dev builds production web apps, AI products, automated lead systems, and custom tools for founders, startups, and growing businesses. You keep 100% of the code.</p>
+        <div class="answer-block">
+          <span class="answer-label">Short answer</span>
+          <p>Smesh.dev is the independent software and AI studio of Haider Ali, based in Khanewal, Pakistan. It builds web apps and SaaS, AI products, internal tools, 14-day MVP sprints, short videos, and lead-handling automation, and hands over 100% of the code. Projects start with a free 30-minute scoping call or a project brief.</p>
+        </div>
         <p class="promise">{site.promise}</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
@@ -232,7 +236,7 @@ const skills = [
         </div>
       </div>
       <div class="video-frame" data-reveal>
-        <video autoplay muted loop playsinline controls preload="metadata" poster="/media/studio-reel-poster.webp">
+        <video data-autoplay-loop muted loop playsinline controls preload="none" poster="/media/studio-reel-poster.webp">
           <source src="/media/studio-reel.mp4" type="video/mp4" />
         </video>
       </div>
@@ -385,7 +389,7 @@ const skills = [
         </div>
       </div>
       <div class="video-frame" style="margin-top:1.4rem;">
-        <video autoplay muted loop playsinline controls preload="metadata" poster="/media/sprint-progress-poster.webp">
+        <video data-autoplay-loop muted loop playsinline controls preload="none" poster="/media/sprint-progress-poster.webp">
           <source src="/media/sprint-progress.mp4" type="video/mp4" />
         </video>
       </div>
@@ -409,7 +413,7 @@ const skills = [
               <a class="btn btn-ghost" href="/work/">Open the showcase</a>
             </div>
             <div class="video-frame">
-              <video autoplay muted loop playsinline controls preload="metadata" poster={item.poster}>
+              <video data-autoplay-loop muted loop playsinline controls preload="none" poster={item.poster}>
                 <source src={item.video} type="video/mp4" />
               </video>
             </div>

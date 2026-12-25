@@ -1,3 +1,4 @@
+import './analytics.js';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function initNav() {
@@ -169,6 +170,7 @@ function initBrief() {
     const brief = buildBrief(data);
     preview.textContent = brief;
     output.hidden = false;
+    window.dispatchEvent(new CustomEvent('smesh:lead-form-submit', { detail: { formId: 'brief_builder', result: 'brief_generated', package: data.service } }));
     status.textContent = 'Brief ready. Open email or copy it in one click.';
     output.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
     output.setAttribute('tabindex', '-1');
@@ -288,9 +290,11 @@ function initLeadForms() {
           const idNode = success.querySelector('[data-lead-id]');
           if (idNode) idNode.textContent = payload.id || 'received';
           success.hidden = false;
+          window.dispatchEvent(new CustomEvent('smesh:lead-form-submit', { detail: { formId: 'project_brief', result: 'sent', package: String(data.package || '') } }));
           success.focus({ preventScroll: true });
         }
       } catch {
+        window.dispatchEvent(new CustomEvent('smesh:lead-form-submit', { detail: { formId: 'project_brief', result: 'fallback_shown', package: String(data.package || '') } }));
         showFallback(data);
       } finally {
         if (submit) {
@@ -312,3 +316,35 @@ initFaq();
 initCounters();
 initBrief();
 initLeadForms();
+
+// Decorative loops: start them only when they scroll into view, so the initial load
+// does not download video bytes. Reduced-motion visitors keep the poster frame.
+function initAutoplayLoops() {
+  const videos = document.querySelectorAll('video[data-autoplay-loop]');
+  if (!videos.length || reduceMotion) return;
+  const start = (video) => {
+    if (video.dataset.loopStarted) return;
+    video.dataset.loopStarted = 'true';
+    video.muted = true;
+    const attempt = video.play();
+    if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+  };
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(start);
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          start(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: '120px 0px', threshold: 0.2 }
+  );
+  videos.forEach((video) => observer.observe(video));
+}
+
+initAutoplayLoops();
