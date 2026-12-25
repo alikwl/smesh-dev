@@ -34,3 +34,7 @@ npm-debug.log*
 # Cache
 .cache/
 .parcel-cache/
+.secrets/
+
+# Remotion raw renders (compressed copies live in public/media/demos/)
+remotion/renders/

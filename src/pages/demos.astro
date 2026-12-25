@@ -1,0 +1,307 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { demoVideos } from '../data/demos';
+import { contact } from '../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Demos — Smesh.dev',
+  url: 'https://smesh.dev/demos/',
+  description: 'Concept sample videos and simulated interactive demos from Smesh.dev.',
+};
+---
+
+<BaseLayout
+  title="Demos — sample videos and interactive walkthroughs"
+  description="Watch Smesh.dev concept sample videos and try simulated lead-handling, ad preview, and before/after demos. Nothing in the interactive demos is sent anywhere."
+  path="/demos"
+  schema={schema}
+>
+  <section class="demos-hero">
+    <div class="shell demos-hero-grid">
+      <div>
+        <p class="kicker"><span class="live-dot"></span> Demos</p>
+        <h1>See the work <em>move.</em></h1>
+        <p class="lede">Five concept sample videos, plus three simulated demos you can try in the browser. The interactive demos send zero visitor data.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
+          <a class="text-link" href="#interactive">Try the simulated demos</a>
+        </div>
+      </div>
+      <div class="demos-hero-card">
+        <span class="concept-badge">Concept sample</span>
+        <strong>Hook, problem, solution, result, CTA</strong>
+        <p>Each sample is a short narrated cut with captions, a synthetic voiceover, and original sound accents.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="samples-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">Sample videos</p>
+        <h2 id="samples-title">Five different <em>cuts.</em></h2>
+      </div>
+      <div class="sample-grid">
+        {demoVideos.map((video) => (
+          <article class="sample-card">
+            <div class="sample-media">
+              <video controls playsinline preload="none" poster={video.posterLandscape}>
+                <source src={video.landscape} type="video/mp4" />
+              </video>
+              <span class="concept-badge">{video.label}</span>
+            </div>
+            <p class="kicker">{video.kind}</p>
+            <h3>{video.title}</h3>
+            <p>{video.summary}</p>
+            <details>
+              <summary>Transcript</summary>
+              <ol>
+                {video.transcript.map((line) => <li>{line}</li>)}
+              </ol>
+            </details>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="interactive" aria-labelledby="interactive-title">
+    <div class="shell">
+      <div class="section-head">
+        <p class="kicker">Interactive</p>
+        <h2 id="interactive-title">Three simulated <em>demos.</em></h2>
+        <p class="muted">Labeled Simulated demo. They run only in this page and send zero visitor data anywhere.</p>
+      </div>
+
+      <article class="idemo" data-lead-demo>
+        <header class="idemo-head">
+          <span class="sim-badge">Simulated demo</span>
+          <h3>Lead-handling chat and live owner alert</h3>
+          <p>Send a sample enquiry. The owner card updates in this browser only.</p>
+        </header>
+        <div class="lead-demo-toggle" role="tablist" aria-label="Lead demo views">
+          <button type="button" role="tab" aria-selected="true" data-lead-view="customer">Customer</button>
+          <button type="button" role="tab" aria-selected="false" data-lead-view="owner">Owner alert</button>
+        </div>
+        <div class="lead-demo-grid">
+          <div class="chat-pane" data-pane="customer">
+            <div class="pane-bar">WhatsApp · sample customer</div>
+            <div class="chat-log" data-chat-log>
+              <p class="bubble them">Hi, we need a booking flow for our clinic.</p>
+            </div>
+            <form class="chat-form" data-chat-form>
+              <label class="sr-only" for="demo-message">Sample message</label>
+              <input id="demo-message" name="message" maxlength="180" placeholder="Type a sample enquiry" />
+              <button class="btn btn-navy" type="submit">Send</button>
+            </form>
+            <div class="chip-row">
+              <button type="button" class="chip" data-qualify="This week">Timeline: this week</button>
+              <button type="button" class="chip" data-qualify="Next month">Timeline: next month</button>
+              <button type="button" class="chip" data-qualify="Just exploring">Just exploring</button>
+            </div>
+          </div>
+          <div class="owner-pane" data-pane="owner">
+            <div class="pane-bar">Owner alert · live in this browser</div>
+            <div class="owner-card" data-owner-card>
+              <p class="kicker">Waiting</p>
+              <strong>No qualified lead yet</strong>
+              <p>Send a message, then pick a timeline. The summary lands here.</p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="idemo" data-previewer>
+        <header class="idemo-head">
+          <span class="sim-badge">Simulated demo</span>
+          <h3>Ad previewer in phone and desktop frames</h3>
+          <p>Switch samples, switch frames, play with sound, and open the transcript.</p>
+        </header>
+        <div class="previewer-controls">
+          <div class="chip-row" role="list">
+            {demoVideos.map((video, i) => (
+              <button
+                type="button"
+                class="chip"
+                data-video-id={video.id}
+                data-vertical={video.vertical}
+                data-landscape={video.landscape}
+                data-poster-vertical={video.posterVertical}
+                data-poster-landscape={video.posterLandscape}
+                aria-pressed={i === 0 ? 'true' : 'false'}
+              >
+                {video.title}
+              </button>
+            ))}
+          </div>
+          <div class="chip-row">
+            <button type="button" class="chip" data-frame="vertical" aria-pressed="true">Phone 9:16</button>
+            <button type="button" class="chip" data-frame="landscape" aria-pressed="false">Desktop 16:9</button>
+          </div>
+        </div>
+        <div class="device-stage">
+          <div class="device phone" data-device>
+            <video controls playsinline preload="none" poster={demoVideos[0].posterVertical} data-preview-video>
+              <source src={demoVideos[0].vertical} type="video/mp4" />
+            </video>
+          </div>
+        </div>
+        <details class="preview-transcript" data-preview-transcript>
+          <summary>Full transcript</summary>
+          <ol data-transcript-list>
+            {demoVideos[0].transcript.map((line) => <li>{line}</li>)}
+          </ol>
+        </details>
+        <script type="application/json" data-transcripts set:html={JSON.stringify(Object.fromEntries(demoVideos.map((v) => [v.id, v.transcript])))} />
+      </article>
+
+      <article class="idemo">
+        <header class="idemo-head">
+          <span class="sim-badge">Simulated demo</span>
+          <h3>Before / after design slider</h3>
+          <p>Drag or use the arrow keys. Both sides are generated layouts from December 2026.</p>
+        </header>
+        <div class="ba" data-ba style="--split: 52%;">
+          <img src="/media/demos/before-layout.webp" alt="Before: a generic cluttered layout generated for this comparison" width="1440" height="900" />
+          <div class="ba-after">
+            <img src="/media/demos/after-layout.webp" alt="After: Smesh.dev editorial layout generated for this comparison" width="1440" height="900" />
+          </div>
+          <div class="ba-handle" aria-hidden="true"></div>
+          <label class="sr-only" for="ba-range">Comparison position</label>
+          <input id="ba-range" type="range" min="0" max="100" value="52" data-ba-range />
+          <span class="ba-tag ba-tag-before">Before</span>
+          <span class="ba-tag ba-tag-after">After</span>
+        </div>
+        <p class="ba-meta">Generated output · HTML + Chrome screenshot · Dec 2026 · Concept comparison, not a client project.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="shell cta-inner">
+      <p class="kicker">Next step</p>
+      <h2>Want a sample shaped around <em>your offer?</em></h2>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
+        <a class="btn btn-cream" href="/contact/">Send a project brief</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const leadRoot = document.querySelector('[data-lead-demo]');
+  if (leadRoot) {
+    const log = leadRoot.querySelector('[data-chat-log]');
+    const form = leadRoot.querySelector('[data-chat-form]');
+    const card = leadRoot.querySelector('[data-owner-card]');
+    let message = '';
+    let timeline = '';
+
+    const addBubble = (text, who) => {
+      const p = document.createElement('p');
+      p.className = 'bubble ' + who;
+      p.textContent = text;
+      log?.appendChild(p);
+    };
+
+    const renderOwner = () => {
+      if (!(card instanceof HTMLElement)) return;
+      if (!message) return;
+      const qualified = Boolean(timeline);
+      card.innerHTML = qualified
+        ? '<p class="kicker">Qualified lead</p><strong>New owner alert</strong><dl><div><dt>Who wrote</dt><dd>Sample customer</dd></div><div><dt>What they need</dt><dd></dd></div><div><dt>Timeline</dt><dd></dd></div><div><dt>What to do next</dt><dd>Reply with a scoped next step.</dd></div></dl>'
+        : '<p class="kicker">Captured</p><strong>Enquiry received</strong><p>Ask for a timeline to qualify it.</p>';
+      const need = card.querySelectorAll('dd')[1];
+      const when = card.querySelectorAll('dd')[2];
+      if (need) need.textContent = message;
+      if (when) when.textContent = timeline;
+    };
+
+    form?.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const input = form.querySelector('input');
+      if (!(input instanceof HTMLInputElement)) return;
+      const text = input.value.trim() || 'We need a booking flow for our clinic.';
+      message = text;
+      addBubble(text, 'me');
+      addBubble('Thanks. When do you want this live?', 'them');
+      input.value = '';
+      renderOwner();
+    });
+
+    leadRoot.querySelectorAll('[data-qualify]').forEach((button) => {
+      button.addEventListener('click', () => {
+        timeline = button.getAttribute('data-qualify') || '';
+        if (!message) message = 'We need a booking flow for our clinic.';
+        addBubble(timeline, 'me');
+        addBubble('Got it. I am sending a summary to the owner.', 'them');
+        renderOwner();
+      });
+    });
+
+    leadRoot.querySelectorAll('[data-lead-view]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const view = button.getAttribute('data-lead-view');
+        leadRoot.querySelectorAll('[data-lead-view]').forEach((b) => b.setAttribute('aria-selected', b === button ? 'true' : 'false'));
+        leadRoot.classList.toggle('show-owner', view === 'owner');
+      });
+    });
+  }
+
+  const preview = document.querySelector('[data-previewer]');
+  if (preview) {
+    const video = preview.querySelector('[data-preview-video]');
+    const device = preview.querySelector('[data-device]');
+    const list = preview.querySelector('[data-transcript-list]');
+    const transcripts = JSON.parse(preview.querySelector('[data-transcripts]')?.textContent || '{}');
+    let currentId = 'marketio-ad';
+    let frame = 'vertical';
+
+    const apply = () => {
+      const btn = preview.querySelector('[data-video-id="' + currentId + '"]');
+      if (!(video instanceof HTMLVideoElement) || !(btn instanceof HTMLElement) || !(device instanceof HTMLElement)) return;
+      const src = frame === 'vertical' ? btn.dataset.vertical : btn.dataset.landscape;
+      const poster = frame === 'vertical' ? btn.dataset.posterVertical : btn.dataset.posterLandscape;
+      video.pause();
+      video.poster = poster || '';
+      video.src = src || '';
+      device.classList.toggle('phone', frame === 'vertical');
+      device.classList.toggle('desktop', frame === 'landscape');
+      if (list) {
+        list.innerHTML = '';
+        (transcripts[currentId] || []).forEach((line) => {
+          const li = document.createElement('li');
+          li.textContent = line;
+          list.appendChild(li);
+        });
+      }
+    };
+
+    preview.querySelectorAll('[data-video-id]').forEach((button) => {
+      button.addEventListener('click', () => {
+        currentId = button.getAttribute('data-video-id') || currentId;
+        preview.querySelectorAll('[data-video-id]').forEach((b) => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
+        apply();
+      });
+    });
+    preview.querySelectorAll('[data-frame]').forEach((button) => {
+      button.addEventListener('click', () => {
+        frame = button.getAttribute('data-frame') || frame;
+        preview.querySelectorAll('[data-frame]').forEach((b) => b.setAttribute('aria-pressed', b === button ? 'true' : 'false'));
+        apply();
+      });
+    });
+  }
+
+  const ba = document.querySelector('[data-ba]');
+  const range = document.querySelector('[data-ba-range]');
+  if (ba instanceof HTMLElement && range instanceof HTMLInputElement) {
+    const set = (value) => {
+      ba.style.setProperty('--split', value + '%');
+    };
+    range.addEventListener('input', () => set(range.value));
+  }
+</script>

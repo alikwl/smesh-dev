@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceDemo from '../../components/ServiceDemo.astro';
+import ServiceSamples from '../../components/ServiceSamples.astro';
 import { services } from '../../data/services';
 import { contact } from '../../data/site';
 
@@ -199,7 +200,7 @@ const schema = [
       <div data-reveal>
         <p class="kicker">Preview</p>
         <h2 id="preview-title">See what the work <em>looks like.</em></h2>
-        <p class="muted">Studio motion from smesh.dev, plus concept samples of the screens and alerts this service produces. Dedicated Remotion videos for this service are coming next.</p>
+        <p class="muted">Studio motion from smesh.dev, plus concept samples of the screens and alerts this service produces. Narrated concept samples for this service are below when one matches, and every sample is on the demos page.</p>
       </div>
       <div class="preview-stack" data-reveal>
         {service.preview.video && (
@@ -227,6 +228,8 @@ const schema = [
       </div>
     </div>
   </section>
+
+  <ServiceSamples slug={service.slug} />
 
   <section class="section svc-demo" id="demo" aria-labelledby="demo-title">
     <div class="shell" data-reveal>

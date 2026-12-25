@@ -1,0 +1,113 @@
+---
+---
+
+<div class="cookie-banner" data-cookie-banner hidden role="dialog" aria-modal="false" aria-labelledby="cookie-title" aria-describedby="cookie-copy">
+  <div class="cookie-card">
+    <button type="button" class="cookie-close" data-cookie-close aria-label="Close cookie notice">
+      <span aria-hidden="true">×</span>
+    </button>
+    <h2 id="cookie-title">Cookies on Smesh.dev</h2>
+    <p id="cookie-copy">
+      Essential cookies and local storage keep the site working, including remembering this choice.
+      Optional analytics cookies, if enabled later, would help us understand visits. They stay off unless you turn them on.
+      Read the <a href="/cookies/">Cookie Policy</a>.
+    </p>
+
+    <div class="cookie-prefs" data-cookie-prefs hidden>
+      <div class="cookie-pref">
+        <div>
+          <strong>Essential</strong>
+          <p>Required for the site and to store your consent choice. Always on.</p>
+        </div>
+        <span class="cookie-always">Always on</span>
+      </div>
+      <label class="cookie-pref">
+        <div>
+          <strong>Optional analytics</strong>
+          <p>Off by default. No analytics script loads unless this is on.</p>
+        </div>
+        <input type="checkbox" data-cookie-analytics />
+      </label>
+      <button type="button" class="btn btn-navy cookie-save" data-cookie-save>Save settings</button>
+    </div>
+
+    <button type="button" class="cookie-toggle" data-cookie-toggle aria-expanded="false">Cookie settings →</button>
+
+    <div class="cookie-actions">
+      <button type="button" class="btn cookie-decline" data-cookie-decline>Decline</button>
+      <button type="button" class="btn cookie-accept" data-cookie-accept>I understand</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY = 'smesh_cookie_consent';
+  const banner = document.querySelector('[data-cookie-banner]');
+  const prefs = document.querySelector('[data-cookie-prefs]');
+  const toggle = document.querySelector('[data-cookie-toggle]');
+  const analytics = document.querySelector('[data-cookie-analytics]');
+
+  function readChoice() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeChoice(choice) {
+    localStorage.setItem(KEY, JSON.stringify({ ...choice, updatedAt: new Date().toISOString() }));
+    window.dispatchEvent(new CustomEvent('smesh:cookie-consent', { detail: choice }));
+  }
+
+  function showBanner(openSettings) {
+    if (!(banner instanceof HTMLElement)) return;
+    banner.hidden = false;
+    const saved = readChoice();
+    if (analytics instanceof HTMLInputElement) analytics.checked = Boolean(saved && saved.analytics);
+    if (openSettings) setPrefs(true);
+  }
+
+  function hideBanner() {
+    if (banner instanceof HTMLElement) banner.hidden = true;
+    setPrefs(false);
+  }
+
+  function setPrefs(open) {
+    if (prefs instanceof HTMLElement) prefs.hidden = !open;
+    if (toggle instanceof HTMLButtonElement) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (!readChoice()) showBanner(false);
+
+  document.querySelector('[data-cookie-close]')?.addEventListener('click', () => {
+    // Closing without a choice does not count as consent, and does not block the page.
+    hideBanner();
+  });
+
+  toggle?.addEventListener('click', () => {
+    const open = toggle.getAttribute('aria-expanded') !== 'true';
+    setPrefs(open);
+  });
+
+  document.querySelector('[data-cookie-decline]')?.addEventListener('click', () => {
+    writeChoice({ essential: true, analytics: false, decision: 'declined' });
+    hideBanner();
+  });
+
+  document.querySelector('[data-cookie-accept]')?.addEventListener('click', () => {
+    writeChoice({ essential: true, analytics: false, decision: 'understood' });
+    hideBanner();
+  });
+
+  document.querySelector('[data-cookie-save]')?.addEventListener('click', () => {
+    const on = analytics instanceof HTMLInputElement ? analytics.checked : false;
+    writeChoice({ essential: true, analytics: on, decision: 'custom' });
+    hideBanner();
+  });
+
+  document.querySelectorAll('[data-cookie-open]').forEach((button) => {
+    button.addEventListener('click', () => showBanner(true));
+  });
+</script>

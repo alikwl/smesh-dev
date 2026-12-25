@@ -1,0 +1,37 @@
+---
+import { demoVideos } from '../data/demos';
+
+interface Props { slug: string }
+const { slug } = Astro.props;
+const videos = demoVideos.filter((video) => video.services.includes(slug));
+---
+
+{videos.length > 0 && (
+  <section class="section" style="padding-top:0;" aria-labelledby="sample-video-title">
+    <div class="shell">
+      <p class="kicker">Sample video</p>
+      <h2 id="sample-video-title">Watch a narrated <em>sample.</em></h2>
+      <div class="service-samples">
+        {videos.map((video) => (
+          <figure class="service-sample">
+            <span class="concept-badge">{video.label}</span>
+            <video controls playsinline preload="none" poster={video.posterLandscape}>
+              <source src={video.landscape} type="video/mp4" />
+            </video>
+            <figcaption>
+              <strong>{video.title}</strong>
+              <span> · {video.duration}</span>
+            </figcaption>
+            <details>
+              <summary>Transcript</summary>
+              <ol>
+                {video.transcript.map((line) => <li>{line}</li>)}
+              </ol>
+            </details>
+          </figure>
+        ))}
+      </div>
+      <p><a class="text-link" href="/demos/">See all demos</a></p>
+    </div>
+  </section>
+)}

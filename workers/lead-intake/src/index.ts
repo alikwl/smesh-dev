@@ -2,11 +2,12 @@ import { EmailMessage } from "cloudflare:email";
 
 interface Env {
   LEADS_KV: KVNamespace;
-  SEND_EMAIL: { send(message: EmailMessage): Promise<void> };
+  SEND_EMAIL?: { send(message: EmailMessage): Promise<void> };
   NOTIFY_TO?: string;
   NOTIFY_FROM?: string;
   ALLOWED_ORIGINS?: string;
   TURNSTILE_SECRET_KEY?: string;
+  ADMIN_READ_KEY?: string;
 }
 
 interface LeadInput {
@@ -37,8 +38,8 @@ function corsHeaders(request: Request, env: Env): HeadersInit {
   const allow = allowedOrigins(env).includes(origin) ? origin : allowedOrigins(env)[0];
   return {
     "Access-Control-Allow-Origin": allow,
-    "Access-Control-Allow-Methods": "POST, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Accept",
+    "Access-Control-Allow-Methods": "POST, GET, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type, Accept, Authorization, X-Admin-Key",
     "Access-Control-Max-Age": "86400",
     Vary: "Origin",
   };
@@ -49,6 +50,7 @@ function json(request: Request, env: Env, status: number, body: Record<string, u
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store",
       ...corsHeaders(request, env),
     },
   });
@@ -107,12 +109,60 @@ async function rateLimited(env: Env, ip: string): Promise<boolean> {
   return false;
 }
 
+function timingSafeEqual(a: string, b: string): boolean {
+  if (a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  return diff === 0;
+}
+
+function adminAuthorized(request: Request, env: Env): boolean {
+  const expected = env.ADMIN_READ_KEY || "";
+  if (!expected) return false;
+  const header = request.headers.get("X-Admin-Key") || "";
+  const bearer = (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
+  const provided = header || bearer;
+  return Boolean(provided) && timingSafeEqual(provided, expected);
+}
+
+async function listLeads(env: Env): Promise<unknown[]> {
+  const leads: unknown[] = [];
+  let cursor: string | undefined;
+  do {
+    const page = await env.LEADS_KV.list({ prefix: "lead:", cursor, limit: 100 });
+    for (const key of page.keys) {
+      const value = await env.LEADS_KV.get(key.name);
+      if (!value) continue;
+      try {
+        leads.push({ key: key.name, ...JSON.parse(value) });
+      } catch {
+        leads.push({ key: key.name, raw: value });
+      }
+    }
+    cursor = page.list_complete ? undefined : page.cursor;
+  } while (cursor && leads.length < 500);
+  return leads;
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: corsHeaders(request, env) });
     }
+
+    if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/health")) {
+      return json(request, env, 200, { ok: true, service: "smesh-lead-intake" });
+    }
+
+    if (request.method === "GET" && url.pathname === "/api/leads") {
+      if (!adminAuthorized(request, env)) {
+        return json(request, env, 401, { ok: false, error: "Unauthorized" });
+      }
+      const leads = await listLeads(env);
+      return json(request, env, 200, { ok: true, count: leads.length, leads });
+    }
+
     if (request.method !== "POST" || url.pathname !== "/api/lead") {
       return json(request, env, 404, { ok: false, error: "Not found" });
     }
@@ -163,7 +213,8 @@ export default {
 
     const id = crypto.randomUUID();
     const createdAt = new Date().toISOString();
-    const record = { id, createdAt, ...lead, ip };
+    const test = lead.name.toLowerCase().includes("test") || lead.brief.toLowerCase().includes("[test]");
+    const record = { id, createdAt, ...lead, ip, test };
 
     try {
       await env.LEADS_KV.put("lead:" + createdAt + ":" + id, JSON.stringify(record));
@@ -187,13 +238,20 @@ export default {
       lead.brief,
     ].join("\n");
 
+    let emailed = false;
+    let emailError = "";
     try {
+      if (!env.SEND_EMAIL || typeof env.SEND_EMAIL.send !== "function") {
+        throw new Error("Email binding is not configured");
+      }
       const message = new EmailMessage(from, to, mimeMessage(from, to, lead.email, "New Smesh.dev lead: " + lead.name, text));
       await env.SEND_EMAIL.send(message);
-    } catch {
-      return json(request, env, 200, { ok: true, id, emailed: false });
+      emailed = true;
+    } catch (error) {
+      emailed = false;
+      emailError = error instanceof Error ? error.message.slice(0, 180) : "email failed";
     }
 
-    return json(request, env, 200, { ok: true, id, emailed: true });
+    return json(request, env, 200, { ok: true, id, emailed, ...(emailed ? {} : { emailError }) });
   },
 };

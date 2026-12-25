@@ -259,7 +259,7 @@ function initLeadForms() {
         return;
       }
 
-      const endpoint = form.getAttribute('data-endpoint') || 'https://leads.smesh.dev/api/lead';
+      const endpoint = form.getAttribute('data-endpoint') || 'https://smesh-lead-intake.smesh-dev.workers.dev/api/lead';
       if (submit) {
         submit.disabled = true;
         submit.textContent = 'Sending…';

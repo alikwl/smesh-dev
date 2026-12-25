@@ -1,8 +1,10 @@
 ---
 import '../styles/global.css';
+import '../styles/phase3.css';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -100,6 +102,7 @@ const schemas = [orgSchema, personSchema, websiteSchema, ...(schema ? (Array.isA
       <slot />
     </main>
     <Footer />
+    <CookieConsent />
     <WhatsAppButton />
     <script src="../scripts/site.js"></script>
   </body>

@@ -91,6 +91,7 @@ export const nav = [
   { href: '/', label: 'Home' },
   { href: '/services/', label: 'Services' },
   { href: '/work/', label: 'Work' },
+  { href: '/demos/', label: 'Demos' },
   { href: '/process/', label: 'Process' },
   { href: '/#packages', label: 'Packages' },
   { href: '/about/', label: 'About' },
