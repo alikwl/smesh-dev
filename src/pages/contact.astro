@@ -1,370 +1,94 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ContactForm from '../components/ContactForm.astro';
 import { site } from '../data/site';
-
-// Contact Page schemas for Google and voice assistants
-const contactPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "ContactPage",
-  "name": "Contact Haider Ali | Smesh.dev",
-  "description": "Get in touch with automation engineer Haider Ali for custom n8n workflows, RAG AI chatbots, WhatsApp automation, or POS systems.",
-  "url": `${site.url}/contact/`,
-  "mainEntity": {
-    "@type": "ProfessionalService",
-    "name": "Smesh.Dev",
-    "image": `${site.url}/assets/images/resources/author-haider-ali.webp`,
-    "telephone": "+923422222752",
-    "email": "ali.kwl@live.com",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Khanewal",
-      "addressRegion": "Punjab",
-      "addressCountry": "PK"
-    }
-  }
-};
-
-const faqPageSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How soon will I hear back?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "I personally review every inquiry and usually reply within 4 hours (and always within 24 hours). If your project is a good fit, we can set up a quick 15-minute intro call or WhatsApp chat to align details."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Is my information kept confidential?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes, 100%. Any operational details, client data, or business flows you describe are kept strictly confidential. I am happy to sign a mutual NDA before you share sensitive documentation."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do I need technical knowledge to submit a brief?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "None at all. Simply explain your bottlenecks in plain English (e.g., 'My team manually copy-pastes orders from WhatsApp into Excel and emails the warehouse'). I will map the logical connections and choose the technology."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What types of projects do you accept?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "I specialize in custom n8n workflows, grounded AI support bots (with pgvector), offline-first retail systems, and fast business websites/SaaS MVPs. If you need repetitive task automation, I can build it."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What are your payment terms?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "We work with fixed, transparent milestones (typically 50% upfront and 50% upon delivery and handover). All transactions are billed through BismillahTC Digital Services."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can we start with a small pilot project?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Absolutely. I actually recommend starting with a single workflow (like lead routing or a WhatsApp order flow) to verify the business value and speed of execution before scaling into full system automations."
-      }
-    }
-  ]
-};
-
-const whatsappPrefill = `${site.whatsappLink}?text=${encodeURIComponent('Hi Haider, I am checking Smesh.dev. I want to discuss an automation project.')}`;
 ---
 
-<BaseLayout 
-  title="Contact Haider Ali | Free Automation Audit & Project Consultation | Smesh.dev" 
-  description="Get in touch with automation engineer Haider Ali for custom n8n workflows, RAG AI chatbots, WhatsApp automation, or POS systems. Free audit, fast response, 100% confidential. Direct WhatsApp or form."
+<BaseLayout
+  title="Contact — Project Brief Builder"
+  description="Build a Smesh.dev project brief: service type, stage, timeline, budget, and summary. Open a prefilled email or copy the brief, then reach Haider Ali on LinkedIn or X."
+  path="/contact"
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(contactPageSchema)} />
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(faqPageSchema)} />
-
-  <!-- Hero Section -->
-  <section class="site-shell pt-20 pb-16 md:pt-28 md:pb-20 text-center">
-    <div class="max-w-4xl mx-auto space-y-6">
-      <span class="section-kicker mx-auto">
-        <i data-lucide="zap" class="w-3.5 h-3.5 mr-1 text-[color:var(--accent-strong)] animate-pulse"></i>
-        Get A Working System
-      </span>
-      <h1 class="display-title text-[color:var(--ink)] text-4xl md:text-6xl font-extrabold tracking-tight leading-[1.08] font-display">
-        Contact Haider Ali – Let’s Build Your Custom Automation System
-      </h1>
-      <p class="text-sm sm:text-base text-[color:var(--ink)] font-semibold font-sans max-w-2xl mx-auto leading-relaxed">
-        Describe your operational bottlenecks. I will personally map the automation and send a tailored proposal.
-      </p>
-      <p class="body-copy max-w-xl mx-auto text-xs sm:text-sm text-[color:var(--muted)] leading-relaxed font-light font-sans">
-        Smesh.dev is a personal automation studio run by Haider Ali. We build custom n8n workflows, grounded RAG AI support chatbots, offline-first POS systems, and high-speed web applications.
-      </p>
-      
-      <div class="flex flex-wrap justify-center gap-4 pt-4 font-sans">
-        <a href={whatsappPrefill} target="_blank" rel="noopener" class="button-primary bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-8 py-3.5 rounded-xl flex items-center gap-2 shadow-md">
-          <i data-lucide="message-circle" class="w-4 h-4"></i>
-          Start WhatsApp Chat (Preferred)
-        </a>
-        <a href="#brief-form" class="button-secondary px-8 py-3.5 rounded-xl font-bold flex items-center gap-2">
-          Submit Project Brief Below
-        </a>
-      </div>
+  <section class="page-hero">
+    <div class="shell" data-reveal>
+      <p class="kicker">Contact</p>
+      <h1>Write the brief. Keep the <em>details.</em></h1>
+      <p class="lede">This form stays in your browser. It validates the fields, generates a technical brief, and lets you open a prefilled email or copy the text.</p>
     </div>
   </section>
 
-  <!-- Trust Bar (Light Background Strip) -->
-  <div class="w-full bg-[#eae4d5] border-y border-[#e2dacb]/60 py-5 px-4 sm:px-6 md:px-8 mb-12">
-    <div class="max-w-5xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-4 md:gap-6 text-[13px] font-sans text-[color:var(--muted)] font-semibold">
-      <div class="flex items-center gap-2.5">
-        <i data-lucide="shield-check" class="w-4.5 h-4.5 shrink-0 text-[color:var(--accent-strong)]"></i>
-        <span>100% Confidential <span class="font-normal text-[color:var(--muted-soft)]">— details used only for your project</span></span>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <i data-lucide="calendar" class="w-4.5 h-4.5 shrink-0 text-[color:var(--accent-strong)]"></i>
-        <span>Free 15-Min Consultation <span class="font-normal text-[color:var(--muted-soft)]">— no commitment required</span></span>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <i data-lucide="zap" class="w-4.5 h-4.5 shrink-0 text-[color:var(--accent-strong)]"></i>
-        <span>Fast Turnaround <span class="font-normal text-[color:var(--muted-soft)]">— 10-15 day delivery standard</span></span>
-      </div>
-    </div>
-  <!-- Contact Options & Brief Form Grid -->
-  <section class="site-shell pb-16 md:pb-24">
-    <div class="grid grid-cols-1 lg:grid-cols-[1fr_1.3fr] gap-8 max-w-6xl mx-auto items-start">
-      
-      <!-- Left Column: Direct Options Stacked -->
-      <div class="space-y-6">
-        <!-- Option 1: WhatsApp -->
-        <div class="surface-card rounded-[28px] border border-emerald-250 bg-emerald-50/15 p-6 md:p-8 space-y-4 flex flex-col justify-between shadow-xs">
-          <div class="space-y-3">
-            <div class="flex items-center gap-2 text-emerald-800">
-              <span class="live-dot h-2.5 w-2.5 rounded-full bg-emerald-500 animate-ping"></span>
-              <span class="text-[10px] font-bold uppercase tracking-wider">Fastest Reply Route</span>
-            </div>
-            <h2 class="text-xl font-bold text-slate-900 font-display">Prefer direct text? Message Haider on WhatsApp.</h2>
-            <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light font-sans">
-              Skip forms entirely. Click the button below to message me directly. Describe what you need automated, what tools you use, and I will reply within a few hours.
-            </p>
+  <section class="section" style="padding-top:0;">
+    <div class="shell contact-grid">
+      <form class="form" data-brief-form novalidate data-reveal>
+        <label>Name
+          <input name="name" autocomplete="name" required />
+          <span class="error" data-error="name"></span>
+        </label>
+        <label>Email
+          <input name="email" type="email" autocomplete="email" required />
+          <span class="error" data-error="email"></span>
+        </label>
+        <label>Service type
+          <select name="service" required>
+            <option value="">Select a service</option>
+            <option>Web Apps & SaaS</option>
+            <option>AI Products & Agents</option>
+            <option>Internal Ops Consoles & Custom Tools</option>
+            <option>14-Day Production MVP Sprint</option>
+          </select>
+          <span class="error" data-error="service"></span>
+        </label>
+        <label>Project stage
+          <select name="stage" required>
+            <option value="">Select a stage</option>
+            <option>Idea / first architecture</option>
+            <option>Prototype that needs production hardening</option>
+            <option>Live product that needs a new slice</option>
+          </select>
+          <span class="error" data-error="stage"></span>
+        </label>
+        <label>Target timeline
+          <select name="timeline" required>
+            <option value="">Select a timeline</option>
+            <option>14-day sprint</option>
+            <option>3–6 weeks</option>
+            <option>6+ weeks</option>
+          </select>
+          <span class="error" data-error="timeline"></span>
+        </label>
+        <label>Budget range
+          <select name="budget" required>
+            <option value="">Select a range</option>
+            <option>Under $5k</option>
+            <option>$5k–$15k</option>
+            <option>$15k–$40k</option>
+            <option>$40k+</option>
+          </select>
+          <span class="error" data-error="budget"></span>
+        </label>
+        <label>Project summary
+          <textarea name="summary" required placeholder="Users, the job to be done, and the constraint that matters most."></textarea>
+          <span class="error" data-error="summary"></span>
+        </label>
+        <button class="btn btn-primary" type="submit">Generate project brief</button>
+        <p class="muted" data-brief-status></p>
+      </form>
+
+      <div data-reveal>
+        <div class="brief-card" data-brief-output hidden>
+          <strong>Generated brief</strong>
+          <pre data-brief-preview></pre>
+          <div class="cta-row" style="margin-top:1rem;">
+            <a class="btn btn-cream" data-brief-mail href="mailto:ali.kwl@live.com">Open prefilled email</a>
+            <button class="btn btn-primary" type="button" data-brief-copy>Copy brief</button>
           </div>
-          <div class="pt-2">
-            <a href={whatsappPrefill} target="_blank" rel="noopener" class="button-primary justify-center w-full text-xs py-3.5 px-6 font-sans font-bold flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 border-none text-white shadow-md">
-              <i data-lucide="message-circle" class="w-4 h-4 text-white"></i>
-              Start WhatsApp Discussion
-            </a>
+        </div>
+        <div class="skill-panel" style="margin-top:1rem;">
+          <h2>Direct lines</h2>
+          <p class="muted">Prefer a public channel? Reach Haider on LinkedIn or X.</p>
+          <div class="cta-row" style="margin-top:1rem;">
+            <a class="btn btn-navy" href={site.socials.linkedin}>LinkedIn</a>
+            <a class="btn btn-ghost" href={site.socials.x}>X / @Haider_Aly1</a>
           </div>
-        </div>
-
-        <!-- Option 2: General Info / Email -->
-        <div class="surface-card rounded-[28px] border border-[color:var(--line)] bg-[color:var(--surface)] p-6 md:p-8 space-y-4 flex flex-col justify-between shadow-xs">
-          <div class="space-y-3">
-            <div class="flex items-center gap-2 text-[color:var(--muted-soft)]">
-              <i data-lucide="mail" class="w-4 h-4 text-[color:var(--accent)]"></i>
-              <span class="text-[10px] font-bold uppercase tracking-wider">General Inquiries</span>
-            </div>
-            <h2 class="text-xl font-bold text-[color:var(--ink)] font-display">Direct Email Coordinates</h2>
-            <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light font-sans">
-              For formal project document sharing, RFPs, or general service inquiries, send an email brief. I usually respond within a few hours with initial thoughts.
-            </p>
-          </div>
-          <div class="pt-2 font-semibold">
-            <a href={`mailto:${site.email}`} class="button-secondary justify-center w-full text-xs py-3.5 px-6 font-sans font-bold flex items-center gap-2">
-              <i data-lucide="mail" class="w-4 h-4"></i>
-              Email {site.email}
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Right Column: Detailed Project Brief Form -->
-      <div id="brief-form" class="surface-card rounded-[32px] p-6 md:p-8 border border-[color:var(--line)] bg-[color:var(--surface)] shadow-lg space-y-6 text-left">
-        <div class="space-y-2">
-          <span class="chip bg-[color:var(--bg-soft)] border border-[color:var(--line)] text-[color:var(--muted)] text-[9px] font-bold uppercase tracking-wider font-sans">
-            Step 1 of 1
-          </span>
-          <h2 class="text-2xl font-bold text-[color:var(--ink)] font-display">Submit Your Project Brief</h2>
-          <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light font-sans">
-            The more concrete details you share about your manual workflows or bottlenecks, the sharper and more realistic my initial proposal will be.
-          </p>
-        </div>
-        <div class="border-t border-[color:var(--line)] pt-6">
-          <ContactForm isBare={true} />
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- Direct Developer Assurances -->
-  <section class="site-shell pb-16 md:pb-24">
-    <div class="space-y-4 mb-12 text-center">
-      <span class="section-kicker">Developer Assurances</span>
-      <h2 class="text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display">What Happens Next</h2>
-    </div>
-
-    <div class="grid gap-6 sm:grid-cols-2 max-w-4xl mx-auto font-sans text-left">
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-[color:var(--ink)]">What happens after I submit?</h3>
-        <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
-          I personally review your brief within 24 hours. If it fits, I reply via WhatsApp or email with a conceptual flow diagram or starting estimate.
-        </p>
-      </div>
-      
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-[color:var(--ink)]">What if I don't know the exact tools?</h3>
-        <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
-          No problem. Describe your manual tasks — I will map the nodes and recommend the best, most cost-effective stack (n8n, Supabase, etc.).
-        </p>
-      </div>
-
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-[color:var(--ink)]">Who builds my system?</h3>
-        <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
-          I do. Smesh.dev is my personal development studio. You work directly with me from start to finish — no junior developers or account managers.
-        </p>
-      </div>
-
-      <div class="space-y-2">
-        <h3 class="text-sm font-bold text-[color:var(--ink)]">How fast are projects delivered?</h3>
-        <p class="text-xs text-[color:var(--muted-soft)] leading-relaxed font-light">
-          Simple WhatsApp bot integrations take 10-15 days. Custom multi-app n8n pipelines or full SaaS MVPs typically take 3-4 weeks.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ Section (AEO Optimized - Accordion Style) -->
-  <section class="site-shell pb-16 md:pb-24">
-    <div class="max-w-4xl mx-auto">
-      <div class="space-y-4 mb-12 text-center">
-        <span class="section-kicker">FAQ</span>
-        <h2 class="text-3xl font-extrabold text-[color:var(--ink)] leading-tight font-display">Frequently Asked Questions</h2>
-        <p class="text-xs sm:text-sm text-[color:var(--muted-soft)] max-w-md mx-auto font-light">Got questions before getting started? Find quick answers below.</p>
-      </div>
-
-      <div class="border-t border-[color:var(--line)] divide-y divide-[color:var(--line)]">
-        <details class="group py-5 text-left">
-          <summary class="flex justify-between items-center font-bold text-slate-955 text-sm sm:text-base cursor-pointer list-none select-none font-sans pr-4 group-open:text-[color:var(--accent-strong)] transition-all">
-            <h3>How soon will I hear back?</h3>
-            <span class="transition group-open:rotate-180 text-[color:var(--muted-soft)]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <p class="text-xs text-[color:var(--muted)] leading-relaxed mt-4 pt-4 border-t border-[color:var(--line)] font-light font-sans">
-            I personally review every inquiry and usually reply within 4 hours (and always within 24 hours). If your project is a good fit, we can set up a quick 15-minute intro call or WhatsApp chat to align details.
-          </p>
-        </details>
-
-        <details class="group py-5 text-left">
-          <summary class="flex justify-between items-center font-bold text-slate-955 text-sm sm:text-base cursor-pointer list-none select-none font-sans pr-4 group-open:text-[color:var(--accent-strong)] transition-all">
-            <h3>Is my information kept confidential?</h3>
-            <span class="transition group-open:rotate-180 text-[color:var(--muted-soft)]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <p class="text-xs text-[color:var(--muted)] leading-relaxed mt-4 pt-4 border-t border-[color:var(--line)] font-light font-sans">
-            Yes, 100%. Any operational details, client data, or business flows you describe are kept strictly confidential. I am happy to sign a mutual NDA before you share sensitive documentation.
-          </p>
-        </details>
-
-        <details class="group py-5 text-left">
-          <summary class="flex justify-between items-center font-bold text-slate-955 text-sm sm:text-base cursor-pointer list-none select-none font-sans pr-4 group-open:text-[color:var(--accent-strong)] transition-all">
-            <h3>Do I need technical knowledge to submit a brief?</h3>
-            <span class="transition group-open:rotate-180 text-[color:var(--muted-soft)]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <p class="text-xs text-[color:var(--muted)] leading-relaxed mt-4 pt-4 border-t border-[color:var(--line)] font-light font-sans">
-            None at all. Simply explain your bottlenecks in plain English (e.g., "My team manually copy-pastes orders from WhatsApp into Excel and emails the warehouse"). I will map the logical connections and choose the technology.
-          </p>
-        </details>
-
-        <details class="group py-5 text-left">
-          <summary class="flex justify-between items-center font-bold text-slate-955 text-sm sm:text-base cursor-pointer list-none select-none font-sans pr-4 group-open:text-[color:var(--accent-strong)] transition-all">
-            <h3>What types of projects do you accept?</h3>
-            <span class="transition group-open:rotate-180 text-[color:var(--muted-soft)]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <p class="text-xs text-[color:var(--muted)] leading-relaxed mt-4 pt-4 border-t border-[color:var(--line)] font-light font-sans">
-            I specialize in custom n8n workflows, grounded AI support bots (with pgvector), offline-first retail systems, and fast business websites/SaaS MVPs. If you need repetitive task automation, I can build it.
-          </p>
-        </details>
-
-        <details class="group py-5 text-left">
-          <summary class="flex justify-between items-center font-bold text-slate-955 text-sm sm:text-base cursor-pointer list-none select-none font-sans pr-4 group-open:text-[color:var(--accent-strong)] transition-all">
-            <h3>What are your payment terms?</h3>
-            <span class="transition group-open:rotate-180 text-[color:var(--muted-soft)]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <p class="text-xs text-[color:var(--muted)] leading-relaxed mt-4 pt-4 border-t border-[color:var(--line)] font-light font-sans">
-            We work with fixed, transparent milestones (typically 50% upfront and 50% upon delivery and handover). All transactions are billed through BismillahTC Digital Services.
-          </p>
-        </details>
-
-        <details class="group py-5 text-left">
-          <summary class="flex justify-between items-center font-bold text-slate-955 text-sm sm:text-base cursor-pointer list-none select-none font-sans pr-4 group-open:text-[color:var(--accent-strong)] transition-all">
-            <h3>Can we start with a small pilot project?</h3>
-            <span class="transition group-open:rotate-180 text-[color:var(--muted-soft)]">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-            </span>
-          </summary>
-          <p class="text-xs text-[color:var(--muted)] leading-relaxed mt-4 pt-4 border-t border-[color:var(--line)] font-light font-sans">
-            Absolutely. I actually recommend starting with a single workflow (like lead routing or a WhatsApp order flow) to verify the business value and speed of execution before scaling into full system automations.
-          </p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- Final CTA Block -->
-  <section class="site-shell pb-16 md:pb-24">
-    <div class="grid gap-12 lg:grid-cols-2 items-center bg-slate-900 text-white rounded-[36px] p-8 md:p-14 shadow-xl relative overflow-hidden font-sans max-w-6xl mx-auto">
-      <div class="absolute inset-0 bg-gradient-to-tr from-teal-900/40 to-indigo-900/30 pointer-events-none"></div>
-      
-      <div class="space-y-6 relative z-10 text-left">
-        <h2 class="text-3xl md:text-5xl font-extrabold tracking-tight leading-tight">Ready to Scale Your Operations?</h2>
-        <p class="text-xs md:text-sm text-slate-300 font-light leading-relaxed max-w-md">
-          Stop losing time on manual work. Let’s build the automation system your business actually needs.
-        </p>
-        <div class="space-y-3 pt-6 border-t border-slate-800 text-xs text-slate-300 font-light">
-          <p class="flex items-center gap-2">
-            <i data-lucide="message-circle" class="w-4 h-4 text-teal-400"></i>
-            WhatsApp: <a href="https://wa.me/923422222752" class="hover:text-teal-400 transition font-semibold font-sans">+92 342 2222752</a>
-          </p>
-          <p class="flex items-center gap-2">
-            <i data-lucide="mail" class="w-4 h-4 text-teal-400"></i>
-            Email: <a href="mailto:ali.kwl@live.com" class="hover:text-teal-400 transition font-semibold font-sans">ali.kwl@live.com</a>
-          </p>
-        </div>
-      </div>
-
-      <div class="relative z-10 w-full bg-slate-950/40 backdrop-blur-xs p-8 rounded-3xl border border-slate-800/80 text-left flex flex-col justify-center items-start space-y-6 font-sans">
-        <div class="flex h-12 w-12 items-center justify-center rounded-full bg-teal-500/10 border border-teal-500/20 text-teal-400">
-          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-zap"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-        </div>
-        <div class="space-y-2">
-          <h3 class="text-xl font-bold text-white font-display">Let's Map Your Automations</h3>
-          <p class="text-xs text-slate-400 leading-relaxed font-sans max-w-sm font-light">
-            Ready to eliminate manual tasks? Fill out our brief automation inquiry form. I will analyze your manual workflows and design a custom blueprint to save you hours every month.
-          </p>
-        </div>
-        
-        <button class="trigger-audit-modal w-full button-primary bg-teal-600 hover:bg-teal-500 text-white font-semibold py-4 px-6 rounded-2xl shadow-lg hover:scale-102 active:scale-98 transition-all text-xs font-sans flex items-center justify-center gap-2 cursor-pointer border-none">
-          <span>Start Your Free Automation Audit &rarr;</span>
-        </button>
-
-        <div class="w-full flex items-center justify-between text-[10px] text-slate-500 border-t border-slate-900/60 pt-4 font-sans font-semibold">
-          <span>⚡ FREE Consultation</span>
-          <span>🔒 NDA Available</span>
-          <span>⏱️ 4-Hour Response</span>
         </div>
       </div>
     </div>

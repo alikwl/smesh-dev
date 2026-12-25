@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { showcases } from '../data/work';
+---
+
+<BaseLayout
+  title="Work — Product Showcases & Architecture Demos"
+  description="Smesh.dev product showcases and architecture demos: multi-tenant SaaS, grounded AI pipelines, PostgreSQL RLS, and 14-day launch MVPs. Representative builds, clearly labeled."
+  path="/work"
+>
+  <section class="page-hero">
+    <div class="shell" data-reveal>
+      <p class="kicker">Work</p>
+      <h1>Showcases that explain the <em>system,</em> not a slogan.</h1>
+      <p class="lede">These are representative studio builds and architecture demos. They are labeled as such. They show how Smesh.dev designs tenancy, retrieval, security, and handoff.</p>
+    </div>
+  </section>
+
+  {showcases.map((item) => (
+    <section class="shell work-block" id={item.id} data-reveal>
+      <div class="split">
+        <div>
+          <p class="kicker">{item.label}</p>
+          <h2>{item.title}</h2>
+          <p class="muted">{item.summary}</p>
+          <div class="spec-grid" style="margin-top:1.2rem;">
+            {item.specs.map((spec) => (
+              <div class="spec"><span>{spec.label}</span><strong>{spec.value}</strong></div>
+            ))}
+          </div>
+        </div>
+        <div class="video-frame">
+          <video autoplay muted loop playsinline controls preload="metadata" poster={item.poster}>
+            <source src={item.video} type="video/mp4" />
+          </video>
+        </div>
+      </div>
+      <div data-tabs style="margin-top:1.3rem;">
+        <div class="tabs" role="tablist" aria-label={`${item.title} architecture`}>
+          {item.tabs.map((tab, index) => (
+            <button class="tab tab-light" type="button" data-tab={tab.id} aria-selected={index === 0 ? 'true' : 'false'}>{tab.label}</button>
+          ))}
+        </div>
+        {item.tabs.map((tab, index) => (
+          <div class="work-panel skill-panel" data-panel={tab.id} hidden={index !== 0}>
+            <p class="muted" style="margin:0;">{tab.body}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  ))}
+</BaseLayout>

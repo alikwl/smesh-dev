@@ -1,123 +1,90 @@
-export interface Service {
-  title: string;
-  slug: string;
-  icon: string;
-  audience: string[];
-  short: string;
-  description: string;
-  cta: string;
-  banner: string;
-}
-
-export const services: Service[] = [
+export const services = [
   {
-    title: 'WhatsApp Automation',
-    slug: 'whatsapp-automation',
-    icon: 'message-square',
-    audience: ['local-pk', 'automation'],
-    short: 'Auto replies, order collection, menu catalogs, and n8n lead log reminders.',
-    description: 'Build interactive WhatsApp order and customer query flows that reply 24/7 without manual effort.',
-    cta: 'Automate My WhatsApp',
-    banner: '/assets/images/whatsapp-phone-mockup.png'
+    id: 'web-apps',
+    slug: 'web-apps-saas',
+    title: 'Web Apps & SaaS',
+    kicker: 'Product platforms',
+    summary:
+      'Multi-tenant web applications with typed APIs, authenticated workspaces, billing-ready architecture, and a repository your team can own.',
+    audience:
+      'Founders and operators who need a real product surface — customer dashboards, admin consoles, and the backend that keeps tenant data isolated.',
+    timeline: '3–8 weeks depending on roles, billing, and integrations',
+    engagement: 'Milestone build with weekly working software and a GitHub handoff',
+    stack: ['Astro', 'Next.js', 'TypeScript', 'PostgreSQL', 'Row-level security', 'CI/CD'],
+    deliverables: [
+      'Product architecture and data model',
+      'Authenticated app shell and role-aware navigation',
+      'Tenant-safe Postgres schema with RLS policies',
+      'Typed API contracts and validation',
+      'Admin and customer workflows',
+      'CI pipeline, migrations, and deployment notes',
+      'Repository, environment map, and handoff session',
+    ],
   },
   {
-    title: 'AI Support Chatbots',
-    slug: 'ai-support-chatbots',
-    icon: 'bot',
-    audience: ['international', 'ai', 'automation'],
-    short: 'RAG chatbots trained on your business docs, FAQs, and site content.',
-    description: 'Improve support capacity with custom AI chatbots grounded in your facts, featuring human handoff.',
-    cta: 'Build My Chatbot',
-    banner: '/assets/images/ai-network-illustration.png'
+    id: 'ai-products',
+    slug: 'ai-products-agents',
+    title: 'AI Products & Agents',
+    kicker: 'Grounded systems',
+    summary:
+      'AI features that retrieve from your sources, cite evidence, fail closed when unsupported, and ship behind evaluation checks rather than a demo prompt.',
+    audience:
+      'Teams adding copilots, internal knowledge products, or customer-facing assistants that must stay factual and auditable.',
+    timeline: '2–6 weeks for a production slice with evals',
+    engagement: 'Architecture first, then a grounded pipeline with measurable evals',
+    stack: ['TypeScript', 'Python', 'PostgreSQL', 'pgvector', 'Eval harnesses', 'Observability'],
+    deliverables: [
+      'Source inventory and retrieval design',
+      'Chunking, embedding, and citation flow',
+      'Evaluation set for faithfulness and refusal',
+      'Product UI with grounded answers',
+      'Guardrails, logging, and fallback paths',
+      'Cost and latency budget',
+      'Handoff of prompts, evals, and repository',
+    ],
   },
   {
-    title: 'Business Websites',
-    slug: 'business-websites',
-    icon: 'globe',
-    audience: ['local-pk', 'international', 'website'],
-    short: 'Fast Astro and Next.js websites, landing pages, and SEO-ready setups.',
-    description: 'Professional, clean, credibility-building websites that convert visitors and load instantly.',
-    cta: 'Build My Website',
-    banner: '/assets/images/website-mockup-illustration.png'
+    id: 'ops-consoles',
+    slug: 'ops-consoles-custom-tools',
+    title: 'Internal Ops Consoles & Custom Tools',
+    kicker: 'Operator software',
+    summary:
+      'Purpose-built consoles for the work your team actually does: queues, reviews, inventory, approvals, and the data trail behind each action.',
+    audience:
+      'Operators stuck between spreadsheets and generic SaaS who need a tool that matches the real workflow and permission model.',
+    timeline: '2–5 weeks for a focused console',
+    engagement: 'Workflow mapping, then a production console with role-based access',
+    stack: ['TypeScript', 'PostgreSQL', 'RLS', 'Role-based UI', 'Audit logs', 'Exports'],
+    deliverables: [
+      'Operator journey and permission matrix',
+      'Queue, detail, and action surfaces',
+      'Audit log for every state change',
+      'Search, filters, and saved views',
+      'CSV or API export where the team needs it',
+      'Admin controls and recovery paths',
+      'Training notes and repository handoff',
+    ],
   },
   {
-    title: 'Workflow & n8n Automation',
-    slug: 'workflow-automation',
-    icon: 'git-branch',
-    audience: ['international', 'automation'],
-    short: 'Connect Gmail, Stripe, Google Sheets, Supabase, and Slack seamlessly.',
-    description: 'Eliminate repetitive tasks by building custom webhooks and robust automation workflows with n8n.',
-    cta: 'Automate My Workflows',
-    banner: '/assets/images/automation-workflow-illustration.png'
+    id: 'mvp-sprints',
+    slug: 'mvp-sprints',
+    title: '14-Day Production MVP Sprints',
+    kicker: 'First release',
+    summary:
+      'A tightly scoped first product that is production-hardened enough to put in front of real users, then handed over as a complete repository.',
+    audience:
+      'Founders who need a credible launch slice in two weeks: core workflow, auth, data, and a deployable app — not a clickable mock.',
+    timeline: '14 days from locked scope to repository handoff',
+    engagement: 'Fixed sprint with daily written progress and a day-14 walkthrough',
+    stack: ['TypeScript', 'Astro or Next.js', 'PostgreSQL', 'Auth', 'CI/CD', 'GitHub'],
+    deliverables: [
+      'Day 1–2 scope lock and architecture',
+      'Core product workflow',
+      'Auth, data model, and essential integrations',
+      'QA pass, error states, and empty states',
+      'Production deploy path',
+      'README, env map, and architecture notes',
+      'Full repository ownership transfer',
+    ],
   },
-  {
-    title: 'Appointment Booking Systems',
-    slug: 'appointment-booking',
-    icon: 'calendar',
-    audience: ['local-pk', 'automation'],
-    short: 'Self-service online booking with calendar sync and SMS/WhatsApp alerts.',
-    description: 'Let clients book slots online. Automatically update Google Calendar and trigger confirmation alerts.',
-    cta: 'Setup My Booking System',
-    banner: '/assets/images/calendar-booking-mockup.png'
-  },
-  {
-    title: 'SaaS & MVP Development',
-    slug: 'saas-mvp-development',
-    icon: 'layers',
-    audience: ['international', 'saas'],
-    short: 'Build your web application prototype with auth, databases, and billing.',
-    description: 'Fast-track your SaaS launch with a functional MVP using Supabase, Next.js or static frontends.',
-    cta: 'Launch My MVP',
-    banner: '/assets/images/saas-dashboard-illustration.png'
-  },
-  {
-    title: 'Dashboards & Internal Tools',
-    slug: 'dashboards-internal-tools',
-    icon: 'layout',
-    audience: ['local-pk', 'international', 'dashboards'],
-    short: 'Custom database views, analytics charts, and operational controls.',
-    description: 'Centralize your business ops with clean, fast internal dashboards connecting all your tool data.',
-    cta: 'Build My Dashboard',
-    banner: '/assets/images/saas-dashboard-illustration.png'
-  },
-  {
-    title: 'POS & Inventory Systems',
-    slug: 'pos-inventory-systems',
-    icon: 'shopping-bag',
-    audience: ['local-pk', 'dashboards'],
-    short: 'Stock tracking, barcode/IMEI logic, customer ledgers, and profit reports.',
-    description: 'Run your shop smoothly with custom web-based POS and stock tracking systems made for Pakistan\'s market.',
-    cta: 'Setup My POS System',
-    banner: '/assets/images/saas-dashboard-illustration.png'
-  },
-  {
-    title: 'Social Media & Lead Automation',
-    slug: 'social-media-lead-automation',
-    icon: 'megaphone',
-    audience: ['local-pk', 'automation'],
-    short: 'Automated response to DMs, lead sync to CRM, and custom landing pages.',
-    description: 'Capture social media leads instantly and follow up automatically without leaving them waiting.',
-    cta: 'Automate My Lead Gen',
-    banner: '/assets/images/social-media-illustration.png'
-  },
-  {
-    title: 'SEO, AIO & GEO Setup',
-    slug: 'seo-aio-geo-content',
-    icon: 'search',
-    audience: ['local-pk', 'international', 'website'],
-    short: 'Make your site search-friendly for humans and AI engines (ChatGPT/Gemini).',
-    description: 'Future-proof your business by optimizing copy, answers, schema, and page speed for generative search engines.',
-    cta: 'Optimize My Site',
-    banner: '/assets/images/website-mockup-illustration.png'
-  },
-  {
-    title: 'Chrome Extensions',
-    slug: 'chrome-extensions',
-    icon: 'chrome',
-    audience: ['international', 'automation'],
-    short: 'Custom browser tools to automate data scraping, CRM updates, and clicks.',
-    description: 'Automate browser workflows, extract structured tables, or build tools directly integrated into your daily workspace.',
-    cta: 'Build My Extension',
-    banner: '/assets/images/chrome-extension-illustration.png'
-  }
-];
+] as const;

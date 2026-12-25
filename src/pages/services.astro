@@ -1,0 +1,72 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { services } from '../data/services';
+
+const serviceSchema = services.map((service) => ({
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: service.title,
+  description: service.summary,
+  provider: { '@type': 'Organization', name: 'Smesh.dev', url: 'https://smesh.dev' },
+  areaServed: 'Worldwide',
+  url: `https://smesh.dev/services#${service.slug}`,
+}));
+---
+
+<BaseLayout
+  title="Services — Web Apps, AI Products, Custom Tools, MVPs"
+  description="Detailed Smesh.dev services: web apps and SaaS, AI products and agents, internal ops consoles, and 14-day production MVP sprints, with deliverables, stack, and engagement model."
+  path="/services"
+  schema={serviceSchema}
+>
+  <section class="page-hero">
+    <div class="shell" data-reveal>
+      <p class="kicker">Services</p>
+      <h1>What gets built, and what you <em>receive.</em></h1>
+      <p class="lede">Each service lists the audience, technical deliverables, architecture, timeline, stack, and engagement model. No vague retainers. No hidden ownership terms.</p>
+    </div>
+  </section>
+
+  {services.map((service, index) => (
+    <section class="shell service-block" id={service.slug} data-reveal>
+      <div>
+        <p class="kicker">{service.kicker}</p>
+        <h2>{service.title}</h2>
+        <p class="lede">{service.summary}</p>
+        <table class="meta-table">
+          <tbody>
+            <tr><th>Who it is for</th><td>{service.audience}</td></tr>
+            <tr><th>Typical timeline</th><td>{service.timeline}</td></tr>
+            <tr><th>Engagement model</th><td>{service.engagement}</td></tr>
+            <tr><th>Stack used</th><td>{service.stack.join(' · ')}</td></tr>
+          </tbody>
+        </table>
+        <h3 style="margin-top:1.4rem;">Exact technical deliverables</h3>
+        <ul class="deliverable-list">
+          {service.deliverables.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="margin-top:1.3rem;"><a class="btn btn-primary" href="/contact">Start a Project Brief</a></p>
+      </div>
+      <div>
+        <div class="diagram-card">
+          <img
+            src={['/images/arch-saas.webp', '/images/mascot-console.webp', '/images/og-art.webp', '/images/mascot-stand.webp'][index]}
+            alt={`${service.title} architecture visual`}
+            width="960"
+            height="640"
+          />
+        </div>
+        <div class="mac" style="margin-top:1rem;">
+          <div class="mac-bar">
+            <span class="dot dot-c"></span><span class="dot dot-s"></span><span class="dot dot-m"></span>
+            <span>architecture/{service.slug}</span>
+          </div>
+          <div class="mac-body">
+            <p class="telemetry" style="margin:0;color:#9CA3AF;font-size:0.82rem;">client → typed API → Postgres → GitHub handoff</p>
+            <p style="margin:0.7rem 0 0;">The diagram is the contract: every service ends with a repository, an environment map, and a walkthrough.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  ))}
+</BaseLayout>

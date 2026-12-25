@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Process — How Smesh.dev Works"
+  description="The Smesh.dev client journey from kickoff to 100% code ownership: communication cadence, engineering standards, security checklist, and post-launch support."
+  path="/process"
+>
+  <section class="page-hero">
+    <div class="shell" data-reveal>
+      <p class="kicker">Process</p>
+      <h1>From kickoff to a repository you <em>own.</em></h1>
+      <p class="lede">The engagement is designed so you always know what is being built, what is blocked, and what will be handed over.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:1rem;">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <h2>Client journey</h2>
+      </div>
+      <div class="timeline timeline-grid">
+        <article class="phase-panel" data-reveal>
+          <p class="kicker">01</p>
+          <h3>Brief & fit</h3>
+          <p class="muted">You send the product, users, timeline, and constraints. Haider replies with questions or a scoped next step.</p>
+        </article>
+        <article class="phase-panel" data-reveal>
+          <p class="kicker">02</p>
+          <h3>Architecture</h3>
+          <p class="muted">Data model, tenancy, integrations, and non-goals are written down before feature work expands.</p>
+        </article>
+        <article class="phase-panel" data-reveal>
+          <p class="kicker">03</p>
+          <h3>Build in the open repo</h3>
+          <p class="muted">Working software lands in GitHub. You can inspect commits, not just screenshots.</p>
+        </article>
+        <article class="phase-panel" data-reveal>
+          <p class="kicker">04</p>
+          <h3>Handoff</h3>
+          <p class="muted">Repository, environment map, and walkthrough. Ownership transfers with the code.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="shell split">
+      <div data-reveal>
+        <p class="kicker">Cadence</p>
+        <h2>Communication without a <em>middle layer.</em></h2>
+        <ul class="plain-list">
+          <li>Direct access to Haider for product and engineering decisions</li>
+          <li>Written progress on a predictable cadence</li>
+          <li>A shared repository from the first working slice</li>
+          <li>Decision notes when scope or architecture changes</li>
+        </ul>
+      </div>
+      <div class="video-frame" data-reveal>
+        <video autoplay muted loop playsinline controls preload="metadata" poster="/media/ai-pipeline-poster.webp">
+          <source src="/media/ai-pipeline.mp4" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="shell split">
+      <div data-reveal>
+        <h2>Code quality standards</h2>
+        <ul class="plain-list">
+          <li>Typed contracts at API and form boundaries</li>
+          <li>Readable modules over clever shortcuts</li>
+          <li>Migrations committed with the schema change</li>
+          <li>Empty, loading, and error states treated as product work</li>
+          <li>README and env map included in the handoff</li>
+        </ul>
+      </div>
+      <div data-reveal>
+        <h2>Security checklist</h2>
+        <ul class="plain-list">
+          <li>Authenticated routes and role checks</li>
+          <li>Tenant isolation in Postgres RLS</li>
+          <li>Secrets kept out of the client bundle</li>
+          <li>Least-privilege access for operators</li>
+          <li>Audit trail on sensitive writes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <div class="shell" data-reveal>
+      <h2>Post-launch support</h2>
+      <p class="muted">Every engagement includes a handoff walkthrough. Optional support covers fixes, observability, and the next product slice. Support never takes ownership of the repository away from you.</p>
+      <p style="margin-top:1.2rem;"><a class="btn btn-primary" href="/contact">Start a Project Brief</a></p>
+    </div>
+  </section>
+</BaseLayout>
