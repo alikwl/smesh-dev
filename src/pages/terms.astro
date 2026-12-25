@@ -1,21 +1,78 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalLayout from '../components/LegalLayout.astro';
 ---
 
-<BaseLayout title="Terms" description="Terms for Smesh.dev." path="/terms">
-  <section class="section legal-page">
-    <div class="shell legal-shell">
-      <p class="kicker">Legal</p>
-      <h1>Terms</h1>
-      <p class="lede">Last updated 26 Dec 2026. This page describes how smesh.dev works today.</p>
-      
-      <h2>Using this site</h2>
-      <p>smesh.dev describes the independent software and AI studio of Haider Ali. Package prices shown as “starting from” are starting points, not a quote. A project is scoped on a call or from a written brief.</p>
-      <h2>Samples</h2>
-      <p>Videos and interactive demos marked “Concept sample” or “Simulated demo” are studio samples. They are not client results, and simulated demos do not send visitor data.</p>
-      <h2>Ownership</h2>
-      <p>Client work ends with 100% code ownership, as agreed in the project scope.</p>
+<LegalLayout
+  title="Terms of Service"
+  description="Terms for using smesh.dev and working with the Smesh.dev independent software and AI studio. Draft prepared for review."
+  path="/terms/"
+  heading="Terms of"
+  emphasis="Service."
+  lede="The ground rules for using this website and for project work with Smesh.dev, an independent software and AI studio."
+>
+  <h2>1. Who these terms cover</h2>
+  <p>
+    These terms apply to smesh.dev and to services provided by <strong>Smesh.dev</strong>, operated by Haider Ali / BismillahTC Digital Services,
+    Khanewal, Pakistan. By using the site or engaging the studio, you agree to these terms.
+  </p>
 
-    </div>
-  </section>
-</BaseLayout>
+  <h2>2. Using this website</h2>
+  <ul>
+    <li>You may browse the site, read the resources, and try the demos for lawful purposes.</li>
+    <li>Do not try to disrupt the site, submit spam through the project brief form, or misuse the contact channels.</li>
+    <li>Package prices shown as "starting from" are starting points, not a quote. A project is scoped on a call or from a written brief.</li>
+  </ul>
+
+  <h2>3. Fixed-scope and milestone work</h2>
+  <p>
+    Project work is agreed in a written scope that sets out the deliverables, timeline, price, and payment milestones.
+    Larger builds are delivered in milestone builds that you can review in a shared repository. Work outside the agreed scope
+    is quoted separately before it starts. If the written scope or proposal differs from this page, the written scope applies to that project.
+  </p>
+
+  <h2>4. Ownership</h2>
+  <p>
+    Every engagement ends with <strong>100% code ownership</strong>. Once the project is paid in full, the repository, source files,
+    environment map, and handoff notes for the agreed deliverables transfer to you. Until full payment, the studio keeps ownership of
+    work in progress. The studio keeps its own pre-existing tools, templates, and general know-how, and may show its own concept samples.
+  </p>
+
+  <h2>5. Client-supplied assets</h2>
+  <p>
+    If you provide logos, photos, video, text, product data, music, or account access, you confirm that you have the right to use them
+    and to let the studio use them for your project. You are responsible for the accuracy of information you supply, such as prices,
+    claims, and contact details shown in your product.
+  </p>
+
+  <h2>6. Third-party services and APIs</h2>
+  <p>
+    Projects may use third-party services such as hosting, domains, AI model APIs, messaging platforms, or payment providers.
+    Those services are governed by their own terms and pricing, can change or stop working, and any fees they charge are paid by the
+    client unless the scope says otherwise. The studio is not responsible for outages or policy changes made by those providers.
+  </p>
+
+  <h2>7. AI-assisted work</h2>
+  <p>
+    Some code, copy, visuals, and videos may be produced with AI tools and then reviewed by Haider. How AI is used, and what you own,
+    is explained in <a href="/ai-usage-rights/">Content &amp; AI Usage Rights</a>.
+  </p>
+
+  <h2>8. Samples and demos</h2>
+  <p>
+    Videos and interactive demos marked "Concept sample" or "Simulated demo" are studio samples built with fictional brands.
+    They are not client results, and simulated demos run only in your browser.
+  </p>
+
+  <h2>9. Cancellation and refunds</h2>
+  <p>Cancellation, deposits, and refunds are covered in the <a href="/refund-policy/">Refund &amp; Cancellation Policy</a>.</p>
+
+  <h2>10. Limitation of liability</h2>
+  <p>
+    The studio delivers work with reasonable skill and care, but does not guarantee specific business results such as sales, rankings, or leads.
+    To the extent the law allows, the studio's total liability for a project is limited to the fees you paid for that project, and the studio
+    is not liable for indirect or consequential losses, including lost profits or data caused by third-party services.
+  </p>
+
+  <h2>11. Contact</h2>
+  <p>Questions about these terms can be sent to <a href="mailto:ali.kwl@live.com">ali.kwl@live.com</a>.</p>
+</LegalLayout>

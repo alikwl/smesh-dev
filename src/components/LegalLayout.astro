@@ -1,0 +1,74 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import '../styles/phase6.css';
+import { contact } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  heading: string;
+  emphasis?: string;
+  lede: string;
+}
+
+const { title, description, path, heading, emphasis, lede } = Astro.props;
+
+export const legalPages = [
+  { href: '/privacy/', label: 'Privacy Policy', short: 'Privacy' },
+  { href: '/terms/', label: 'Terms of Service', short: 'Terms' },
+  { href: '/cookies/', label: 'Cookie Policy', short: 'Cookies' },
+  { href: '/refund-policy/', label: 'Refund & Cancellation', short: 'Refunds' },
+  { href: '/ai-usage-rights/', label: 'Content & AI Usage Rights', short: 'AI usage rights' },
+  { href: '/disclaimer/', label: 'Disclaimer', short: 'Disclaimer' },
+];
+
+const current = path.endsWith('/') ? path : path + '/';
+---
+
+<BaseLayout title={title} description={description} path={path}>
+  <section class="legal-hero">
+    <div class="shell legal-hero-inner">
+      <p class="kicker">Legal &amp; trust</p>
+      <h1>{heading}{emphasis && <> <em>{emphasis}</em></>}</h1>
+      <p class="lede">{lede}</p>
+    </div>
+  </section>
+
+  <div class="shell legal-layout">
+    <nav class="legal-nav" aria-label="Legal and trust pages">
+      <p class="legal-nav-title">On this site</p>
+      <ul>
+        {legalPages.map((page) => (
+          <li>
+            <a href={page.href} aria-current={page.href === current ? 'page' : undefined}>
+              <span class="legal-nav-long">{page.label}</span>
+              <span class="legal-nav-short">{page.short}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <article class="legal-body">
+      <aside class="legal-draft" role="note" aria-label="Draft notice">
+        <p class="legal-draft-flag">Draft for review</p>
+        <p>Draft prepared for review — have a qualified legal professional review before relying on this as formal legal advice.</p>
+        <p class="legal-updated">Last updated: December 26, 2026</p>
+      </aside>
+
+      <slot />
+
+      <section class="legal-contact" aria-labelledby="legal-contact-title">
+        <p class="kicker">Questions</p>
+        <h2 id="legal-contact-title">Talk to the studio <em>directly.</em></h2>
+        <p>
+          Smesh.dev is operated by Haider Ali / BismillahTC Digital Services, Khanewal, Pakistan.
+          Write to <a href={`mailto:${contact.email}`}>{contact.email}</a> or message
+          <a href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsappDisplay}</a>.
+          You can also <a href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">book a free 30-minute scoping call</a>.
+        </p>
+      </section>
+    </article>
+  </div>
+</BaseLayout>

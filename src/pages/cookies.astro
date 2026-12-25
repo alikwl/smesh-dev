@@ -1,21 +1,93 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalLayout from '../components/LegalLayout.astro';
 ---
 
-<BaseLayout title="Cookie Policy" description="Cookie Policy for Smesh.dev." path="/cookies">
-  <section class="section legal-page">
-    <div class="shell legal-shell">
-      <p class="kicker">Legal</p>
-      <h1>Cookie Policy</h1>
-      <p class="lede">Last updated 26 Dec 2026. This page describes how smesh.dev works today.</p>
-      
-      <h2>Essential storage</h2>
-      <p>The site stores your cookie choice in local storage under <code>smesh_cookie_consent</code>. That choice is essential so the banner does not keep asking.</p>
-      <h2>Optional analytics</h2>
-      <p>Optional analytics are off unless you turn them on in Cookie Settings. No analytics script is loaded by default.</p>
-      <h2>Changing your choice</h2>
-      <p>Use Cookie Settings in the footer to reopen the banner and change optional analytics.</p>
+<LegalLayout
+  title="Cookie Policy"
+  description="How smesh.dev uses browser storage for your cookie choice, and why optional analytics stay off by default. Draft prepared for review."
+  path="/cookies/"
+  heading="Cookie"
+  emphasis="Policy."
+  lede="smesh.dev keeps one small preference in your browser. Here is exactly what it stores and how to change it."
+>
+  <h2>1. What the site stores</h2>
+  <p>
+    smesh.dev does not set its own cookies and does not use advertising or tracking cookies.
+    The cookie notice saves your choice in your browser's <code>localStorage</code> under the key
+    <code>smesh_cookie_consent</code>. The saved value records whether essential storage is on, whether optional analytics
+    is on, which button you chose, and when you chose it.
+  </p>
 
-    </div>
-  </section>
-</BaseLayout>
+  <div class="legal-table-wrap">
+    <table class="legal-table">
+      <thead>
+        <tr><th scope="col">Name</th><th scope="col">Where</th><th scope="col">Purpose</th><th scope="col">Type</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>smesh_cookie_consent</code></td>
+          <td>Browser <code>localStorage</code></td>
+          <td>Remembers your cookie-notice choice so it does not keep asking</td>
+          <td>Essential</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>2. Essential storage</h2>
+  <p>
+    Remembering your choice is essential for the notice to work as you asked. It stays in your browser until you clear site data
+    for smesh.dev. It is not sent to the studio.
+  </p>
+
+  <h2>3. Optional analytics</h2>
+  <p>
+    Optional analytics are <strong>off by default</strong>. The notice lets you turn the analytics preference on, and that preference
+    is saved with your choice. No analytics script is installed on the site today, so turning it on does not currently load any tracker.
+    If analytics are added later, they will only load after you have turned this preference on.
+  </p>
+
+  <h2>4. Your choices in the notice</h2>
+  <ul>
+    <li><strong>I understand</strong> saves your choice with optional analytics off.</li>
+    <li><strong>Decline</strong> saves your choice with optional analytics off.</li>
+    <li><strong>Cookie settings →</strong> opens the switches, and <strong>Save settings</strong> saves what you picked.</li>
+    <li>Closing the notice with × without choosing does not count as consent, and the notice may appear again on a later visit.</li>
+  </ul>
+
+  <h2>5. Change your choice</h2>
+  <p>Open the cookie notice with its settings expanded, then save what you prefer. You can also use Cookie Settings in the footer of any page.</p>
+  <div class="legal-cookie-control">
+    <button type="button" class="btn btn-navy" data-cookie-open>Open cookie settings</button>
+    <p class="legal-cookie-status" data-cookie-status role="status" aria-live="polite">Checking your saved choice…</p>
+  </div>
+
+  <h2>6. Other services</h2>
+  <p>
+    Pages load fonts from Google Fonts, and the site links to services such as WhatsApp and Calendly. Those providers may use their own
+    cookies or storage when your browser contacts them or when you visit them. See the <a href="/privacy/">Privacy Policy</a> for details.
+  </p>
+
+  <script>
+    const status = document.querySelector('[data-cookie-status]');
+    function describe() {
+      if (!(status instanceof HTMLElement)) return;
+      let saved: { analytics?: boolean } | null = null;
+      try {
+        const raw = localStorage.getItem('smesh_cookie_consent');
+        saved = raw ? JSON.parse(raw) : null;
+      } catch {
+        saved = null;
+      }
+      if (!saved) {
+        status.textContent = 'Current choice: none saved yet. Optional analytics are off.';
+      } else {
+        status.textContent = saved.analytics
+          ? 'Current choice: optional analytics preference on. No analytics script is installed today.'
+          : 'Current choice: saved with optional analytics off.';
+      }
+    }
+    describe();
+    window.addEventListener('smesh:cookie-consent', describe);
+  </script>
+</LegalLayout>

@@ -1,21 +1,93 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
+import LegalLayout from '../components/LegalLayout.astro';
 ---
 
-<BaseLayout title="Privacy Policy" description="Privacy Policy for Smesh.dev." path="/privacy">
-  <section class="section legal-page">
-    <div class="shell legal-shell">
-      <p class="kicker">Legal</p>
-      <h1>Privacy Policy</h1>
-      <p class="lede">Last updated 26 Dec 2026. This page describes how smesh.dev works today.</p>
-      
-      <h2>What we collect</h2>
-      <p>If you send a project brief, we receive the name, email, optional phone number, project type, budget range, and brief you submit. The lead intake stores that submission and is intended to notify Haider Ali at the studio inbox.</p>
-      <h2>How it is used</h2>
-      <p>Briefs are used only to reply about your project. We do not sell personal information.</p>
-      <h2>Contact</h2>
-      <p>Questions about a brief can be sent to <a href="mailto:ali.kwl@live.com">ali.kwl@live.com</a>.</p>
+<LegalLayout
+  title="Privacy Policy"
+  description="How Smesh.dev handles project briefs, cookie preferences, and third-party links. Draft prepared for review."
+  path="/privacy/"
+  heading="Privacy"
+  emphasis="Policy."
+  lede="What smesh.dev collects, where it goes, and how to ask for it to be deleted. This page describes how the site works today."
+>
+  <h2>1. Who is responsible</h2>
+  <p>
+    smesh.dev is operated by <strong>Smesh.dev</strong> (Haider Ali / BismillahTC Digital Services), based in Khanewal, Pakistan.
+    For any privacy question or request, contact <a href="mailto:ali.kwl@live.com">ali.kwl@live.com</a>.
+  </p>
 
-    </div>
-  </section>
-</BaseLayout>
+  <h2>2. What we collect when you send a project brief</h2>
+  <p>The project brief form on the <a href="/contact/">contact page</a> asks for:</p>
+  <ul>
+    <li>Your name and email address (required)</li>
+    <li>Your WhatsApp or phone number (optional)</li>
+    <li>The project type and budget range you choose</li>
+    <li>The brief you write</li>
+  </ul>
+  <p>
+    The form also includes a hidden spam-check field and the time the form was opened. These are used only to reject automated spam.
+  </p>
+
+  <h2>3. Where a brief goes</h2>
+  <p>
+    When you submit the form, your browser sends it to the Smesh.dev lead intake service, a Cloudflare Worker
+    (<code>leads.smesh.dev</code>). The Worker:
+  </p>
+  <ul>
+    <li>Stores the brief in Cloudflare KV storage, together with a confirmation ID, the time received, and the IP address the request came from.</li>
+    <li>Uses the IP address for a short spam rate limit (at most 5 submissions per 10 minutes). The rate-limit entry expires after 10 minutes; the IP address saved with the brief itself stays with that brief.</li>
+    <li>Emails the brief to the studio inbox so Haider can read it and reply. The notification is sent from <code>leads@smesh.dev</code> through Cloudflare Email Service.</li>
+  </ul>
+  <p>
+    If the form cannot reach the service, the page offers to send the same brief on WhatsApp or by email instead. Nothing is stored on the site in that case unless you choose to send it.
+  </p>
+
+  <h2>4. How we use it</h2>
+  <p>
+    Briefs are used only to reply about your project, scope the work, and follow up on that enquiry.
+    We do not sell personal information, and we do not add brief contacts to a marketing list.
+  </p>
+
+  <h2>5. Cookies and browser storage</h2>
+  <p>
+    The site does not set tracking cookies. It stores your cookie-notice choice in your browser's <code>localStorage</code>
+    under the key <code>smesh_cookie_consent</code>, so the notice does not keep reappearing. Optional analytics stay off
+    unless you turn them on, and no analytics script is loaded on the site today. Details are in the
+    <a href="/cookies/">Cookie Policy</a>.
+  </p>
+
+  <h2>6. Fonts and hosting</h2>
+  <ul>
+    <li><strong>Google Fonts.</strong> Pages load the Playfair Display, Plus Jakarta Sans, and JetBrains Mono fonts from Google Fonts, so your browser connects to Google's font servers, which receive your IP address and browser details.</li>
+    <li><strong>Hosting.</strong> smesh.dev is a static website served by GitHub Pages, with DNS managed through Cloudflare. Like most hosts, these providers may process technical request data such as IP address and browser type to deliver and protect the site.</li>
+  </ul>
+
+  <h2>7. Links to other services</h2>
+  <p>
+    The site links out to WhatsApp, Calendly (for the free 30-minute scoping call), GitHub, LinkedIn, X, Instagram, Threads, and Pinterest.
+    These services are not embedded in the pages. If you follow a link, that service's own privacy policy applies to what you do there.
+    Messages you send on WhatsApp or bookings you make on Calendly are handled under those providers' terms as well as this policy.
+  </p>
+
+  <h2>8. Retention</h2>
+  <p>
+    Briefs stay in Cloudflare KV and in the studio inbox for as long as needed to respond to the enquiry and manage any project that follows,
+    unless you ask for earlier deletion. Your cookie choice stays in your browser until you clear site data.
+  </p>
+
+  <h2>9. Your choices and deletion requests</h2>
+  <p>
+    You can ask to see, correct, or delete the brief you sent. Email <a href="mailto:ali.kwl@live.com">ali.kwl@live.com</a>
+    from the address you used, or include the confirmation ID shown after you submitted. We will confirm once the request is handled.
+    To remove your saved cookie choice, clear site data for smesh.dev in your browser.
+  </p>
+
+  <h2>10. Security</h2>
+  <p>
+    Briefs travel over HTTPS. The lead list can only be read with an admin key held by the studio, and no secret keys are placed in the website code.
+    No online service can promise perfect security, but access is limited to what is needed to reply to you.
+  </p>
+
+  <h2>11. Changes</h2>
+  <p>If the way the site handles data changes, this page will be updated and the date above will change.</p>
+</LegalLayout>
