@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Noor &amp; Wick — handmade soy candles</title><style>
+:root{--cream:#F3E7DC;--navy:#0B1220;--crimson:#D91E2A}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--cream);color:var(--navy)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+.logo{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding:48px 0 64px}
+h1{font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px}
+h1 em{font-family:Georgia,serif;font-style:italic;color:var(--crimson)}
+.lede{font-size:19px;line-height:1.6;max-width:34ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:12px;background:var(--crimson);color:#fff;font-weight:700;text-decoration:none}
+.jar{aspect-ratio:4/5;border-radius:24px;background:var(--navy);position:relative;overflow:hidden}
+.jar::before{content:"";position:absolute;left:26%;right:26%;top:30%;bottom:14%;border-radius:14px 14px 22px 22px;background:linear-gradient(#F8EFE6,#EAD9CB)}
+.jar::after{content:"";position:absolute;left:49%;width:3px;top:20%;height:12%;background:#3a2a1a}
+.flame{position:absolute;left:calc(50% - 7px);top:14%;width:14px;height:22px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#F2B33D}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:64px}
+.card{background:#FFFAF5;border:1px solid rgba(11,18,32,.1);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.card h2{margin:0;font-size:24px}.price{font-weight:800;font-size:20px}
+.card .btn{background:var(--navy);margin-top:auto}
+.note{background:var(--navy);color:var(--cream);padding:40px 0}
+footer{padding:26px 0;font-size:14px}
+@media (max-width:720px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.jar{aspect-ratio:16/10}}
+</style></head><body>
+<div class="wrap"><header><span class="logo">Noor &amp; Wick</span><a class="btn" href="https://wa.me/920000000000?text=Hi%2C%20I%20want%20to%20order%20a%20candle">Order on WhatsApp</a></header>
+<section class="hero"><div><h1>Handmade soy candles, <em>poured in small batches.</em></h1><p class="lede">Three scents. Order directly on WhatsApp. Delivery across Pakistan in 3–5 days.</p><a class="btn" href="#candles">See the candles</a></div><div class="jar" role="img" aria-label="Illustration of a candle"><span class="flame"></span></div></section>
+<section class="grid" id="candles">
+<article class="card"><h2>Oudh</h2><p>Deep, warm wood.</p><span class="price">Rs 1,800</span><a class="btn" href="https://wa.me/920000000000?text=Hi%2C%20I%20want%20to%20order%20the%20Oudh%20candle">Order Oudh on WhatsApp</a></article>
+<article class="card"><h2>Rose</h2><p>Soft floral, evening scent.</p><span class="price">Rs 1,500</span><a class="btn" href="https://wa.me/920000000000?text=Hi%2C%20I%20want%20to%20order%20the%20Rose%20candle">Order Rose on WhatsApp</a></article>
+<article class="card"><h2>Coffee</h2><p>Roasted and cosy.</p><span class="price">Rs 1,600</span><a class="btn" href="https://wa.me/920000000000?text=Hi%2C%20I%20want%20to%20order%20the%20Coffee%20candle">Order Coffee on WhatsApp</a></article>
+</section></div>
+<div class="note"><div class="wrap"><strong>How ordering works</strong><p>Tap an order button, confirm your address on WhatsApp, and pay on delivery. No payment gateway needed.</p></div></div>
+<footer><div class="wrap">Concept sample · fictional shop · WhatsApp number is a placeholder</div></footer>
+</body></html>
