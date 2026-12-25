@@ -1,0 +1,18 @@
+---
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<div class="mac">
+  <div class="mac-bar">
+    <span class="dot dot-c"></span>
+    <span class="dot dot-s"></span>
+    <span class="dot dot-m"></span>
+    <span>{title}</span>
+  </div>
+  <div class="mac-body">
+    <slot />
+  </div>
+</div>

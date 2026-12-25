@@ -1,213 +1,33 @@
 ---
-import ContactForm from './ContactForm.astro';
+import { nav, site } from '../data/site';
 
-const currentPath = Astro.url.pathname;
-const isActive = (url: string) => {
-  if (url === '/') return currentPath === '/' || currentPath === '/index.html';
-  return currentPath.startsWith(url);
-};
-
-const menuItems = [
-  { name: 'Home', url: '/' },
-  { name: 'Services', url: '/services/' },
-  { name: 'Portfolio', url: '/portfolio/' },
-  { name: 'Resources', url: '/resources/' },
-  { name: 'About', url: '/about/' },
-  { name: 'Blog', url: '/blog/' },
-  { name: 'Contact', url: '/contact/' },
-];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
-<header id="site-navigation" class="sticky top-0 z-50 border-b border-[var(--line)] bg-white/80 backdrop-blur-md transition-all duration-300">
-  <div class="site-shell">
-    <div class="flex min-h-[64px] items-center justify-between gap-4">
-      <!-- Logo -->
-      <a href="/" class="flex items-center gap-2.5">
-        <img loading="eager" src="/assets/logo.webp" alt="Smesh.Dev logo" class="h-8 w-8 object-contain" width="32" height="32" />
-        <div>
-          <div class="font-display text-[1.1rem] font-bold leading-none text-[color:var(--ink)]">Smesh.Dev</div>
-          <div class="mt-0.5 text-[9px] uppercase tracking-[0.2em] text-[color:var(--accent-strong)] font-semibold font-sans">Automation Studio</div>
-        </div>
-      </a>
-
-      <!-- Desktop Nav Link list -->
-      <nav class="hidden items-center gap-1.5 lg:flex font-sans">
-        {menuItems.map((item) => (
-          <a
-            href={item.url}
-            class:list={[
-              'relative rounded-xl px-3 py-1.5 text-[11px] xl:px-4 xl:py-2 xl:text-xs tracking-wide transition-all duration-200',
-              isActive(item.url)
-                ? 'text-[var(--accent-strong)] font-semibold'
-                : 'text-[var(--muted)] hover:bg-[color:var(--accent-soft)] hover:text-[color:var(--accent-strong)]',
-            ]}
-          >
-            {item.name}
-            {isActive(item.url) && (
-              <span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/3 h-[2px] bg-[var(--accent-strong)] rounded-full"></span>
-            )}
-          </a>
-        ))}
-      </nav>
-
-      <!-- CTA Section -->
-      <div class="hidden items-center gap-3 lg:flex font-sans">
-        <button id="nav-audit-btn" class="trigger-audit-modal button-primary bg-[var(--accent-strong)] hover:bg-black text-white hover:scale-[1.02] active:scale-[0.98] transition-all duration-150 rounded-xl px-5 py-2.5 text-xs font-medium cursor-pointer">
-          Get a Free Audit
-          <i data-lucide="sparkles" class="h-3.5 w-3.5 ml-1"></i>
-        </button>
-      </div>
-
-      <!-- Mobile Hamburger Button -->
-      <button id="mobile-nav-btn" type="button" class="inline-flex h-10 w-10 items-center justify-center rounded-[18px] border border-[color:var(--line)] bg-[color:var(--surface)] text-[color:var(--ink)] active:scale-90 transition-transform duration-150 lg:hidden focus:outline-none" aria-controls="mobile-nav-menu" aria-expanded="false" aria-label="Open main menu">
-        <span class="sr-only">Open main menu</span>
-        <span id="nav-menu-icon" class="flex h-5 w-5 flex-col items-center justify-center gap-[3.5px]">
-          <span class="block h-[1.8px] w-5 rounded-full bg-current"></span>
-          <span class="block h-[1.8px] w-5 rounded-full bg-current"></span>
-          <span class="block h-[1.8px] w-5 rounded-full bg-current"></span>
-        </span>
-        <span id="nav-close-icon" class="hidden relative h-5 w-5">
-          <span class="absolute left-1/2 top-1/2 block h-[1.8px] w-5 -translate-x-1/2 -translate-y-1/2 rotate-45 rounded-full bg-current"></span>
-          <span class="absolute left-1/2 top-1/2 block h-[1.8px] w-5 -translate-x-1/2 -translate-y-1/2 -rotate-45 rounded-full bg-current"></span>
-        </span>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile Nav Overlay Menu -->
-  <div id="mobile-nav-menu" class="max-h-0 opacity-0 overflow-hidden border-t border-[color:var(--line)] bg-[color:var(--bg-soft)] lg:hidden transition-all duration-300 ease-in-out">
-    <div class="site-shell py-4 space-y-4 font-sans">
-      <div class="grid gap-2">
-        {menuItems.map((item) => (
-          <a href={item.url} class={`block rounded-2xl px-4 py-3 text-sm font-semibold transition-all duration-200 ${isActive(item.url) ? 'bg-[color:var(--accent-strong)] text-white shadow-xs' : 'bg-[color:var(--surface)] text-[color:var(--muted)] hover:bg-[color:var(--accent-soft)] hover:text-[color:var(--accent-strong)]'}`}>
-            {item.name}
-          </a>
-        ))}
-      </div>
-
-      <div class="pt-2">
-        <button id="mobile-nav-audit-btn" class="trigger-audit-modal button-primary bg-[var(--accent-strong)] hover:bg-black text-white w-full justify-center py-3 text-sm font-bold shadow-md cursor-pointer">
-          Get a Free Audit
-          <i data-lucide="sparkles" class="h-4 w-4 ml-1.5"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<!-- Audit Modal Container -->
-<div id="audit-modal" role="dialog" aria-modal="true" aria-label="Request a Free Tech Audit Form" class="fixed inset-0 z-[100] hidden items-center justify-center p-3 sm:p-4 bg-[color:var(--ink)]/60 backdrop-blur-sm opacity-0 transition-all duration-300">
-  <div class="audit-modal-card bg-[color:var(--surface)] rounded-[24px] sm:rounded-[32px] max-w-[500px] w-full border border-[color:var(--line)] shadow-2xl relative scale-95 transition-all duration-300 flex flex-col overflow-hidden max-h-[92vh] sm:max-h-[90vh]">
-    <button id="close-audit-modal" class="absolute top-4 right-4 z-20 p-2 rounded-xl text-[color:var(--muted)] hover:bg-[color:var(--bg-soft)] hover:text-[color:var(--ink)] transition cursor-pointer bg-[color:var(--surface-strong)]/80 backdrop-blur-xs shadow-xs border border-[color:var(--line)]" aria-label="Close modal">
-      <i data-lucide="x" class="w-4 h-4"></i>
+<header class="site-header">
+  <div class="shell nav-row">
+    <a class="brand" href="/" aria-label="Smesh.dev home">
+      <img src="/brand/smesh-logo.svg" alt="Smesh.dev hexagonal S mark" width="36" height="36" />
+      <span>
+        <span class="brand-name">Smesh.dev</span>
+        <span class="brand-sub">Software & AI studio</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      {nav.map((item) => (
+        <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+      ))}
+      <a class="nav-cta desktop-only" href="/contact">Start a Project Brief</a>
+    </nav>
+    <button class="menu-toggle" type="button" data-menu-toggle aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open menu">
+      <span></span>
     </button>
-    <div class="overflow-y-auto p-5 sm:p-8 md:p-10">
-      <ContactForm isBare={true} isPopup={true} />
-    </div>
   </div>
-</div>
-
-<script>
-  document.addEventListener('DOMContentLoaded', () => {
-    const mobileBtn = document.getElementById('mobile-nav-btn');
-    const mobileMenu = document.getElementById('mobile-nav-menu');
-    const menuIcon = document.getElementById('nav-menu-icon');
-    const closeIcon = document.getElementById('nav-close-icon');
-    const header = document.getElementById('site-navigation');
-
-    const auditModal = document.getElementById('audit-modal');
-    const openAuditBtns = document.querySelectorAll('.trigger-audit-modal');
-    const closeAuditBtn = document.getElementById('close-audit-modal');
-    const modalCard = auditModal?.querySelector('.audit-modal-card');
-
-    // Scroll state header
-    const updateHeader = () => {
-      if (!header) return;
-      const scrolled = window.scrollY > 15;
-      header.classList.toggle('shadow-[0_8px_30px_rgba(15,23,42,0.06)]', scrolled);
-      header.classList.toggle('border-[color:var(--line)]', scrolled);
-      header.classList.toggle('bg-[color:var(--bg-soft)]/95', scrolled);
-    };
-
-    window.addEventListener('scroll', updateHeader, { passive: true });
-    updateHeader();
-
-    // Mobile menu toggles
-    const closeMobileMenu = () => {
-      if (mobileBtn && mobileMenu) {
-        mobileBtn.setAttribute('aria-expanded', 'false');
-        mobileMenu.classList.add('max-h-0', 'opacity-0');
-        mobileMenu.classList.remove('max-h-[500px]', 'opacity-100');
-        menuIcon?.classList.remove('hidden');
-        closeIcon?.classList.add('hidden');
-      }
-    };
-
-    if (mobileBtn && mobileMenu) {
-      mobileBtn.addEventListener('click', () => {
-        const expanded = mobileBtn.getAttribute('aria-expanded') === 'true';
-        mobileBtn.setAttribute('aria-expanded', String(!expanded));
-        if (expanded) {
-          mobileMenu.classList.add('max-h-0', 'opacity-0');
-          mobileMenu.classList.remove('max-h-[500px]', 'opacity-100');
-        } else {
-          mobileMenu.classList.remove('max-h-0', 'opacity-0');
-          mobileMenu.classList.add('max-h-[500px]', 'opacity-100');
-        }
-        menuIcon?.classList.toggle('hidden');
-        closeIcon?.classList.toggle('hidden');
-      });
-    }
-
-    // Close menu when a link inside mobile menu is clicked
-    const mobileMenuLinks = mobileMenu?.querySelectorAll('a');
-    mobileMenuLinks?.forEach(link => {
-      link.addEventListener('click', closeMobileMenu);
-    });
-
-    // Modal Control
-    const openModal = () => {
-      if (!auditModal) return;
-      auditModal.classList.remove('hidden');
-      auditModal.classList.add('flex');
-      setTimeout(() => {
-        auditModal.classList.remove('opacity-0');
-        modalCard?.classList.remove('scale-95');
-      }, 10);
-    };
-
-    const closeModal = () => {
-      if (!auditModal) return;
-      auditModal.classList.add('opacity-0');
-      modalCard?.classList.add('scale-95');
-      setTimeout(() => {
-        auditModal.classList.remove('flex');
-        auditModal.classList.add('hidden');
-        resetModalSize();
-      }, 300);
-    };
-
-    const resetModalSize = () => {
-      if (modalCard) {
-        modalCard.classList.add('max-w-[500px]');
-        modalCard.classList.remove('max-w-3xl');
-      }
-    };
-
-    // Expand modal width when the form requests additional details
-    auditModal?.addEventListener('smesh-form-expand', () => {
-      if (modalCard) {
-        modalCard.classList.remove('max-w-[500px]');
-        modalCard.classList.add('max-w-3xl');
-      }
-    });
-
-    openAuditBtns.forEach(btn => btn?.addEventListener('click', openModal));
-    closeAuditBtn?.addEventListener('click', closeModal);
-    
-    // Close modal on background click
-    auditModal?.addEventListener('click', (e) => {
-      if (e.target === auditModal) closeModal();
-    });
-  });
-</script>
+  <nav class="shell mobile-drawer" id="mobile-drawer" data-mobile-drawer aria-label="Mobile">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>
+    ))}
+    <a href="/contact">Start a Project Brief</a>
+    <a href={site.socials.linkedin}>LinkedIn</a>
+  </nav>
+</header>

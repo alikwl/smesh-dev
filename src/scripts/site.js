@@ -1,0 +1,198 @@
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function initNav() {
+  const toggle = document.querySelector('[data-menu-toggle]');
+  const drawer = document.querySelector('[data-mobile-drawer]');
+  if (!toggle || !drawer) return;
+
+  toggle.addEventListener('click', () => {
+    const open = drawer.classList.toggle('is-open');
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+}
+
+function initReveals() {
+  const nodes = document.querySelectorAll('[data-reveal]');
+  if (!nodes.length) return;
+  if (reduceMotion) {
+    nodes.forEach((node) => node.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.16, rootMargin: '0px 0px -8% 0px' }
+  );
+  nodes.forEach((node) => observer.observe(node));
+}
+
+function initTabs(rootSelector, tabSelector, panelSelector) {
+  document.querySelectorAll(rootSelector).forEach((root) => {
+    const tabs = [...root.querySelectorAll(tabSelector)];
+    const panels = [...root.querySelectorAll(panelSelector)];
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const id = tab.getAttribute('data-tab');
+        tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
+        panels.forEach((panel) => {
+          panel.hidden = panel.getAttribute('data-panel') !== id;
+        });
+      });
+    });
+  });
+}
+
+function initExclusive(buttonSelector, panelSelector, activeClass = 'is-active') {
+  const buttons = [...document.querySelectorAll(buttonSelector)];
+  const panels = [...document.querySelectorAll(panelSelector)];
+  if (!buttons.length) return;
+  buttons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('data-target');
+      buttons.forEach((item) => {
+        const on = item === button;
+        item.classList.toggle(activeClass, on);
+        if (item.hasAttribute('aria-pressed')) item.setAttribute('aria-pressed', String(on));
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.getAttribute('data-panel') !== id;
+      });
+    });
+  });
+}
+
+function initFaq() {
+  document.querySelectorAll('[data-faq]').forEach((item) => {
+    const button = item.querySelector('button');
+    const panel = item.querySelector('p');
+    if (!button || !panel) return;
+    panel.hidden = true;
+    button.setAttribute('aria-expanded', 'false');
+    button.addEventListener('click', () => {
+      const open = panel.hidden;
+      panel.hidden = !open;
+      button.setAttribute('aria-expanded', String(open));
+    });
+  });
+}
+
+function initCounters() {
+  const nodes = document.querySelectorAll('[data-count]');
+  if (!nodes.length) return;
+  const run = (node) => {
+    const target = Number(node.getAttribute('data-count') || '0');
+    if (reduceMotion) {
+      node.textContent = String(target);
+      return;
+    }
+    const start = performance.now();
+    const duration = 900;
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      node.textContent = String(Math.round(target * progress));
+      if (progress < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        run(entry.target);
+        observer.unobserve(entry.target);
+      }
+    });
+  });
+  nodes.forEach((node) => observer.observe(node));
+}
+
+function buildBrief(data) {
+  return [
+    'SMESH.DEV PROJECT BRIEF',
+    '-----------------------',
+    `Name: ${data.name}`,
+    `Email: ${data.email}`,
+    `Service: ${data.service}`,
+    `Stage: ${data.stage}`,
+    `Timeline: ${data.timeline}`,
+    `Budget: ${data.budget}`,
+    '',
+    'Project summary',
+    data.summary,
+    '',
+    'Sent from https://smesh.dev/contact',
+  ].join('\n');
+}
+
+function initBrief() {
+  const form = document.querySelector('[data-brief-form]');
+  if (!form) return;
+  const output = document.querySelector('[data-brief-output]');
+  const preview = document.querySelector('[data-brief-preview]');
+  const status = document.querySelector('[data-brief-status]');
+  const mailBtn = document.querySelector('[data-brief-mail]');
+  const copyBtn = document.querySelector('[data-brief-copy]');
+
+  const read = () => {
+    const data = Object.fromEntries(new FormData(form).entries());
+    const errors = {};
+    if (!String(data.name || '').trim()) errors.name = 'Enter your name.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.email || ''))) errors.email = 'Enter a valid email.';
+    if (!data.service) errors.service = 'Choose a service.';
+    if (!data.stage) errors.stage = 'Choose a project stage.';
+    if (!data.timeline) errors.timeline = 'Choose a timeline.';
+    if (!data.budget) errors.budget = 'Choose a budget range.';
+    if (String(data.summary || '').trim().length < 24) errors.summary = 'Add a short project summary (24+ characters).';
+    return { data, errors };
+  };
+
+  const showErrors = (errors) => {
+    form.querySelectorAll('[data-error]').forEach((node) => {
+      const key = node.getAttribute('data-error');
+      node.textContent = errors[key] || '';
+    });
+  };
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const { data, errors } = read();
+    showErrors(errors);
+    if (Object.keys(errors).length) {
+      status.textContent = 'Fix the highlighted fields to generate the brief.';
+      return;
+    }
+    const brief = buildBrief(data);
+    preview.textContent = brief;
+    output.hidden = false;
+    status.textContent = 'Brief ready. Open email or copy it in one click.';
+    output.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+    output.setAttribute('tabindex', '-1');
+    output.focus({ preventScroll: true });
+    const subject = encodeURIComponent(`Smesh.dev project brief — ${data.service}`);
+    const body = encodeURIComponent(brief);
+    mailBtn.setAttribute('href', `mailto:ali.kwl@live.com?subject=${subject}&body=${body}`);
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(brief);
+        status.textContent = 'Brief copied to the clipboard.';
+      } catch {
+        status.textContent = 'Copy failed. Select the brief text and copy it manually.';
+      }
+    };
+  });
+}
+
+initNav();
+initReveals();
+initTabs('[data-tabs]', '[data-tab]', '[data-panel]');
+initExclusive('[data-standard]', '[data-standard-panel]');
+initExclusive('[data-skill]', '[data-skill-panel]');
+initExclusive('[data-phase]', '[data-phase-panel]');
+initFaq();
+initCounters();
+initBrief();
