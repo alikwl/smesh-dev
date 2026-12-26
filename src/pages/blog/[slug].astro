@@ -1,0 +1,253 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { blogPosts, formatBlogDate, getWordCount } from '../../data/blog';
+import { site, contact } from '../../data/site';
+
+export function getStaticPaths() {
+  return blogPosts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const url = `${site.url}/blog/${post.slug}/`;
+const wordCount = getWordCount(post);
+const related = post.relatedSlugs
+  .map((slug) => blogPosts.find((p) => p.slug === slug))
+  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  '@id': `${url}#article`,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+  headline: post.title,
+  description: post.description,
+  image: `${site.url}/images/og/${post.ogSlug}.png`,
+  datePublished: post.publishedAt,
+  dateModified: post.updatedAt,
+  inLanguage: 'en',
+  wordCount,
+  articleSection: post.category,
+  keywords: post.tags.join(', '),
+  author: { '@id': `${site.url}/#founder` },
+  publisher: { '@id': `${site.url}/#organization` },
+  isPartOf: { '@id': `${site.url}/blog/#blog` },
+};
+---
+
+<BaseLayout
+  title={post.seoTitle}
+  description={post.description}
+  path={`/blog/${post.slug}`}
+  type="article"
+  breadcrumb={post.title}
+  ogSlug={post.ogSlug}
+  publishedTime={post.publishedAt}
+  modifiedTime={post.updatedAt}
+  articleSection={post.category}
+  articleTags={post.tags}
+  schema={schema}
+>
+  <article class="blog-article">
+    <section class="page-hero blog-post-hero">
+      <div class="shell blog-post-hero-inner">
+        <nav class="crumbs" aria-label="Breadcrumb">
+          <a href="/">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="/blog/">Blog</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">{post.category}</span>
+        </nav>
+
+        <p class="kicker"><span class="live-dot"></span> Guide {post.number} · {post.category}</p>
+        <h1>{post.title}</h1>
+        <p class="lede">{post.description}</p>
+
+        <div class="blog-byline">
+          <img
+            src="/images/founder/haider-main.webp"
+            alt="Haider Ali, Founder & Product Engineer at Smesh.dev"
+            width="44"
+            height="44"
+            loading="eager"
+            decoding="async"
+          />
+          <div>
+            <strong>{site.founder}</strong>
+            <span>{site.role} @ {site.name}</span>
+          </div>
+          <div class="blog-byline-dates">
+            <time datetime={post.publishedAt}>Published {formatBlogDate(post.publishedAt)}</time>
+            <span aria-hidden="true">·</span>
+            <span>{post.readingMinutes} min read</span>
+            <span aria-hidden="true">·</span>
+            <span>{wordCount.toLocaleString('en-US')} words</span>
+          </div>
+        </div>
+
+        <div class="answer-block blog-answer">
+          <span class="answer-label">Short answer</span>
+          <p>{post.shortAnswer}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blog-post-body-wrap">
+      <div class="shell blog-post-layout">
+        <aside class="blog-toc" aria-label="Table of contents">
+          <p class="blog-toc-title">On this page</p>
+          <ol>
+            {post.sections.map((s) => (
+              <li><a href={`#${s.id}`}>{s.heading}</a></li>
+            ))}
+          </ol>
+          <div class="blog-toc-cta">
+            <p class="blog-toc-cta-label">Related service</p>
+            <a href={post.service.href}>{post.service.label} →</a>
+          </div>
+        </aside>
+
+        <div class="blog-prose">
+          <div class="blog-takeaways">
+            <p class="blog-takeaways-label">Key takeaways</p>
+            <ul>
+              {post.keyTakeaways.map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+
+          {post.sections.map((section) => (
+            <section class="blog-section" id={section.id} aria-labelledby={`${section.id}-h`}>
+              <h2 id={`${section.id}-h`}>{section.heading}</h2>
+              {section.blocks.map((block) => {
+                if (block.type === 'p') {
+                  return <p>{block.text}</p>;
+                }
+                if (block.type === 'ul') {
+                  return (
+                    <ul class="blog-list">
+                      {block.items.map((item) => <li>{item}</li>)}
+                    </ul>
+                  );
+                }
+                if (block.type === 'ol') {
+                  return (
+                    <ol class="blog-list blog-list-num">
+                      {block.items.map((item) => <li>{item}</li>)}
+                    </ol>
+                  );
+                }
+                if (block.type === 'callout') {
+                  return (
+                    <aside class="blog-callout" aria-label={block.label}>
+                      <span class="blog-callout-label">{block.label}</span>
+                      <p>{block.text}</p>
+                    </aside>
+                  );
+                }
+                if (block.type === 'code') {
+                  return (
+                    <figure class="blog-code">
+                      <figcaption>{block.label}</figcaption>
+                      <pre><code class={`lang-${block.lang}`}>{block.code}</code></pre>
+                    </figure>
+                  );
+                }
+                if (block.type === 'table') {
+                  return (
+                    <div class="blog-table-wrap">
+                      <table class="blog-table">
+                        <caption>{block.caption}</caption>
+                        <thead>
+                          <tr>
+                            {block.headers.map((h) => <th scope="col">{h}</th>)}
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {block.rows.map((row) => (
+                            <tr>
+                              {row.map((cell, ci) =>
+                                ci === 0 ? <th scope="row">{cell}</th> : <td>{cell}</td>
+                              )}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  );
+                }
+                return null;
+              })}
+            </section>
+          ))}
+
+          <section class="blog-post-links" aria-label="Next steps">
+            <div class="blog-link-card blog-link-card-navy">
+              <span class="blog-link-kicker">Service</span>
+              <h3>{post.service.label}</h3>
+              <p>{post.service.pitch}</p>
+              <a class="btn btn-primary" href={post.service.href}>Explore {post.service.label}</a>
+            </div>
+            <div class="blog-link-card">
+              <span class="blog-link-kicker">Concept demo</span>
+              <h3>{post.demo.label}</h3>
+              <p>{post.demo.note}</p>
+              <a class="text-link" href={post.demo.href}>Open demo →</a>
+              {post.walkthrough && (
+                <a class="text-link blog-walk-link" href={post.walkthrough.href}>{post.walkthrough.label} →</a>
+              )}
+            </div>
+          </section>
+
+          <div class="blog-tags" aria-label="Article tags">
+            {post.tags.map((tag) => <span class="blog-tag">#{tag}</span>)}
+          </div>
+
+          <section class="blog-cta-box" aria-label="Talk with Haider">
+            <div>
+              <p class="kicker">Direct founder engineering</p>
+              <h2>Want help building this properly?</h2>
+              <p>Send a short brief with what you are building and I will reply directly within 4 business hours (PKT). 100% code ownership on every project.</p>
+            </div>
+            <div class="blog-cta-actions">
+              <a class="btn btn-primary" href="/contact/">Start a Project Brief</a>
+              <a class="btn btn-ghost" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book 30-min call</a>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section blog-related" aria-labelledby="related-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <p class="kicker">Keep reading</p>
+            <h2 id="related-title">Related <em>guides.</em></h2>
+          </div>
+          <a class="text-link" href="/blog/">← All {blogPosts.length} blog guides</a>
+        </div>
+        <div class="blog-related-grid">
+          {related.map((r) => (
+            <article class="blog-card">
+              <div class="blog-card-meta">
+                <span class="blog-card-cat">{r.category}</span>
+                <span aria-hidden="true">·</span>
+                <time datetime={r.publishedAt}>{formatBlogDate(r.publishedAt)}</time>
+                <span aria-hidden="true">·</span>
+                <span>{r.readingMinutes} min read</span>
+              </div>
+              <h3><a href={`/blog/${r.slug}/`}>{r.title}</a></h3>
+              <p class="blog-card-desc">{r.description}</p>
+              <div class="blog-card-foot">
+                <span class="blog-card-num" aria-hidden="true">{r.number}</span>
+                <a class="blog-card-cta" href={`/blog/${r.slug}/`}>Read guide <span aria-hidden="true">→</span></a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

@@ -38,3 +38,7 @@ npm-debug.log*
 
 # Remotion raw renders (compressed copies live in public/media/demos/)
 remotion/renders/
+
+# Python cache
+__pycache__/
+*.py[cod]

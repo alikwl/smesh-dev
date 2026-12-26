@@ -108,10 +108,52 @@
     "alt": "No-code one-page shop site with Claude. — Smesh.dev"
   },
   "blog": {
-    "kicker": "Blog · Editorial outlines",
-    "title": "Seven articles, outlined first.",
+    "kicker": "Blog · 7 published guides",
+    "title": "Practical notes on shipping real products.",
     "theme": "cream",
-    "alt": "Seven articles, outlined first. — Smesh.dev"
+    "alt": "Practical notes on shipping real products. — Smesh.dev"
+  },
+  "blog-turn-product-photo-into-vertical-video-ad": {
+    "kicker": "Blog · Video & Ads",
+    "title": "One product photo, four tight scenes.",
+    "theme": "navy",
+    "alt": "One product photo, four tight scenes. — Smesh.dev"
+  },
+  "blog-ai-customer-enquiry-replies-human-handoff": {
+    "kicker": "Blog · AI Systems",
+    "title": "Grounded replies. Clear human handoffs.",
+    "theme": "cream",
+    "alt": "Grounded replies. Clear human handoffs. — Smesh.dev"
+  },
+  "blog-one-page-shop-whatsapp-ordering": {
+    "kicker": "Blog · Web Apps",
+    "title": "Start fast on one clear page.",
+    "theme": "navy",
+    "alt": "Start fast on one clear page. — Smesh.dev"
+  },
+  "blog-what-14-day-mvp-should-include": {
+    "kicker": "Blog · MVP Sprints",
+    "title": "One real workflow. Zero bloat.",
+    "theme": "cream",
+    "alt": "One real workflow. Zero bloat. — Smesh.dev"
+  },
+  "blog-how-to-brief-an-ai-video-ad": {
+    "kicker": "Blog · Video & Ads",
+    "title": "Sharp brief in. Brand-safe ad out.",
+    "theme": "navy",
+    "alt": "Sharp brief in. Brand-safe ad out. — Smesh.dev"
+  },
+  "blog-whatsapp-lead-bot-vs-manual-replies": {
+    "kicker": "Blog · WhatsApp & Leads",
+    "title": "Bot for repeats. Human for nuance.",
+    "theme": "cream",
+    "alt": "Bot for repeats. Human for nuance. — Smesh.dev"
+  },
+  "blog-internal-ops-console-what-to-replace-first": {
+    "kicker": "Blog · Internal Tools",
+    "title": "Replace one painful handoff first.",
+    "theme": "navy",
+    "alt": "Replace one painful handoff first. — Smesh.dev"
   },
   "privacy": {
     "kicker": "Legal & trust",

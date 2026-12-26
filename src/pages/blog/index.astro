@@ -1,89 +1,112 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Mascot from '../../components/Mascot.astro';
-import { blogOutlines, checkedOn } from '../../data/resources';
+import { blogPosts, blogCategories, formatBlogDate, getWordCount } from '../../data/blog';
+import { site } from '../../data/site';
+
+const sortedPosts = [...blogPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'CollectionPage',
-  name: 'Blog outlines — Smesh.dev',
-  url: 'https://smesh.dev/blog/',
-  description: 'Seven upcoming editorial blog outlines from Smesh.dev, shared for review before publication.',
-  mainEntity: {
-    '@type': 'ItemList',
-    name: 'Upcoming blog outlines',
-    numberOfItems: blogOutlines.length,
-    itemListElement: blogOutlines.map((o, i) => ({
-      '@type': 'ListItem',
-      position: i + 1,
-      name: o.title,
-      url: 'https://smesh.dev/blog/#outline-' + o.number,
-    })),
-  },
+  '@type': 'Blog',
+  '@id': `${site.url}/blog/#blog`,
+  name: 'Smesh.dev Engineering & AI Studio Blog',
+  url: `${site.url}/blog/`,
+  description:
+    'Practical engineering guides from Haider Ali at Smesh.dev covering production MVPs, WhatsApp lead bots, AI enquiry workflows, internal ops consoles, and vertical video ads.',
+  inLanguage: 'en',
+  publisher: { '@id': `${site.url}/#organization` },
+  author: { '@id': `${site.url}/#founder` },
+  blogPost: sortedPosts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.title,
+    url: `${site.url}/blog/${p.slug}/`,
+    datePublished: p.publishedAt,
+    dateModified: p.updatedAt,
+    author: { '@id': `${site.url}/#founder` },
+    wordCount: getWordCount(p),
+    articleSection: p.category,
+  })),
 };
 ---
 
 <BaseLayout
-  title="Blog — 7 upcoming article outlines"
-  description="Seven practical blog outlines from Smesh.dev, shown for review before publication. Each outline has a direct answer, a section breakdown, one related service, and one demo."
+  title="Blog — Engineering, AI & Product Guides | Smesh.dev"
+  description="Practical guides from Smesh.dev on 14-day MVPs, AI enquiry handling, WhatsApp lead bots, internal ops consoles, one-page shops, and short video ads."
   path="/blog"
+  breadcrumb="Blog"
   schema={schema}
 >
   <section class="page-hero blog-hero">
     <div class="shell blog-hero-grid">
       <div>
-        <p class="kicker"><span class="live-dot"></span> Blog · Editorial outlines</p>
-        <h1>Seven articles, <em>outlined first.</em></h1>
-        <p class="lede">These are upcoming article outlines, shared for review. None of them is published yet, so there are no publication dates, views, or reader numbers.</p>
-          <div class="answer-block">
-            <span class="answer-label">Short answer</span>
-            <p>The Smesh.dev blog currently lists seven planned articles about AI video ads, customer enquiry replies, one-page shops, MVP scope, video briefs, WhatsApp lead bots, and internal operations consoles. Each outline gives a direct answer and links to one related service and one demo. The full walkthroughs are already available on the Resources page.</p>
-          </div>
+        <p class="kicker"><span class="live-dot"></span> Blog · {sortedPosts.length} published guides</p>
+        <h1>Practical notes on shipping <em>real products.</em></h1>
+        <p class="lede">Direct engineering guides written from the workbench at Smesh.dev — no filler, no invented metrics, just clear architecture, checklists, and working patterns you can apply today.</p>
+        <div class="answer-block">
+          <span class="answer-label">Short answer</span>
+          <p>The Smesh.dev blog publishes seven complete guides covering product photo video ads, grounded AI enquiry replies, one-page WhatsApp shops, 14-day MVP scoping, video ad briefs, WhatsApp lead bots, and internal operations consoles. Every guide includes code or template examples and links directly to matching demos and services.</p>
+        </div>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#outlines">Review the outlines</a>
-          <a class="text-link" href="/resources/">Go to Resources</a>
+          <a class="btn btn-primary" href="#articles">Browse all {sortedPosts.length} guides</a>
+          <a class="text-link" href="/rss.xml">Subscribe via RSS</a>
         </div>
       </div>
       <div class="blog-hero-mascot">
-        <Mascot pose="thinking" size="md" layout="stack" align="center" caption="Outlines first. Full articles come after review." animate="tilt" />
+        <Mascot pose="thinking" size="md" layout="stack" align="center" caption="Seven full guides, live now. Zero fluff." animate="tilt" />
       </div>
     </div>
   </section>
 
-  <section class="section" id="outlines" aria-labelledby="outlines-title">
+  <section class="section" id="articles" aria-labelledby="articles-title">
     <div class="shell">
       <div class="section-head res-head">
         <div>
-          <p class="kicker">Ready for review · {checkedOn}</p>
-          <h2 id="outlines-title">The outline <em>list.</em></h2>
+          <p class="kicker">Published library · Updated Dec 2026</p>
+          <h2 id="articles-title">All engineering <em>guides.</em></h2>
         </div>
-        <p class="muted">Each outline gives the target reader, the direct answer, the planned sections, and exactly one service and one demo it will link to.</p>
+        <p class="muted">Filter by topic or read straight through. Every article is complete with concrete structure, tradeoffs, and clear next steps.</p>
       </div>
 
-      <div class="outline-list">
-        {blogOutlines.map((o, i) => (
-          <article class:list={['outline', i % 3 === 0 && 'outline-feature']} id={'outline-' + o.number}>
-            <div class="outline-side">
-              <span class="outline-num" aria-hidden="true">{o.number}</span>
-              <span class="outline-status">Upcoming · outline for review</span>
+      <div class="chip-row blog-filter-row" role="group" aria-label="Filter articles by category">
+        {blogCategories.map((cat, idx) => (
+          <button
+            type="button"
+            class="chip"
+            data-blog-filter={cat}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+      <p class="blog-filter-count" data-blog-count aria-live="polite">
+        Showing {sortedPosts.length} of {sortedPosts.length} articles
+      </p>
+
+      <div class="blog-grid">
+        {sortedPosts.map((post, i) => (
+          <article
+            class:list={['blog-card', i === 0 && 'blog-card-feature']}
+            data-blog-card
+            data-category={post.category}
+          >
+            <div class="blog-card-meta">
+              <span class="blog-card-cat">{post.category}</span>
+              <span aria-hidden="true">·</span>
+              <time datetime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
+              <span aria-hidden="true">·</span>
+              <span>{post.readingMinutes} min read</span>
             </div>
-            <div class="outline-body">
-              <h3>{o.title}</h3>
-              <p class="outline-audience"><span>Target audience</span>{o.audience}</p>
-              <div class="outline-thesis">
-                <span>Direct answer</span>
-                <p>{o.thesis}</p>
-              </div>
-              <div class="outline-sections">
-                <span>Planned sections</span>
-                <ol>
-                  {o.sections.map((s) => <li>{s}</li>)}
-                </ol>
-              </div>
-              <div class="outline-links">
-                <a href={o.service.href}><span>Service</span>{o.service.label}</a>
-                <a href={o.demo.href}><span>Demo</span>{o.demo.label}</a>
-              </div>
+            <h3>
+              <a href={`/blog/${post.slug}/`}>{post.title}</a>
+            </h3>
+            <p class="blog-card-desc">{post.shortAnswer}</p>
+            <div class="blog-card-foot">
+              <span class="blog-card-num" aria-hidden="true">{post.number}</span>
+              <a class="blog-card-cta" href={`/blog/${post.slug}/`}>
+                Read full guide <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
         ))}
@@ -93,12 +116,32 @@ const schema = {
 
   <section class="cta-band">
     <div class="shell cta-inner">
-      <p class="kicker">While the articles are in review</p>
-      <h2>The walkthroughs are <em>ready now.</em></h2>
+      <p class="kicker">Want this built cleanly?</p>
+      <h2>100% code ownership. <em>Direct engineer access.</em></h2>
       <div class="cta-row">
-        <a class="btn btn-primary" href="/resources/">Open Resources</a>
-        <a class="btn btn-cream" href="/contact/">Start a Project Brief</a>
+        <a class="btn btn-primary" href="/contact/">Start a Project Brief</a>
+        <a class="btn btn-cream" href="/resources/">Explore free Resources</a>
       </div>
     </div>
   </section>
 </BaseLayout>
+
+<script>
+  const filterBtns = [...document.querySelectorAll<HTMLButtonElement>('[data-blog-filter]')];
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-blog-card]')];
+  const countEl = document.querySelector<HTMLElement>('[data-blog-count]');
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const cat = btn.getAttribute('data-blog-filter') || 'All';
+      filterBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = cat === 'All' || card.dataset.category === cat;
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      if (countEl) countEl.textContent = `Showing ${visible} of ${cards.length} articles`;
+    });
+  });
+</script>

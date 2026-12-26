@@ -51,8 +51,8 @@ const schema = [
 ---
 
 <BaseLayout
-  title={w.title}
-  description={w.summary}
+  title={w.slug === 'photo-to-ad-with-voiceover' ? 'Photo-to-Ad With Voiceover Guide (Gemini) | Smesh.dev' : w.title}
+  description={w.slug === 'customer-enquiry-handling-with-claude' ? 'Set up an enquiry-triage prompt and knowledge base in Claude so WhatsApp and email leads get accurate draft replies with clear human handoff rules.' : w.summary}
   path={'/resources/' + w.slug}
   type="article"
   schema={schema}

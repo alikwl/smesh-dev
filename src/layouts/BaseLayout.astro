@@ -6,6 +6,7 @@ import '../styles/phase4.css';
 import '../styles/phase5.css';
 import '../styles/phase6.css';
 import '../styles/phase7.css';
+import '../styles/blog.css';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Navigation from '../components/Navigation.astro';
 import Footer from '../components/Footer.astro';
@@ -23,9 +24,14 @@ interface Props {
   breadcrumb?: string;
   /** Override the Open Graph card slug (defaults to the path). */
   ogSlug?: string;
+  /** Optional article metadata for Open Graph article:* tags. */
+  publishedTime?: string;
+  modifiedTime?: string;
+  articleSection?: string;
+  articleTags?: string[];
 }
 
-const { title, description, path = Astro.url.pathname, type = 'website', schema, noindex = false, breadcrumb, ogSlug } = Astro.props;
+const { title, description, path = Astro.url.pathname, type = 'website', schema, noindex = false, breadcrumb, ogSlug, publishedTime, modifiedTime, articleSection, articleTags = [] } = Astro.props;
 const normalized = path === '/' ? '/' : path.replace(/\/$/, '') + '/';
 const canonical = new URL(normalized, site.url).href;
 const pageTitle = title.includes('Smesh.dev') ? title : `${title} | Smesh.dev`;
@@ -103,6 +109,7 @@ const hasBreadcrumb = extra.some((item) => item['@type'] === 'BreadcrumbList');
 const sectionNames: Record<string, string> = {
   services: 'Services',
   resources: 'Resources',
+  blog: 'Blog',
 };
 
 function buildBreadcrumb() {
@@ -137,8 +144,10 @@ const ogAlt = `${pageTitle} — branded Smesh.dev share card`;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <meta name="author" content="Haider Ali, Smesh.dev" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta property="og:site_name" content="Smesh.dev" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
@@ -149,6 +158,11 @@ const ogAlt = `${pageTitle} — branded Smesh.dev share card`;
     <meta property="og:image:alt" content={ogAlt} />
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content={type} />
+    {type === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {type === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {type === 'article' && <meta property="article:author" content="Haider Ali" />}
+    {type === 'article' && articleSection && <meta property="article:section" content={articleSection} />}
+    {type === 'article' && articleTags.map((tag) => <meta property="article:tag" content={tag} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
@@ -160,6 +174,7 @@ const ogAlt = `${pageTitle} — branded Smesh.dev share card`;
     <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
     <link rel="icon" href="/favicon-192x192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
+    <link rel="alternate" type="application/rss+xml" title="Smesh.dev Blog RSS" href="https://smesh.dev/rss.xml" />
     <link rel="preload" href="/fonts/plus-jakarta-sans-var.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/playfair-display-var.woff2" as="font" type="font/woff2" crossorigin />
     <meta name="theme-color" content="#F3E7DC" />
