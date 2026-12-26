@@ -235,6 +235,16 @@ const serviceSchema = {
   },
 };
 
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((item) => ({
+    '@type': 'Question',
+    name: item.q,
+    acceptedAnswer: { '@type': 'Answer', text: item.a },
+  })),
+};
+
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -260,11 +270,11 @@ const videoSchemas = slides.map((s) => ({
 
 <BaseLayout
   title="Animated Ad Carousels & Video Ads | Smesh.dev"
-  description="Boost-ready 4:5 animated ad carousels, high-res stills, LinkedIn PDFs, and voiced vertical video ads. Watch all 7 live concept demos and grab the free brief kit."
+  description="Boost-ready 4:5 animated ad carousels, high-res stills, LinkedIn PDFs, and voiced vertical video ads. See 7 live concept demos and get the free brief kit."
   path="/services/animated-ads"
   ogSlug="services-animated-ads"
   breadcrumb="Animated Ads"
-  schema={[serviceSchema, breadcrumbSchema, ...videoSchemas]}
+  schema={[serviceSchema, breadcrumbSchema, faqSchema, ...videoSchemas]}
 >
   <section class="aa-hero">
     <div class="shell">

@@ -15,7 +15,10 @@ function walk(dir) {
   return out.sort();
 }
 
-const htmlFiles = walk(distDir).filter(f => !f.includes('/images/resources/')); // skip concept sample standalone html
+const htmlFiles = walk(distDir).filter(f => !f.includes('/images/resources/')).filter(f => {
+  const html = fs.readFileSync(f, 'utf8');
+  return !(html.includes('http-equiv="refresh"') && html.includes('noindex, follow'));
+}); // skip concept sample standalone html and legacy redirect pages
 const issues = [];
 const titles = new Map();
 const descs = new Map();

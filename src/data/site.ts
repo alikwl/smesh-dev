@@ -5,12 +5,12 @@ export const site = {
   title: 'Smesh.dev — Independent Software & AI Studio',
   description:
     'Smesh.dev is the independent software and AI studio of Haider Ali. Web apps, AI products, custom tools, and 14-day MVPs with 100% code ownership.',
-  email: 'ali.kwl@live.com',
+  email: 'hello@smesh.dev',
   founder: 'Haider Ali',
   role: 'Founder & Product Engineer',
   location: 'Khanewal, Pakistan',
   promise: '100% code ownership. You work directly with the engineer.',
-  ogImage: 'https://smesh.dev/og-image.png',
+  ogImage: 'https://smesh.dev/images/og/home.png',
   socials: {
     linkedin: 'https://www.linkedin.com/in/rao-haiderali/',
     linkedinStudio: 'https://www.linkedin.com/company/smesh-dev/',
@@ -27,7 +27,7 @@ export const site = {
 export const contact = {
   whatsappDisplay: '+92 342 222 2752',
   whatsappUrl: 'https://wa.me/923422222752',
-  email: 'ali.kwl@live.com',
+  email: 'hello@smesh.dev',
   bookingUrl: 'https://calendly.com/oxixxa/30min',
   responseTime: 'Replies within 4 business hours (PKT / UTC+5)',
 } as const;

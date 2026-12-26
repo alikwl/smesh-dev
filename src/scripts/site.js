@@ -211,7 +211,7 @@ function initBrief() {
     output.focus({ preventScroll: true });
     const subject = encodeURIComponent(`Smesh.dev project brief — ${data.service}`);
     const body = encodeURIComponent(brief);
-    mailBtn.setAttribute('href', `mailto:ali.kwl@live.com?subject=${subject}&body=${body}`);
+    mailBtn.setAttribute('href', `mailto:hello@smesh.dev?subject=${subject}&body=${body}`);
     copyBtn.onclick = async () => {
       try {
         await navigator.clipboard.writeText(brief);
@@ -274,7 +274,7 @@ function initLeadForms() {
       if (mail) {
         mail.setAttribute(
           'href',
-          'mailto:ali.kwl@live.com?subject=' + encodeURIComponent('Smesh.dev project brief') + '&body=' + encodeURIComponent(text)
+          'mailto:hello@smesh.dev?subject=' + encodeURIComponent('Smesh.dev project brief') + '&body=' + encodeURIComponent(text)
         );
       }
       form.hidden = true;

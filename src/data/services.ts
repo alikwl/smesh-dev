@@ -4,6 +4,7 @@ export interface ServicePage {
   slug: string;
   title: string;
   shortTitle: string;
+  seoTitle?: string;
   kicker: string;
   group: 'Build' | 'Grow';
   headline: string;
@@ -169,6 +170,7 @@ export const services: ServicePage[] = [
   {
     slug: 'ops-consoles-custom-tools',
     title: 'Ops Consoles & Custom Tools',
+    seoTitle: 'Ops Consoles & Custom Tools from $2,000',
     shortTitle: 'Ops Consoles & Custom Tools',
     kicker: 'Operator software',
     group: 'Build',
@@ -446,6 +448,7 @@ export const services: ServicePage[] = [
   {
     slug: 'ai-automation-whatsapp-bots',
     title: 'AI Automation & WhatsApp Bots',
+    seoTitle: 'AI Automation & WhatsApp Bots from $1,200',
     shortTitle: 'AI Automation & WhatsApp Bots',
     kicker: 'Conversations on autopilot',
     group: 'Grow',

@@ -20,7 +20,52 @@ export default defineConfig({
   integrations: [
     tailwind(),
     sitemap({
-      filter: (page) => !page.includes('/404'),
+      filter: (page) => {
+        if (page.includes('/404')) return false;
+        const pathname = new URL(page).pathname;
+        const legacyRedirects = new Set([
+  '/about_backup/',
+  '/blog/business-website-checklist-pakistan/',
+  '/blog/how-i-built-smesh-dev-using-ai-vibe-coding/',
+  '/blog/how-whatsapp-automation-helps-local-shops/',
+  '/blog/seo-basics-for-service-businesses-2026/',
+  '/blog/what-is-ai-support-chatbot-rag/',
+  '/cookie-policy/',
+  '/demos/ai-support-chatbot/',
+  '/demos/booking-dashboard/',
+  '/demos/lead-capture-workflow/',
+  '/faq/',
+  '/portfolio/',
+  '/portfolio/agency-website-automation/',
+  '/portfolio/ai-support-rag-demo/',
+  '/portfolio/booking-dashboard-demo/',
+  '/portfolio/pos-inventory-demo/',
+  '/portfolio/saas-mvp-dashboard-demo/',
+  '/portfolio/sample-portfolio/',
+  '/portfolio/whatsapp-order-bot-demo/',
+  '/pricing/',
+  '/privacy-policy/',
+  '/refunds/',
+  '/resources/agency-starter-kit/',
+  '/resources/offline-pos-sync-guide/',
+  '/services/ai-support-chatbots/',
+  '/services/appointment-booking/',
+  '/services/business-websites/',
+  '/services/dashboards-internal-tools/',
+  '/services/ecommerce-inventory-automation/',
+  '/services/internal-knowledge-base-rag/',
+  '/services/lead-to-revenue-automation/',
+  '/services/multi-agent-ai-systems/',
+  '/services/pos-inventory-systems/',
+  '/services/saas-mvp-development/',
+  '/services/seo-aio-geo-content/',
+  '/services/social-media-lead-automation/',
+  '/services/whatsapp-automation/',
+  '/services/workflow-automation/',
+  '/terms-of-service/',
+        ]);
+        return !legacyRedirects.has(pathname);
+      },
       serialize: (item) => {
         const pathname = new URL(item.url).pathname;
         item.lastmod = blogUpdatedMap[pathname] ?? '2026-12-26';

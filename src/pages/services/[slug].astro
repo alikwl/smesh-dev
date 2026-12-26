@@ -29,7 +29,12 @@ const schema = [
     name: service.title,
     description: service.summary,
     serviceType: service.title,
-    provider: { '@type': 'Organization', name: 'Smesh.dev', url: 'https://smesh.dev' },
+    provider: { '@id': 'https://smesh.dev/#organization' },
+    offers: {
+      '@type': 'Offer',
+      priceCurrency: 'USD',
+      price: service.price.replace(/[^0-9.]/g, ''),
+    },
     areaServed: 'Worldwide',
     url,
   },
@@ -54,7 +59,7 @@ const schema = [
 ];
 ---
 
-<BaseLayout title={`${service.title} — ${service.price}`} description={service.summary} path={`/services/${service.slug}`} schema={schema}>
+<BaseLayout title={service.seoTitle ?? `${service.title} — ${service.price}`} description={service.summary} path={`/services/${service.slug}`} schema={schema}>
   <section class="svc-hero">
     <div class="shell">
       <nav class="crumbs" aria-label="Breadcrumb">

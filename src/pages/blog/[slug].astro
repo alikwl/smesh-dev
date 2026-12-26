@@ -96,7 +96,7 @@ const schema = {
             decoding="async"
           />
           <div>
-            <strong>{site.founder}</strong>
+            <strong><a href="/about/">{site.founder}</a></strong>
             <span>{site.role} @ {site.name}</span>
           </div>
           <div class="blog-byline-dates">
@@ -110,7 +110,7 @@ const schema = {
 
         <figure class="blog-cover">
           <img
-            src={`/images/og/${post.ogSlug}.png`}
+            src={`/images/og/${post.ogSlug}.webp`}
             alt={post.featuredAlt ?? `${post.title} — Smesh.dev`}
             width="1200"
             height="630"
