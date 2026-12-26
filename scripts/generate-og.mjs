@@ -22,6 +22,7 @@ export const cards = [
   ['services-ai-products-agents', 'Service · AI Products & Agents', 'AI products grounded in your sources, with checks you can *read.*', 'navy', 'thinking'],
   ['services-ops-consoles-custom-tools', 'Service · Ops Consoles & Custom Tools', 'Internal consoles that replace the *spreadsheet chase.*', 'cream', 'working'],
   ['services-mvp-sprints', 'Service · MVP Sprints', 'A first release with a calendar, not a *mood board.*', 'navy', 'pointing'],
+  ['services-animated-ads', 'Service · Animated Ads & Carousels', 'Animated ad carousels *built to boost.*', 'navy', 'pointing'],
   ['services-video-creation', 'Service · Video Creation', 'Short product and brand videos, scripted around *one offer.*', 'cream', 'pointing'],
   ['services-auto-lead-handling', 'Service · Auto Lead Handling', 'Every enquiry captured, qualified, and *summarised* for you.', 'navy', 'working'],
   ['services-ai-automation-whatsapp-bots', 'Service · AI Automation & WhatsApp Bots', 'WhatsApp assistants that keep enquiries *moving.*', 'cream', 'welcome'],

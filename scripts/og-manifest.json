@@ -202,5 +202,11 @@
     "title": "Demo works. Five checks before launch.",
     "theme": "cream",
     "alt": "Demo works. Five checks before launch. — Smesh.dev"
+  },
+  "services-animated-ads": {
+    "kicker": "Service · Animated Ads & Carousels",
+    "title": "Animated ad carousels built to boost.",
+    "theme": "navy",
+    "alt": "Animated ad carousels built to boost. — Smesh.dev"
   }
 }

@@ -25,6 +25,7 @@ Core promise: 100% code ownership. You work directly with the engineer.
 - Ops Consoles & Custom Tools: https://smesh.dev/services/ops-consoles-custom-tools/
 - MVP Sprints: https://smesh.dev/services/mvp-sprints/
 - Video Creation: https://smesh.dev/services/video-creation/
+- Animated Ad Carousels & Vertical Video Ads (live 7-slide demos, stills, voiced vertical ads, free brief kit): https://smesh.dev/services/animated-ads/
 - Auto Lead Handling: https://smesh.dev/services/auto-lead-handling/
 - AI Automation & WhatsApp Bots: https://smesh.dev/services/ai-automation-whatsapp-bots/
 
@@ -58,7 +59,7 @@ Starting prices and timelines are listed on each service page and in the package
 
 ## Free downloadable resource kits
 - Every blog guide includes 2 free, no-signup downloads in `/downloads/` (JSON schemas, SQL starter tables, JavaScript helpers, video ad briefs, and production QA checklists).
-- Examples: https://smesh.dev/downloads/demo-to-production-5-check-audit.md , https://smesh.dev/downloads/production-readiness-config.json , https://smesh.dev/downloads/ai-enquiry-triage-schema.json , https://smesh.dev/downloads/ops-console-rbac-audit-schema.sql
+- Examples: https://smesh.dev/downloads/animated-ad-creative-brief.md , https://smesh.dev/downloads/meta-instagram-boost-checklist.md , https://smesh.dev/downloads/demo-to-production-5-check-audit.md , https://smesh.dev/downloads/production-readiness-config.json , https://smesh.dev/downloads/ai-enquiry-triage-schema.json , https://smesh.dev/downloads/ops-console-rbac-audit-schema.sql
 
 ## Legal and trust
 - Privacy Policy: https://smesh.dev/privacy/
