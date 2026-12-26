@@ -1,0 +1,29 @@
+---
+interface Props {
+  text: string;
+}
+
+const { text } = Astro.props;
+
+type Part = { kind: 'text'; value: string } | { kind: 'link'; label: string; href: string };
+
+const parts: Part[] = [];
+const re = /\[([^\]]+)\]\((\/[^)\s]*|https?:\/\/[^)\s]+)\)/g;
+let last = 0;
+let m: RegExpExecArray | null;
+while ((m = re.exec(text)) !== null) {
+  if (m.index > last) parts.push({ kind: 'text', value: text.slice(last, m.index) });
+  parts.push({ kind: 'link', label: m[1], href: m[2] });
+  last = m.index + m[0].length;
+}
+if (last < text.length) parts.push({ kind: 'text', value: text.slice(last) });
+---
+{parts.map((p) => {
+  if (p.kind === 'text') return p.value;
+  const isExternal = p.href.startsWith('http');
+  return isExternal ? (
+    <a class="blog-inline-link" href={p.href} target="_blank" rel="noopener noreferrer">{p.label}</a>
+  ) : (
+    <a class="blog-inline-link" href={p.href}>{p.label}</a>
+  );
+})}

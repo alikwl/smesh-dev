@@ -1,6 +1,6 @@
 // Generates one branded 1200x630 Open Graph card per public page into public/images/og/.
 // Run: node scripts/generate-og.mjs   (uses headless Chrome + the locked brand fonts)
-import { chromium } from '/usr/local/lib/pnpm/5/.pnpm/playwright@1.63.0-alpha-2026-08-31/node_modules/playwright/index.mjs';
+import { chromium } from '/usr/local/lib/pnpm/5/.pnpm/playwright-core@1.59.1/node_modules/playwright-core/index.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
@@ -34,7 +34,7 @@ export const cards = [
   ['resources-photo-to-ad-with-voiceover', 'Walkthrough 01 · Gemini & Google AI Studio', 'Photo-to-ad with *voiceover.*', 'navy', 'pointing'],
   ['resources-customer-enquiry-handling-with-claude', 'Walkthrough 02 · Claude', 'Customer enquiry handling with *Claude.*', 'cream', 'thinking'],
   ['resources-one-page-shop-with-claude', 'Walkthrough 03 · Claude', 'No-code one-page shop site with *Claude.*', 'navy', 'working'],
-  ['blog', 'Blog · 7 published guides', 'Practical notes on *shipping real products.*', 'cream', 'thinking'],
+  ['blog', 'Blog · 8 published guides', 'Practical notes on *shipping real products.*', 'cream', 'thinking'],
   ['blog-turn-product-photo-into-vertical-video-ad', 'Blog · Video & Ads', 'One product photo, *four tight scenes.*', 'navy', 'pointing'],
   ['blog-ai-customer-enquiry-replies-human-handoff', 'Blog · AI Systems', 'Grounded replies. *Clear human handoffs.*', 'cream', 'thinking'],
   ['blog-one-page-shop-whatsapp-ordering', 'Blog · Web Apps', 'Start fast on *one clear page.*', 'navy', 'working'],
@@ -42,6 +42,7 @@ export const cards = [
   ['blog-how-to-brief-an-ai-video-ad', 'Blog · Video & Ads', 'Sharp brief in. *Brand-safe ad out.*', 'navy', 'celebrating'],
   ['blog-whatsapp-lead-bot-vs-manual-replies', 'Blog · WhatsApp & Leads', 'Bot for repeats. *Human for nuance.*', 'cream', 'welcome'],
   ['blog-internal-ops-console-what-to-replace-first', 'Blog · Internal Tools', 'Replace *one painful handoff* first.', 'navy', 'working'],
+  ['blog-demo-to-production-gap', 'Blog · MVP Sprints', 'Demo works. *Five checks before launch.*', 'cream', 'pointing'],
   ['privacy', 'Legal & trust', 'Privacy *Policy.*', 'navy', null],
   ['terms', 'Legal & trust', 'Terms of *Service.*', 'cream', null],
   ['cookies', 'Legal & trust', 'Cookie *Policy.*', 'navy', null],
@@ -102,8 +103,11 @@ function html(slug, kicker, title, theme, mascot) {
 
 const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
-const manifest = {};
+const only = new Set(process.argv.slice(2));
+const manifestPath = path.join(root, 'scripts/og-manifest.json');
+const manifest = only.size && fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
 for (const [slug, kicker, title, theme, mascot] of cards) {
+  if (only.size && !only.has(slug)) continue;
   await page.setContent(html(slug, kicker, title, theme, mascot), { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
   const png = path.join(outDir, `${slug}.png`);

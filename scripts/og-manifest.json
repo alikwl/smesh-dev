@@ -108,7 +108,7 @@
     "alt": "No-code one-page shop site with Claude. — Smesh.dev"
   },
   "blog": {
-    "kicker": "Blog · 7 published guides",
+    "kicker": "Blog · 8 published guides",
     "title": "Practical notes on shipping real products.",
     "theme": "cream",
     "alt": "Practical notes on shipping real products. — Smesh.dev"
@@ -196,5 +196,11 @@
     "title": "This page is not in the repository.",
     "theme": "navy",
     "alt": "This page is not in the repository. — Smesh.dev"
+  },
+  "blog-demo-to-production-gap": {
+    "kicker": "Blog · MVP Sprints",
+    "title": "Demo works. Five checks before launch.",
+    "theme": "cream",
+    "alt": "Demo works. Five checks before launch. — Smesh.dev"
   }
 }

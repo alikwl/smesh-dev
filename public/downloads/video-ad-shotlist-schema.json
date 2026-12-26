@@ -1,0 +1,75 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Smesh.dev Vertical Video Ad Shotlist (20s)",
+  "description": "Structured storyboard schema for turning one product photo into a 4-scene 9:16 ad.",
+  "meta": {
+    "brand": "Your Brand Name",
+    "product": "Product Name",
+    "format": "9:16",
+    "resolution": {
+      "width": 1080,
+      "height": 1920
+    },
+    "fps": 30,
+    "durationSeconds": 20,
+    "sourceAsset": "product-photo-front.jpg",
+    "safeZonePx": {
+      "top": 250,
+      "right": 140,
+      "bottom": 420,
+      "left": 80
+    },
+    "contact": "https://smesh.dev/blog/turn-product-photo-into-vertical-video-ad/"
+  },
+  "voiceoverRules": {
+    "targetWordCount": "45-55",
+    "tone": "Clear, conversational, direct",
+    "disallowed": [
+      "unverified claims",
+      "fake discounts",
+      "invented reviews"
+    ]
+  },
+  "scenes": [
+    {
+      "id": "01-hook",
+      "startSec": 0,
+      "endSec": 3,
+      "purpose": "Stop the scroll visually and verbally",
+      "visualDirection": "Tight crop with gentle 1.0->1.08 scale zoom on primary product detail",
+      "caption": "Replace with 3-5 word hook",
+      "voiceover": "Replace with 1 concise opening sentence (7-10 words).",
+      "sfxCue": "subtle-whoosh-in"
+    },
+    {
+      "id": "02-problem",
+      "startSec": 3,
+      "endSec": 9,
+      "purpose": "Name the buyer's real friction",
+      "visualDirection": "Hold product angled off-center; clean contrast typography card",
+      "caption": "Replace with short problem line",
+      "voiceover": "Replace with 1-2 short sentences naming what usually goes wrong.",
+      "sfxCue": "soft-pop"
+    },
+    {
+      "id": "03-proof",
+      "startSec": 9,
+      "endSec": 16,
+      "purpose": "Show one verified detail that earns trust",
+      "visualDirection": "Full product silhouette + 2 crisp label callouts inside safe zone",
+      "caption": "Replace with verified spec or detail",
+      "voiceover": "Replace with 1 concrete fact directly verifiable on the product page.",
+      "sfxCue": "crisp-tick"
+    },
+    {
+      "id": "04-cta",
+      "startSec": 16,
+      "endSec": 20,
+      "purpose": "Hold one clear next step",
+      "visualDirection": "Centered product, brand mark, single button-style CTA pill",
+      "caption": "Order on WhatsApp / Visit link",
+      "voiceover": "Replace with the single next action and where to tap.",
+      "sfxCue": "clean-resolve"
+    }
+  ]
+}

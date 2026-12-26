@@ -1,0 +1,62 @@
+{
+  "title": "Dual-Format AI Video Ad Brief Config",
+  "description": "Reusable structured brief for producing matching 9:16 and 16:9 brand-safe cuts from one script.",
+  "brand": {
+    "name": "Your Brand",
+    "domain": "example.com",
+    "voiceAdjectives": [
+      "direct",
+      "clear",
+      "grounded"
+    ],
+    "bannedWords": [
+      "guaranteed 10x",
+      "miracle",
+      "limited time only (if false)"
+    ],
+    "pronunciationOverrides": {
+      "Smesh.dev": "Smesh dot dev"
+    }
+  },
+  "brief": {
+    "offer": "Replace with one concrete product or service offer",
+    "targetAudience": "Replace with one buyer persona and main pain point",
+    "verifiedProof": "Replace with one real fact directly checkable on your page",
+    "singleCta": "Visit example.com/start",
+    "conceptLabel": "Concept sample"
+  },
+  "exports": [
+    {
+      "preset": "vertical-social",
+      "aspectRatio": "9:16",
+      "width": 1080,
+      "height": 1920,
+      "targetDurationSec": 30,
+      "safeMarginPx": {
+        "top": 250,
+        "right": 140,
+        "bottom": 420,
+        "left": 80
+      }
+    },
+    {
+      "preset": "landscape-web",
+      "aspectRatio": "16:9",
+      "width": 1920,
+      "height": 1080,
+      "targetDurationSec": 30,
+      "safeMarginPx": {
+        "top": 72,
+        "right": 96,
+        "bottom": 72,
+        "left": 96
+      }
+    }
+  ],
+  "qaGate": {
+    "noInventedClaims": true,
+    "mutedHookReadable": true,
+    "singleCallToAction": true,
+    "audioCheckedOnPhoneSpeaker": true
+  }
+}

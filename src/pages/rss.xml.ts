@@ -35,7 +35,7 @@ export function GET() {
   <channel>
     <title>Smesh.dev Blog — Engineering &amp; AI Guides</title>
     <link>${site.url}/blog/</link>
-    <description>Practical engineering guides from Haider Ali at Smesh.dev covering 14-day MVPs, AI enquiry replies, WhatsApp lead bots, internal ops consoles, and vertical video ads.</description>
+    <description>Practical engineering guides from Haider Ali at Smesh.dev covering launch readiness, 14-day MVPs, AI enquiry replies, WhatsApp lead bots, internal ops consoles, and vertical video ads — each with inline diagrams and free downloadable templates.</description>
     <language>en-us</language>
     <lastBuildDate>${lastBuild}</lastBuildDate>
     <atom:link href="${site.url}/rss.xml" rel="self" type="application/rss+xml" />

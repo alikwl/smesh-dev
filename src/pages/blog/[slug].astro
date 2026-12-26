@@ -1,5 +1,9 @@
 ---
+import fs from 'node:fs';
+import path from 'node:path';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BlogDiagram from '../../components/BlogDiagram.astro';
+import RichText from '../../components/RichText.astro';
 import { blogPosts, formatBlogDate, getWordCount } from '../../data/blog';
 import { site, contact } from '../../data/site';
 
@@ -15,7 +19,24 @@ const url = `${site.url}/blog/${post.slug}/`;
 const wordCount = getWordCount(post);
 const related = post.relatedSlugs
   .map((slug) => blogPosts.find((p) => p.slug === slug))
-  .filter((p): p is NonNullable<typeof p> => Boolean(p));
+  .filter((p): p is NonNullable<typeof p> => Boolean(p))
+  .slice(0, 3);
+
+function formatBytes(bytes: number): string {
+  if (bytes < 1024) return `${bytes} B`;
+  return `${(bytes / 1024).toFixed(1)} KB`;
+}
+
+const downloadsDir = path.resolve(process.cwd(), 'public/downloads');
+const resourceItems = (post.resources ?? []).map((r) => {
+  const fullPath = path.join(downloadsDir, r.filename);
+  const sizeBytes = fs.existsSync(fullPath) ? fs.statSync(fullPath).size : 0;
+  return {
+    ...r,
+    href: `/downloads/${r.filename}`,
+    sizeLabel: sizeBytes > 0 ? formatBytes(sizeBytes) : 'Free download',
+  };
+});
 
 const schema = {
   '@context': 'https://schema.org',
@@ -87,6 +108,27 @@ const schema = {
           </div>
         </div>
 
+        <figure class="blog-cover">
+          <img
+            src={`/images/og/${post.ogSlug}.png`}
+            alt={post.featuredAlt ?? `${post.title} — Smesh.dev`}
+            width="1200"
+            height="630"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <figcaption class="blog-cover-bar">
+            <span>
+              <strong>Free Resource Kit included</strong>
+              {resourceItems.length > 0 && ` — ${resourceItems.length} downloadable ${resourceItems.length === 1 ? 'file' : 'files'} (${resourceItems.map((r) => r.format).join(' + ')})`}
+            </span>
+            {resourceItems.length > 0 && (
+              <a class="blog-cover-jump" href="#free-resource-kit">Jump to free downloads ↓</a>
+            )}
+          </figcaption>
+        </figure>
+
         <div class="answer-block blog-answer">
           <span class="answer-label">Short answer</span>
           <p>{post.shortAnswer}</p>
@@ -102,6 +144,9 @@ const schema = {
             {post.sections.map((s) => (
               <li><a href={`#${s.id}`}>{s.heading}</a></li>
             ))}
+            {resourceItems.length > 0 && (
+              <li><a href="#free-resource-kit">Free Resource Kit ({resourceItems.length})</a></li>
+            )}
           </ol>
           <div class="blog-toc-cta">
             <p class="blog-toc-cta-label">Related service</p>
@@ -122,19 +167,19 @@ const schema = {
               <h2 id={`${section.id}-h`}>{section.heading}</h2>
               {section.blocks.map((block) => {
                 if (block.type === 'p') {
-                  return <p>{block.text}</p>;
+                  return <p><RichText text={block.text} /></p>;
                 }
                 if (block.type === 'ul') {
                   return (
                     <ul class="blog-list">
-                      {block.items.map((item) => <li>{item}</li>)}
+                      {block.items.map((item) => <li><RichText text={item} /></li>)}
                     </ul>
                   );
                 }
                 if (block.type === 'ol') {
                   return (
                     <ol class="blog-list blog-list-num">
-                      {block.items.map((item) => <li>{item}</li>)}
+                      {block.items.map((item) => <li><RichText text={item} /></li>)}
                     </ol>
                   );
                 }
@@ -142,8 +187,18 @@ const schema = {
                   return (
                     <aside class="blog-callout" aria-label={block.label}>
                       <span class="blog-callout-label">{block.label}</span>
-                      <p>{block.text}</p>
+                      <p><RichText text={block.text} /></p>
                     </aside>
+                  );
+                }
+                if (block.type === 'diagram') {
+                  return (
+                    <BlogDiagram
+                      diagramKey={block.key}
+                      label={block.label}
+                      caption={block.caption}
+                      alt={block.alt}
+                    />
                   );
                 }
                 if (block.type === 'code') {
@@ -181,6 +236,48 @@ const schema = {
               })}
             </section>
           ))}
+
+          {resourceItems.length > 0 && (
+            <section class="blog-kit" id="free-resource-kit" aria-labelledby="free-kit-title">
+              <div class="blog-kit-head">
+                <p class="blog-kit-kicker">Free Resource Kit · No email gate</p>
+                <h2 id="free-kit-title">Download the templates from this <em>guide.</em></h2>
+                <p>Grab these production-ready files directly and adapt them to your own repository or workflow — 100% free to keep and reuse.</p>
+              </div>
+
+              <div class="blog-kit-grid">
+                {resourceItems.map((item) => (
+                  <article class="blog-kit-card">
+                    <div class="blog-kit-card-top">
+                      <span class="blog-kit-fmt">{item.format}</span>
+                      <span class="blog-kit-size">{item.sizeLabel}</span>
+                    </div>
+                    <h3>{item.title}</h3>
+                    <p>{item.description}</p>
+                    <ul class="blog-kit-list">
+                      {item.includes.map((inc) => <li>{inc}</li>)}
+                    </ul>
+                    <a
+                      class="btn btn-primary blog-kit-btn"
+                      href={item.href}
+                      download={item.filename}
+                    >
+                      Download {item.format} <span aria-hidden="true">↓</span>
+                    </a>
+                    <span class="blog-kit-filename">{item.filename}</span>
+                  </article>
+                ))}
+              </div>
+
+              <div class="blog-kit-foot">
+                <p>Prefer Haider to wire this up and hand over the finished repository?</p>
+                <div class="blog-kit-foot-actions">
+                  <a class="text-link blog-kit-light-link" href="/contact/">Send a brief →</a>
+                  <a class="text-link blog-kit-light-link" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book 30-min call →</a>
+                </div>
+              </div>
+            </section>
+          )}
 
           <section class="blog-post-links" aria-label="Next steps">
             <div class="blog-link-card blog-link-card-navy">
@@ -224,28 +321,44 @@ const schema = {
         <div class="section-head">
           <div>
             <p class="kicker">Keep reading</p>
-            <h2 id="related-title">Related <em>guides.</em></h2>
+            <h2 id="related-title">Related playbooks &amp; <em>free kits.</em></h2>
           </div>
           <a class="text-link" href="/blog/">← All {blogPosts.length} blog guides</a>
         </div>
         <div class="blog-related-grid">
-          {related.map((r) => (
-            <article class="blog-card">
-              <div class="blog-card-meta">
-                <span class="blog-card-cat">{r.category}</span>
-                <span aria-hidden="true">·</span>
-                <time datetime={r.publishedAt}>{formatBlogDate(r.publishedAt)}</time>
-                <span aria-hidden="true">·</span>
-                <span>{r.readingMinutes} min read</span>
-              </div>
-              <h3><a href={`/blog/${r.slug}/`}>{r.title}</a></h3>
-              <p class="blog-card-desc">{r.description}</p>
-              <div class="blog-card-foot">
-                <span class="blog-card-num" aria-hidden="true">{r.number}</span>
-                <a class="blog-card-cta" href={`/blog/${r.slug}/`}>Read guide <span aria-hidden="true">→</span></a>
-              </div>
-            </article>
-          ))}
+          {related.map((r) => {
+            const rCount = r.resources?.length ?? 0;
+            return (
+              <article class="blog-card blog-related-card">
+                <a class="blog-card-thumb" href={`/blog/${r.slug}/`} aria-label={`Read ${r.title}`}>
+                  <img
+                    src={`/images/og/${r.ogSlug}.webp`}
+                    alt={r.featuredAlt ?? `${r.title} — Smesh.dev`}
+                    width="1200"
+                    height="630"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {rCount > 0 && (
+                    <span class="blog-card-kit-badge">+{rCount} Free</span>
+                  )}
+                </a>
+                <div class="blog-card-body">
+                  <div class="blog-card-meta">
+                    <span class="blog-card-cat">{r.category}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{r.readingMinutes} min read</span>
+                  </div>
+                  <h3><a href={`/blog/${r.slug}/`}>{r.title}</a></h3>
+                  <p class="blog-card-desc">{r.description}</p>
+                  <div class="blog-card-foot">
+                    <span class="blog-card-num" aria-hidden="true">{r.number}</span>
+                    <a class="blog-card-cta" href={`/blog/${r.slug}/`}>Read + Free Kit <span aria-hidden="true">→</span></a>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

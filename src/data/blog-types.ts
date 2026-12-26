@@ -4,7 +4,16 @@ export type BlogBlock =
   | { type: 'ol'; items: string[] }
   | { type: 'code'; label: string; lang: string; code: string }
   | { type: 'table'; caption: string; headers: string[]; rows: string[][] }
-  | { type: 'callout'; label: string; text: string };
+  | { type: 'callout'; label: string; text: string }
+  | { type: 'diagram'; key: string; label: string; caption: string; alt: string };
+
+export interface BlogResource {
+  filename: string;
+  title: string;
+  format: string;
+  description: string;
+  includes: string[];
+}
 
 export interface BlogSection {
   id: string;
@@ -28,9 +37,11 @@ export interface BlogPost {
   ogTheme: 'cream' | 'navy';
   ogPose: 'welcome' | 'thinking' | 'pointing' | 'working' | 'celebrating' | 'sleepy' | 'confused';
   ogHeadline: string; // *word* italic emphasis for OG generator
+  featuredAlt?: string;
   shortAnswer: string;
   keyTakeaways: string[];
   sections: BlogSection[];
+  resources?: BlogResource[];
   service: { href: string; label: string; pitch: string };
   demo: { href: string; label: string; note: string };
   walkthrough?: { href: string; label: string };

@@ -4,7 +4,14 @@ import Mascot from '../../components/Mascot.astro';
 import { blogPosts, blogCategories, formatBlogDate, getWordCount } from '../../data/blog';
 import { site } from '../../data/site';
 
-const sortedPosts = [...blogPosts].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
+// Sort newest first, with higher guide number winning ties (so Guide 08 features first)
+const sortedPosts = [...blogPosts].sort((a, b) => {
+  const byDate = b.publishedAt.localeCompare(a.publishedAt);
+  if (byDate !== 0) return byDate;
+  return b.number.localeCompare(a.number);
+});
+
+const totalResources = sortedPosts.reduce((sum, p) => sum + (p.resources?.length ?? 0), 0);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -13,7 +20,7 @@ const schema = {
   name: 'Smesh.dev Engineering & AI Studio Blog',
   url: `${site.url}/blog/`,
   description:
-    'Practical engineering guides from Haider Ali at Smesh.dev covering production MVPs, WhatsApp lead bots, AI enquiry workflows, internal ops consoles, and vertical video ads.',
+    'Practical engineering guides from Haider Ali at Smesh.dev covering production readiness, MVPs, WhatsApp lead bots, AI enquiry workflows, internal ops consoles, and vertical video ads — each with inline diagrams and free downloadable templates.',
   inLanguage: 'en',
   publisher: { '@id': `${site.url}/#organization` },
   author: { '@id': `${site.url}/#founder` },
@@ -21,6 +28,7 @@ const schema = {
     '@type': 'BlogPosting',
     headline: p.title,
     url: `${site.url}/blog/${p.slug}/`,
+    image: `${site.url}/images/og/${p.ogSlug}.png`,
     datePublished: p.publishedAt,
     dateModified: p.updatedAt,
     author: { '@id': `${site.url}/#founder` },
@@ -31,8 +39,8 @@ const schema = {
 ---
 
 <BaseLayout
-  title="Blog — Engineering, AI & Product Guides | Smesh.dev"
-  description="Practical guides from Smesh.dev on 14-day MVPs, AI enquiry handling, WhatsApp lead bots, internal ops consoles, one-page shops, and short video ads."
+  title="Blog — Engineering Guides & Free Kits | Smesh.dev"
+  description="Eight practical guides from Smesh.dev on launch readiness, 14-day MVPs, AI enquiry replies, WhatsApp bots, ops consoles, and video ads — with free downloads."
   path="/blog"
   breadcrumb="Blog"
   schema={schema}
@@ -40,12 +48,12 @@ const schema = {
   <section class="page-hero blog-hero">
     <div class="shell blog-hero-grid">
       <div>
-        <p class="kicker"><span class="live-dot"></span> Blog · {sortedPosts.length} published guides</p>
+        <p class="kicker"><span class="live-dot"></span> Blog · {sortedPosts.length} guides · {totalResources} free downloads</p>
         <h1>Practical notes on shipping <em>real products.</em></h1>
-        <p class="lede">Direct engineering guides written from the workbench at Smesh.dev — no filler, no invented metrics, just clear architecture, checklists, and working patterns you can apply today.</p>
+        <p class="lede">Direct engineering guides written from the workbench at Smesh.dev — paired with custom architecture diagrams and free downloadable templates, schemas, and checklists you can keep.</p>
         <div class="answer-block">
           <span class="answer-label">Short answer</span>
-          <p>The Smesh.dev blog publishes seven complete guides covering product photo video ads, grounded AI enquiry replies, one-page WhatsApp shops, 14-day MVP scoping, video ad briefs, WhatsApp lead bots, and internal operations consoles. Every guide includes code or template examples and links directly to matching demos and services.</p>
+          <p>The Smesh.dev blog publishes {sortedPosts.length} complete engineering guides covering launch readiness, 14-day MVPs, grounded AI enquiry replies, one-page WhatsApp shops, WhatsApp lead bots, internal ops consoles, and short video ads. Every guide includes a custom diagram, real code or config examples, and a Free Resource Kit you can download immediately.</p>
         </div>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#articles">Browse all {sortedPosts.length} guides</a>
@@ -53,8 +61,32 @@ const schema = {
         </div>
       </div>
       <div class="blog-hero-mascot">
-        <Mascot pose="thinking" size="md" layout="stack" align="center" caption="Seven full guides, live now. Zero fluff." animate="tilt" />
+        <Mascot pose="thinking" size="md" layout="stack" align="center" caption={`${sortedPosts.length} guides + ${totalResources} free templates. Zero fluff.`} animate="tilt" />
       </div>
+    </div>
+  </section>
+
+  <section class="blog-kit-banner" aria-label="Free Resource Kits included">
+    <div class="shell blog-kit-banner-inner">
+      <div>
+        <p class="blog-kit-banner-kicker">Free Resource Kits · No signup required</p>
+        <h2>Every guide ships with <em>downloadable files.</em></h2>
+        <p>Open any playbook below to grab copy-ready JSON schemas, SQL tables, JS helpers, ad scripts, and production QA checklists — 100% free for visitors from Instagram, LinkedIn, Threads, X, and Pinterest.</p>
+      </div>
+      <dl class="blog-kit-stats">
+        <div>
+          <dt>Guides</dt>
+          <dd>{sortedPosts.length}</dd>
+        </div>
+        <div>
+          <dt>Diagrams</dt>
+          <dd>{sortedPosts.length}</dd>
+        </div>
+        <div>
+          <dt>Free Files</dt>
+          <dd>{totalResources}</dd>
+        </div>
+      </dl>
     </div>
   </section>
 
@@ -65,7 +97,7 @@ const schema = {
           <p class="kicker">Published library · Updated Dec 2026</p>
           <h2 id="articles-title">All engineering <em>guides.</em></h2>
         </div>
-        <p class="muted">Filter by topic or read straight through. Every article is complete with concrete structure, tradeoffs, and clear next steps.</p>
+        <p class="muted">Filter by topic or read straight through. Every card includes its visual diagram and downloadable Free Resource Kit.</p>
       </div>
 
       <div class="chip-row blog-filter-row" role="group" aria-label="Filter articles by category">
@@ -85,31 +117,52 @@ const schema = {
       </p>
 
       <div class="blog-grid">
-        {sortedPosts.map((post, i) => (
-          <article
-            class:list={['blog-card', i === 0 && 'blog-card-feature']}
-            data-blog-card
-            data-category={post.category}
-          >
-            <div class="blog-card-meta">
-              <span class="blog-card-cat">{post.category}</span>
-              <span aria-hidden="true">·</span>
-              <time datetime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
-              <span aria-hidden="true">·</span>
-              <span>{post.readingMinutes} min read</span>
-            </div>
-            <h3>
-              <a href={`/blog/${post.slug}/`}>{post.title}</a>
-            </h3>
-            <p class="blog-card-desc">{post.shortAnswer}</p>
-            <div class="blog-card-foot">
-              <span class="blog-card-num" aria-hidden="true">{post.number}</span>
-              <a class="blog-card-cta" href={`/blog/${post.slug}/`}>
-                Read full guide <span aria-hidden="true">→</span>
+        {sortedPosts.map((post, i) => {
+          const kitCount = post.resources?.length ?? 0;
+          const isFeature = i === 0;
+          const isBookend = !isFeature && i === sortedPosts.length - 1 && (sortedPosts.length - 1) % 2 === 1;
+          return (
+            <article
+              class:list={['blog-card', isFeature && 'blog-card-feature', isBookend && 'blog-card-bookend']}
+              data-blog-card
+              data-category={post.category}
+            >
+              <a class="blog-card-thumb" href={`/blog/${post.slug}/`} aria-label={`Read ${post.title}`}>
+                <img
+                  src={`/images/og/${post.ogSlug}.webp`}
+                  alt={post.featuredAlt ?? `${post.title} — Smesh.dev`}
+                  width="1200"
+                  height="630"
+                  loading={i < 2 ? 'eager' : 'lazy'}
+                  decoding="async"
+                />
+                {kitCount > 0 && (
+                  <span class="blog-card-kit-badge">+{kitCount} Free {kitCount === 1 ? 'File' : 'Files'}</span>
+                )}
               </a>
-            </div>
-          </article>
-        ))}
+
+              <div class="blog-card-body">
+                <div class="blog-card-meta">
+                  <span class="blog-card-cat">{post.category}</span>
+                  <span aria-hidden="true">·</span>
+                  <time datetime={post.publishedAt}>{formatBlogDate(post.publishedAt)}</time>
+                  <span aria-hidden="true">·</span>
+                  <span>{post.readingMinutes} min read</span>
+                </div>
+                <h3>
+                  <a href={`/blog/${post.slug}/`}>{post.title}</a>
+                </h3>
+                <p class="blog-card-desc">{post.shortAnswer}</p>
+                <div class="blog-card-foot">
+                  <span class="blog-card-num" aria-hidden="true">{post.number}</span>
+                  <a class="blog-card-cta" href={`/blog/${post.slug}/`}>
+                    Read guide + Free Kit <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
     </div>
   </section>
@@ -120,7 +173,7 @@ const schema = {
       <h2>100% code ownership. <em>Direct engineer access.</em></h2>
       <div class="cta-row">
         <a class="btn btn-primary" href="/contact/">Start a Project Brief</a>
-        <a class="btn btn-cream" href="/resources/">Explore free Resources</a>
+        <a class="btn btn-cream" href="/resources/">Explore walkthroughs</a>
       </div>
     </div>
   </section>

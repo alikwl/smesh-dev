@@ -119,6 +119,17 @@ export const blogPostsPart2: BlogPost[] = [
         heading: 'Exporting vertical and landscape cuts from one script',
         blocks: [
           {
+            type: 'diagram',
+            key: 'ai-video-brief-dual-export',
+            label: 'Production Diagram · Brief to Dual Exports',
+            caption: 'One crisp five-line brief feeds a single verified script that exports cleanly into both 9:16 social cuts and 16:9 website/feed videos.',
+            alt: 'Flow from Five-Line Brief through Brand & Claims Gate into dual exports: 9:16 Vertical Cut (1080×1920) and 16:9 Landscape Cut (1920×1080).',
+          },
+          {
+            type: 'p',
+            text: 'For the exact 4-scene timing breakdown and mobile caption coordinates, jump straight to [How to turn one product photo into a vertical video ad](/blog/turn-product-photo-into-vertical-video-ad/). Once ads start driving enquiries, make sure replies keep up with our guide on [WhatsApp lead bot vs. manual replies](/blog/whatsapp-lead-bot-vs-manual-replies/) or see [Video Creation](/services/video-creation/).',
+          },
+          {
             type: 'p',
             text: 'Do not crop a finished 16:9 video down the middle to force a 9:16 Reel — important labels and headlines will slice right off the sides. Instead, lock one master script and voiceover track, then lay out two dedicated compositions inside your renderer: 1080×1920 for mobile feeds and 1920×1080 for website embeds, YouTube, and LinkedIn desktop.',
           },
@@ -177,7 +188,24 @@ Landscape (Website embed / YouTube / LinkedIn)
       label: 'Marketio pipeline ad',
       note: 'Concept sample demonstrating single-message scripting, studio audio mix, and dual-format exports.',
     },
-    relatedSlugs: ['turn-product-photo-into-vertical-video-ad', 'whatsapp-lead-bot-vs-manual-replies'],
+    featuredAlt: 'Sharp brief in, brand-safe ad out — Smesh.dev AI video ad briefing guide',
+    resources: [
+      {
+        filename: 'five-line-ai-video-ad-brief.md',
+        title: 'Five-Line AI Video Ad Brief Template',
+        format: 'MD',
+        description: 'Copy-ready five-line brief covering offer, buyer, voice, verified proof, and CTA — plus a 6-point first-draft review rubric.',
+        includes: ['5-line brief with examples', '9:16 & 16:9 export specs', 'First-draft QA rubric'],
+      },
+      {
+        filename: 'ai-video-brief-config.json',
+        title: 'Dual-Format Video Brief Config (JSON)',
+        format: 'JSON',
+        description: 'Reusable JSON brief holding brand voice guardrails, pronunciation overrides, and matching vertical + landscape export specs.',
+        includes: ['Banned claim list', 'Pronunciation overrides', 'Dual aspect-ratio presets'],
+      },
+    ],
+    relatedSlugs: ['turn-product-photo-into-vertical-video-ad', 'whatsapp-lead-bot-vs-manual-replies', 'one-page-shop-whatsapp-ordering'],
   },
   {
     number: '06',
@@ -254,6 +282,17 @@ Landscape (Website embed / YouTube / LinkedIn)
         id: 'qualifying-questions-without-annoyance',
         heading: 'Qualifying questions that help without annoying customers',
         blocks: [
+          {
+            type: 'diagram',
+            key: 'whatsapp-bot-vs-manual',
+            label: 'Routing Diagram · Bot vs. Human Matrix',
+            caption: 'Split every inbound WhatsApp enquiry into one of three lanes so repetitive FAQs move instantly while edge cases reach a human immediately.',
+            alt: 'Three-lane router diagram splitting inbound WhatsApp messages into Bot Auto (repeatable FAQ), Hybrid (max 3 qualifying questions + owner alert), and Human Direct Takeover.',
+          },
+          {
+            type: 'p',
+            text: 'For the strict JSON triage schema and fail-closed grounding policy behind Lane 1 and Lane 2, read [What an AI should reply to enquiries — and when a human takes over](/blog/ai-customer-enquiry-replies-human-handoff/). If you are still selling from a lean starter link, begin with [a one-page WhatsApp shop](/blog/one-page-shop-whatsapp-ordering/) — or explore our [AI Automation & WhatsApp Bots service](/services/ai-automation-whatsapp-bots/).',
+          },
           {
             type: 'p',
             text: 'People abandon WhatsApp bots when they feel like filling out a government tax form one text bubble at a time. Ask at most two or three light questions that directly affect your next reply — and explain briefly why you are asking.',
@@ -364,7 +403,24 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
       label: 'Auto lead-handling walkthrough',
       note: 'Step-by-step concept walkthrough showing enquiry capture, qualification, and owner notification.',
     },
-    relatedSlugs: ['ai-customer-enquiry-replies-human-handoff', 'internal-ops-console-what-to-replace-first'],
+    featuredAlt: 'Bot for repeats, human for nuance — Smesh.dev WhatsApp lead bot guide',
+    resources: [
+      {
+        filename: 'whatsapp-lead-qualification-flow.json',
+        title: 'WhatsApp Qualification Flow Config',
+        format: 'JSON',
+        description: 'Minimal 3-question lead qualification configuration with safe FAQ scope, escalation triggers, and owner alert payload fields.',
+        includes: ['Max-3 question flow', '5 human handoff triggers', 'Owner alert JSON template'],
+      },
+      {
+        filename: 'bot-vs-manual-readiness-scorecard.md',
+        title: 'Bot vs. Manual Readiness Scorecard',
+        format: 'MD',
+        description: 'Self-audit checklist to decide whether you should stay manual, add thin intake triage, or ship a full WhatsApp lead bot.',
+        includes: ['5-signal scoring rubric', 'Ready-to-use alert format', 'Decision thresholds'],
+      },
+    ],
+    relatedSlugs: ['ai-customer-enquiry-replies-human-handoff', 'internal-ops-console-what-to-replace-first', 'one-page-shop-whatsapp-ordering'],
   },
   {
     number: '07',
@@ -447,6 +503,17 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
         id: 'screens-around-daily-tasks',
         heading: 'Designing screens around the operator’s daily tasks',
         blocks: [
+          {
+            type: 'diagram',
+            key: 'ops-console-before-after',
+            label: 'Architecture Diagram · Replacing One Handoff',
+            caption: 'Replace the single costliest spreadsheet/chat bottleneck with four clean modules: daily queue, server-enforced roles, immutable audit trail, and CSV export.',
+            alt: 'Before and after diagram showing scattered chat approvals and spreadsheet versions transforming into a role-scoped ops console with Daily Queue, RBAC Roles, Audit Events, and CSV Export.',
+          },
+          {
+            type: 'p',
+            text: 'Plan the first screen on the same discipline outlined in [what a 14-day MVP should include](/blog/what-14-day-mvp-should-include/), then verify role separation and cross-tenant isolation using [The Demo-to-Production Gap](/blog/demo-to-production-gap/). Want a scoped starting screen built cleanly? See [Ops Consoles & Custom Tools](/services/ops-consoles-custom-tools/) or browse our [work showcases](/work/).',
+          },
           {
             type: 'p',
             text: 'Executives love big KPI summary tiles; operators spend eight hours processing a queue. Make the default home screen the actual work list — filtered cleanly by status, owner, and urgency — with keyboard-friendly actions and zero extra clicks to inspect context.',
@@ -542,6 +609,280 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
       label: 'Before / after design slider',
       note: 'See how clutter drops away when a screen is designed around one operator task.',
     },
-    relatedSlugs: ['ai-customer-enquiry-replies-human-handoff', 'what-14-day-mvp-should-include'],
+    featuredAlt: 'Replace one painful handoff first — Smesh.dev internal ops console guide',
+    resources: [
+      {
+        filename: 'ops-console-rbac-audit-schema.sql',
+        title: 'Starter RBAC & Audit Trail SQL Schema',
+        format: 'SQL',
+        description: 'Portable PostgreSQL schema with org-scoped users, role constraints, indexed daily queue, and append-only audit_events trigger.',
+        includes: ['4 core relational tables', 'Queue performance indexes', 'Immutable audit trigger'],
+      },
+      {
+        filename: 'spreadsheet-replacement-audit.md',
+        title: 'Handoff Cost Audit & Rollout Sheet',
+        format: 'MD',
+        description: 'Weekly handoff ranking sheet, 4-role permission matrix template, and 7-day safe spreadsheet cutover checklist.',
+        includes: ['Top-3 handoff ranker', 'RBAC permission matrix', 'Safe cutover checklist'],
+      },
+    ],
+    relatedSlugs: ['demo-to-production-gap', 'what-14-day-mvp-should-include', 'ai-customer-enquiry-replies-human-handoff'],
+  },
+  {
+    number: '08',
+    slug: 'demo-to-production-gap',
+    title: 'The Demo-to-Production Gap: 5 Engineering Checks Before Launch Week',
+    seoTitle: 'The Demo-to-Production Gap: 5 Launch Checks | Smesh.dev',
+    description:
+      'Close the demo-to-production gap with five engineering checks: tenant-safe sessions, 3-state DB tests, fail-closed errors, server-only secrets, and alerts.',
+    category: 'MVP Sprints',
+    audience: 'Founders, solo builders, and engineering teams taking a working prototype into production launch week.',
+    publishedAt: '2026-12-26',
+    updatedAt: '2026-12-26',
+    readingMinutes: 8,
+    tags: ['production-readiness', 'security', 'launch-checklist', 'multi-tenant', 'mvp'],
+    ogSlug: 'blog-demo-to-production-gap',
+    ogTheme: 'cream',
+    ogPose: 'pointing',
+    ogHeadline: 'Demo works. *Five checks before launch.*',
+    featuredAlt: 'Demo works. Five checks before launch — Smesh.dev demo-to-production engineering guide',
+    shortAnswer:
+      'A prototype proves the happy path on your laptop. Production survives real users, bad inputs, expired sessions, and other tenants probing your API. Before launch week, pass five checks: tenant-safe sessions and roles, database rules tested three ways (signed out, signed in, cross-tenant), fail-closed error handling, server-only secrets, and structured logs with alerts that fire before customers email you.',
+    keyTakeaways: [
+      'Derive userId and orgId strictly from a verified server session — never from the request body or URL.',
+      'Test every tenant-scoped database table three ways: signed out, own tenant, and cross-tenant.',
+      'Fail closed on errors, timeouts, and webhooks so broken requests never return HTTP 200 or duplicate writes.',
+      'Keep private credentials strictly server-side with separate dev, staging, and production keys.',
+      'Emit structured JSON logs with request_id and verify real alerts before announcing launch week.',
+    ],
+    sections: [
+      {
+        id: 'why-demos-break',
+        heading: 'Why working demos fail in launch week',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Almost every launch-week outage follows the same pattern. The happy path worked perfectly in a screen recording. One founder account, clean seed data, fast local Wi-Fi, zero concurrent requests. Then twenty real users sign up on mobile networks, paste unexpected text, double-tap a submit button, or share a URL with a teammate.',
+          },
+          {
+            type: 'p',
+            text: 'Closing the gap does not require enterprise bureaucracy or months of rewriting. If you scoped your release tightly using [what a 14-day MVP should include](/blog/what-14-day-mvp-should-include/), five focused engineering checks turn a fragile demo into software you can launch calmly and hand off with confidence.',
+          },
+          {
+            type: 'diagram',
+            key: 'demo-to-production-stack',
+            label: 'Architecture Diagram · 5-Layer Readiness Stack',
+            caption: 'Five layered engineering gates between a local working demo and a safe public launch.',
+            alt: 'Five-layer stack diagram from bottom to top: Check 01 Tenant-Safe Sessions & Roles, Check 02 DB Rules Tested 3 Ways, Check 03 Fail-Closed Error Handling, Check 04 Server-Only Secrets & Envs, Check 05 Structured Logs & Alerts.',
+          },
+        ],
+      },
+      {
+        id: 'check-1-tenant-safe-sessions',
+        heading: 'Check 1: Tenant-safe sessions and server-side roles',
+        blocks: [
+          {
+            type: 'p',
+            text: 'The single most common bug in AI-assisted prototypes is trusting client-supplied identity fields. A frontend sends { orgId, userId, role } inside a POST body, and the backend writes straight to the database. Anyone inspecting network traffic can swap one UUID and read or overwrite another customer’s workspace.',
+          },
+          {
+            type: 'p',
+            text: 'Fix this at the request boundary. Issue signed HttpOnly, Secure, SameSite cookies (or short-lived verified tokens), resolve the active user and tenant strictly on the server, and enforce role checks inside every mutating handler. Hiding a delete button in React or Astro is interface polish — never authorization.',
+          },
+          {
+            type: 'code',
+            label: 'TypeScript · Derive tenant & role strictly from verified session',
+            lang: 'ts',
+            code: `export async function approveOrder(req: Request, orderId: string) {
+  const session = await verifySessionCookie(req);
+  if (!session) return new Response('Unauthorized', { status: 401 });
+
+  // Server checks role — never trust req.body.role or req.body.orgId
+  if (!['owner', 'manager'].includes(session.role)) {
+    return new Response('Forbidden', { status: 403 });
+  }
+
+  const updated = await db.query(
+    \`UPDATE orders
+        SET status = 'approved', approved_by = $1, updated_at = now()
+      WHERE id = $2 AND org_id = $3 AND status = 'in_review'
+      RETURNING id\`,
+    [session.userId, orderId, session.orgId]
+  );
+
+  if (updated.rowCount === 0) {
+    return new Response('Not found', { status: 404 });
+  }
+  return Response.json({ id: updated.rows[0].id, status: 'approved' });
+}`,
+          },
+          {
+            type: 'callout',
+            label: 'Pair with role design',
+            text: 'Keep role names small and explicit (owner, manager, operator, viewer). For a starter PostgreSQL schema with append-only audit events, grab the template inside our [internal ops console guide](/blog/internal-ops-console-what-to-replace-first/).',
+          },
+        ],
+      },
+      {
+        id: 'check-2-db-rules-three-ways',
+        heading: 'Check 2: Database access rules tested three ways',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Reading a SQL policy or repository helper once is not verification. Multi-tenant bugs hide inside secondary endpoints: CSV exports, search filters, pagination cursors, and background jobs that accidentally forget WHERE org_id = $1. Even with PostgreSQL row-level security enabled, a single query executed with an overly privileged connection bypasses isolation.',
+          },
+          {
+            type: 'p',
+            text: 'Before launch week, write a short automated integration check that runs against every table holding customer records across exactly three states:',
+          },
+          {
+            type: 'table',
+            caption: 'Mandatory 3-state database access test matrix',
+            headers: ['Test State', 'Request Setup', 'Required Outcome'],
+            rows: [
+              ['Signed out', 'No cookie / expired token calling list, get, export, and mutate routes', 'HTTP 401 and zero records returned or mutated'],
+              ['Signed in (own tenant)', 'Valid Tenant A session querying Tenant A record IDs', 'HTTP 200 with only Tenant A rows matching session.orgId'],
+              ['Cross-tenant', 'Valid Tenant A session requesting Tenant B record IDs or filters', 'HTTP 403 or 404 and zero Tenant B rows leaked'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Run those three assertions inside CI on every pull request that touches schema or API code. It takes less than an hour to write once and catches the exact class of breach that destroys customer trust overnight.',
+          },
+        ],
+      },
+      {
+        id: 'check-3-fail-closed-errors',
+        heading: 'Check 3: Fail-closed error handling and idempotency',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Prototypes love failing open. An external payment or AI call throws an exception, an empty catch block swallows it, and the endpoint returns HTTP 200 with a blank string. Customers think their order went through. Your AI assistant replies with a hallucinated guess instead of escalating — the exact failure we prevent in [AI customer enquiry replies and human handoff](/blog/ai-customer-enquiry-replies-human-handoff/).',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Ban empty catch blocks: every caught error must either recover cleanly with a documented fallback or return a non-2xx status and log the cause.',
+              'Set explicit timeouts on every outbound HTTP, LLM, and database call (for example, 5s DB, 8s REST, 25s model generation) so hung upstreams do not exhaust server workers.',
+              'Require idempotency keys on order creation, checkout, and webhook endpoints so mobile double-taps or webhook retries never create duplicate records.',
+              'Return calm, actionable messages to users ("Could not confirm payment — please try again") while keeping stack traces and SQL strictly in server logs.',
+            ],
+          },
+          {
+            type: 'code',
+            label: 'TypeScript · Fail-closed fetch with timeout and safe error return',
+            lang: 'ts',
+            code: `export async function callUpstreamJson<T>(url: string, body: unknown, timeoutMs = 8000): Promise<T> {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+
+  if (!res.ok) {
+    throw new Error('UPSTREAM_' + res.status);
+  }
+  return (await res.json()) as T;
+}
+// Caller catches error -> logs request_id -> queues human fallback or returns 502/503.`,
+          },
+        ],
+      },
+      {
+        id: 'check-4-server-only-secrets',
+        heading: 'Check 4: Server-only secrets and environment separation',
+        blocks: [
+          {
+            type: 'p',
+            text: 'If a private API key ships inside a browser bundle once, assume it is compromised forever — removing it in the next commit leaves it inside Git history and cached CDN scripts. Modern frontend frameworks expose any variable carrying a public prefix (such as PUBLIC_, NEXT_PUBLIC_, or VITE_) directly to every visitor.',
+          },
+          {
+            type: 'ol',
+            items: [
+              'Maintain three distinct environments: development, staging, and production — each with its own database, API keys, and webhook signing secrets.',
+              'Never commit real .env files. Commit only .env.example listing variable names with safe placeholder comments.',
+              'Enable automated secret scanning on pull requests and run a post-build grep over your client dist bundle to confirm zero private keys leaked.',
+              'Write a five-line key rotation runbook so you can revoke a compromised token in two minutes without guessing which hosting screens hold copies.',
+            ],
+          },
+          {
+            type: 'callout',
+            label: 'Quick bundle sanity check',
+            text: 'Before pushing a release, search your compiled client directory for live prefixes (sk_, live_, BEGIN PRIVATE KEY, or private email addresses). Zero hits takes three seconds to verify.',
+          },
+        ],
+      },
+      {
+        id: 'check-5-logs-and-alerts',
+        heading: 'Check 5: Structured logs and alerts before customers email you',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Finding out your signup form broke from an angry WhatsApp message four hours later is avoidable. You do not need an expensive observability platform on day one — you need single-line JSON logs with consistent fields, automatic redaction of secrets and PII, and four simple alerts routed to an inbox or channel you actually check.',
+          },
+          {
+            type: 'code',
+            label: 'JSON · Minimum structured log line emitted per API request',
+            lang: 'json',
+            code: `{
+  "timestamp": "2026-12-26T07:42:11.204Z",
+  "level": "error",
+  "request_id": "req_01jfa9c4x2",
+  "service": "orders-api",
+  "route": "POST /api/orders",
+  "status": 502,
+  "latency_ms": 8014,
+  "org_id": "org_74c2",
+  "error_code": "UPSTREAM_TIMEOUT"
+}`,
+          },
+          {
+            type: 'ul',
+            items: [
+              'Alert 1 — HTTP 5xx rate exceeds 1% over 5 minutes (page at 3%).',
+              'Alert 2 — API p95 latency stays above 1,200ms over 10 minutes.',
+              'Alert 3 — Webhook signature verification fails 3+ times in 5 minutes.',
+              'Alert 4 — Any background job or scheduled task fails silently.',
+            ],
+          },
+          {
+            type: 'p',
+            text: 'Trigger one synthetic test alert on staging during launch prep and confirm it actually arrives on your phone. An alert rule you never test is wishful thinking. And keep one clean rollback tag documented right next to your sign-off notes so reverting a bad deploy takes seconds instead of guesswork.',
+          },
+          {
+            type: 'p',
+            text: 'Want a second pair of engineering eyes before you announce launch week? Walk through how we handle [production architecture and handoffs](/process/), browse our [MVP Sprints service](/services/mvp-sprints/), or send a short brief through [Contact](/contact/) with your stack and launch window.',
+          },
+        ],
+      },
+    ],
+    resources: [
+      {
+        filename: 'demo-to-production-5-check-audit.md',
+        title: '5-Check Launch Sign-Off Audit Sheet',
+        format: 'MD',
+        description: 'Printable pre-launch verification sheet covering sessions, 3-state DB tests, fail-closed errors, secrets, logs, and rollback sign-off.',
+        includes: ['20 actionable pass/fail checks', 'All 5 engineering gates', 'Rollback sign-off block'],
+      },
+      {
+        filename: 'production-readiness-config.json',
+        title: 'Production Readiness Policy Config (JSON)',
+        format: 'JSON',
+        description: 'Reusable baseline defining the 3-state access test matrix, server-only secret boundaries, JSON log fields, timeouts, and alert thresholds.',
+        includes: ['3-state access matrix', 'Log redaction key list', '4 launch alert thresholds'],
+      },
+    ],
+    service: {
+      href: '/services/mvp-sprints/',
+      label: 'MVP & Product Sprints',
+      pitch: 'Have a working prototype that needs real auth, tenant isolation, clean errors, and a production deploy before launch week? Let’s harden and ship it together.',
+    },
+    demo: {
+      href: '/demos/#tech-website-explainer',
+      label: 'Tech website explainer sample',
+      note: 'See how a production SaaS story communicates security, ownership, and architecture clearly.',
+    },
+    relatedSlugs: ['what-14-day-mvp-should-include', 'internal-ops-console-what-to-replace-first', 'ai-customer-enquiry-replies-human-handoff'],
   },
 ];
