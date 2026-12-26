@@ -43,7 +43,17 @@ Starting prices and timelines are listed on each service page and in the package
 - Photo-to-ad with voiceover using Gemini and Google AI Studio: https://smesh.dev/resources/photo-to-ad-with-voiceover/
 - Customer enquiry handling with Claude: https://smesh.dev/resources/customer-enquiry-handling-with-claude/
 - No-code one-page shop site with Claude: https://smesh.dev/resources/one-page-shop-with-claude/
-- Blog (seven upcoming article outlines, shared for review; not yet published): https://smesh.dev/blog/
+- Blog (seven complete engineering and AI studio guides): https://smesh.dev/blog/
+- RSS feed: https://smesh.dev/rss.xml
+
+## Blog guides
+- How to turn one product photo into a vertical video ad: https://smesh.dev/blog/turn-product-photo-into-vertical-video-ad/
+- What an AI should reply to enquiries — and when a human takes over: https://smesh.dev/blog/ai-customer-enquiry-replies-human-handoff/
+- Is a one-page shop with WhatsApp ordering enough to start selling?: https://smesh.dev/blog/one-page-shop-whatsapp-ordering/
+- What a 14-day MVP should include before you build the full product: https://smesh.dev/blog/what-14-day-mvp-should-include/
+- How to brief an AI video ad so it sounds like your brand: https://smesh.dev/blog/how-to-brief-an-ai-video-ad/
+- When you need a WhatsApp lead bot instead of faster manual replies: https://smesh.dev/blog/whatsapp-lead-bot-vs-manual-replies/
+- What an internal operations console should replace first: https://smesh.dev/blog/internal-ops-console-what-to-replace-first/
 
 ## Legal and trust
 - Privacy Policy: https://smesh.dev/privacy/
