@@ -266,6 +266,20 @@ const videoSchemas = slides.map((s) => ({
   duration: 'PT5S',
   publisher: { '@id': `${site.url}/#organization` },
 }));
+
+const heroReelSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Smesh.dev animated ads studio reel — Motion stops the thumb',
+  description:
+    'A 10-second landscape studio reel for Smesh.dev animated ads. It opens on the line “Motion stops the thumb,” shows a mock browser ad with a glowing red Claim Offer button, then shows feed formats and a closing call to action.',
+  thumbnailUrl: `${site.url}/images/animated-ads/animated-ads-hero-poster.webp`,
+  contentUrl: `${site.url}/videos/animated-ads/animated-ads-hero.mp4`,
+  embedUrl: `${site.url}/services/animated-ads/`,
+  uploadDate: '2026-12-26',
+  duration: 'PT10S',
+  publisher: { '@id': `${site.url}/#organization` },
+};
 ---
 
 <BaseLayout
@@ -274,7 +288,7 @@ const videoSchemas = slides.map((s) => ({
   path="/services/animated-ads"
   ogSlug="services-animated-ads"
   breadcrumb="Animated Ads"
-  schema={[serviceSchema, breadcrumbSchema, faqSchema, ...videoSchemas]}
+  schema={[serviceSchema, breadcrumbSchema, faqSchema, heroReelSchema, ...videoSchemas]}
 >
   <section class="aa-hero">
     <div class="shell">
@@ -293,61 +307,48 @@ const videoSchemas = slides.map((s) => ({
           <p class="aa-lede">
             Scroll-stopping 4:5 looping carousels, matching static stills, native LinkedIn PDFs, and voiced 9:16 video ads—built directly by Haider Ali with <strong>100% asset ownership</strong>.
           </p>
+          <div class="aa-cta-row">
+            <a class="btn btn-primary" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
+            <a class="btn btn-navy" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book 30-Min Call</a>
+            <a class="btn btn-ghost" href="#free-brief-kit">Free Ad Brief Kit ↓</a>
+          </div>
+
+      <figure class="aa-reel">
+        <div class="aa-reel-frame">
+          <video
+            id="aa-hero-reel"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata"
+            poster="/images/animated-ads/animated-ads-hero-poster.webp"
+            width="1920"
+            height="1080"
+            aria-label="Ten-second landscape studio reel for Smesh.dev animated ads"
+          >
+            <source src="/videos/animated-ads/animated-ads-hero.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption class="aa-reel-bar">
+          <span class="aa-reel-badge">10s Studio Reel · 60fps</span>
+          <button type="button" class="aa-reel-toggle" data-aa-reel-toggle aria-controls="aa-hero-reel" aria-pressed="false">Pause</button>
+        </figcaption>
+      </figure>
+
           <div class="answer-block">
             <span class="answer-label">Direct studio service</span>
             <p>
               Watch all 7 live animated slides below (6 clearly labeled industry concept samples plus the Smesh.dev reveal frame), inspect the high-res stills, listen to 3 voiced vertical video ads, and download the free creative brief and pre-boost checklist with zero signup.
             </p>
           </div>
-          <div class="aa-cta-row">
-            <a class="btn btn-primary" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a>
-            <a class="btn btn-navy" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book 30-Min Call</a>
-            <a class="btn btn-ghost" href="#free-brief-kit">Free Ad Brief Kit ↓</a>
-          </div>
           <p class="aa-contact-line">
             Or <a href="/contact/">send a project brief</a> · Email <a href="mailto:hello@smesh.dev">hello@smesh.dev</a> · {contact.responseTime}
           </p>
         </div>
 
-        <div class="aa-hero-stage">
-          <div class="aa-mac-frame">
-            <div class="aa-mac-bar" aria-hidden="true">
-              <span class="aa-dots"><i></i><i></i><i></i></span>
-              <span class="aa-mac-url">smesh.dev/animated-ads · 4:5 live loop</span>
-              <span class="aa-badge-dark">Concept sample</span>
-            </div>
-            <div class="aa-hero-media">
-              <video
-                autoplay
-                muted
-                loop
-                playsinline
-                preload="auto"
-                data-autoplay-loop
-                poster="/images/animated-ads/slide-01.webp"
-                width="1080"
-                height="1350"
-                aria-label="Preview loop of Kora Roast concept sample animated ad slide"
-              >
-                <source src="/videos/animated-ads/slide-01.mp4" type="video/mp4" />
-              </video>
-            </div>
-            <div class="aa-hero-caption">
-              <span><strong>01 / 07</strong> · Kora Roast · 5.0s seamless loop</span>
-              <a href="#live-carousel-demos">Watch all 7 ↓</a>
-            </div>
-          </div>
-          <img
-            class="aa-hero-mascot"
-            src="/images/mascot/mascot-pointing.webp"
-            alt="Smesh.dev 3D clay mascot pointing toward the live animated ad carousel demo"
-            width="640"
-            height="640"
-            loading="eager"
-            decoding="async"
-          />
-        </div>
       </div>
+
     </div>
   </section>
 
@@ -816,6 +817,33 @@ const videoSchemas = slides.map((s) => ({
       }
     });
   });
+
+
+  const reel = document.getElementById('aa-hero-reel');
+  const reelBtn = document.querySelector('[data-aa-reel-toggle]');
+  const syncReelBtn = () => {
+    if (!reel || !reelBtn) return;
+    const paused = reel.paused;
+    reelBtn.textContent = paused ? 'Play' : 'Pause';
+    reelBtn.setAttribute('aria-pressed', String(paused));
+    reelBtn.setAttribute('aria-label', paused ? 'Play the 10-second studio reel' : 'Pause the 10-second studio reel');
+  };
+  if (reel && reelBtn) {
+    reel.muted = true;
+    if (reduced) {
+      reel.pause();
+    } else {
+      const attempt = reel.play();
+      if (attempt && typeof attempt.catch === 'function') attempt.catch(() => {});
+    }
+    reel.addEventListener('play', syncReelBtn);
+    reel.addEventListener('pause', syncReelBtn);
+    reelBtn.addEventListener('click', () => {
+      if (reel.paused) reel.play().catch(() => {});
+      else reel.pause();
+    });
+    syncReelBtn();
+  }
 
   const dialog = document.getElementById('aa-lightbox');
   const lbImg = document.getElementById('aa-lb-img');
@@ -2260,4 +2288,104 @@ const videoSchemas = slides.map((s) => ({
       right: 8px;
     }
   }
+
+  .aa-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .aa-reel {
+    margin: 28px 0 0;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .aa-reel-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0b1220;
+    border: 1px solid rgba(243, 231, 220, 0.16);
+    border-bottom: 0;
+    border-radius: 18px 18px 0 0;
+    overflow: hidden;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 28px 60px rgba(11, 18, 32, 0.28);
+  }
+
+  .aa-reel-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #0b1220;
+  }
+
+  .aa-reel-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 0;
+    padding: 8px 12px;
+    background: #0b1220;
+    border: 1px solid rgba(243, 231, 220, 0.16);
+    border-top: 1px solid rgba(243, 231, 220, 0.1);
+    border-radius: 0 0 18px 18px;
+    box-shadow: 0 18px 40px rgba(11, 18, 32, 0.18);
+  }
+
+  .aa-reel-badge {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #f3e7dc;
+    border: 1px solid rgba(243, 231, 220, 0.28);
+    border-radius: 999px;
+    padding: 4px 9px;
+    white-space: nowrap;
+  }
+
+  .aa-reel-toggle {
+    appearance: none;
+    border: 1px solid rgba(243, 231, 220, 0.32);
+    background: rgba(243, 231, 220, 0.06);
+    color: #f3e7dc;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border-radius: 999px;
+    padding: 5px 12px;
+    cursor: pointer;
+    min-height: 32px;
+  }
+
+  .aa-reel-toggle:hover,
+  .aa-reel-toggle:focus-visible {
+    border-color: #f3e7dc;
+    outline: none;
+  }
+
+  .aa-reel-toggle:focus-visible {
+    box-shadow: 0 0 0 3px rgba(196, 48, 58, 0.45);
+  }
+
+  @media (max-width: 720px) {
+    .aa-reel {
+      margin-top: 20px;
+    }
+
+    .aa-reel-frame {
+      border-radius: 14px 14px 0 0;
+    }
+
+    .aa-reel-bar {
+      border-radius: 0 0 14px 14px;
+      padding: 8px 10px;
+    }
+  }
+
 </style>
