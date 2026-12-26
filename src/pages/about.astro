@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import SocialCards from '../components/SocialCards.astro';
 import { site } from '../data/site';
 
 const stack = [
@@ -88,17 +89,7 @@ const stack = [
   <section class="section">
     <div class="shell" data-reveal>
       <h2>Verified links</h2>
-      <div class="socials" style="margin-top:1rem;">
-        <a class="btn btn-ghost" href={site.socials.linkedin}>LinkedIn</a>
-        <a class="btn btn-ghost" href={site.socials.linkedinStudio}>LinkedIn Studio</a>
-        <a class="btn btn-ghost" href={site.socials.x}>X</a>
-        <a class="btn btn-ghost" href={site.socials.instagram}>Instagram</a>
-        <a class="btn btn-ghost" href={site.socials.instagramStudio}>Instagram Studio</a>
-        <a class="btn btn-ghost" href={site.socials.threads}>Threads</a>
-        <a class="btn btn-ghost" href={site.socials.threadsStudio}>Threads Studio</a>
-        <a class="btn btn-ghost" href={site.socials.pinterest}>Pinterest</a>
-        <a class="btn btn-ghost" href={site.socials.github}>GitHub</a>
-      </div>
+      <SocialCards order="about" />
     </div>
   </section>
 </BaseLayout>
