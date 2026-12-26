@@ -3,7 +3,7 @@
   <channel>
     <title>Smesh.dev Blog — Engineering &amp; AI Guides</title>
     <link>https://smesh.dev/blog/</link>
-    <description>Practical engineering guides from Haider Ali at Smesh.dev covering 14-day MVPs, AI enquiry replies, WhatsApp lead bots, internal ops consoles, and vertical video ads.</description>
+    <description>Practical engineering guides from Haider Ali at Smesh.dev covering launch readiness, 14-day MVPs, AI enquiry replies, WhatsApp lead bots, internal ops consoles, and vertical video ads — each with inline diagrams and free downloadable templates.</description>
     <language>en-us</language>
     <lastBuildDate>Sat, 26 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://smesh.dev/rss.xml" rel="self" type="application/rss+xml" />
@@ -14,6 +14,15 @@
       <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
       <category>Internal Tools</category>
       <description>Choose the first workflow for an internal ops console: spot costly spreadsheet handoffs, plan role permissions and audit trails, and roll out cleanly.</description>
+      <author>ali.kwl@live.com (Haider Ali)</author>
+    </item>
+    <item>
+      <title>The Demo-to-Production Gap: 5 Engineering Checks Before Launch Week</title>
+      <link>https://smesh.dev/blog/demo-to-production-gap/</link>
+      <guid isPermaLink="true">https://smesh.dev/blog/demo-to-production-gap/</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+      <category>MVP Sprints</category>
+      <description>Close the demo-to-production gap with five engineering checks: tenant-safe sessions, 3-state DB tests, fail-closed errors, server-only secrets, and alerts.</description>
       <author>ali.kwl@live.com (Haider Ali)</author>
     </item>
     <item>

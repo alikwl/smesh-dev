@@ -1,0 +1,100 @@
+{
+  "title": "Demo-to-Production Readiness Policy Config",
+  "description": "Reusable baseline for structured logging, alert thresholds, secret boundaries, and 3-state access tests.",
+  "accessTestMatrix": [
+    {
+      "state": "signed_out",
+      "expectedStatus": 401,
+      "expectedRows": 0
+    },
+    {
+      "state": "signed_in_own_tenant",
+      "expectedStatus": 200,
+      "mustMatchSessionOrgId": true
+    },
+    {
+      "state": "signed_in_other_tenant",
+      "expectedStatus": [
+        403,
+        404
+      ],
+      "expectedRows": 0
+    }
+  ],
+  "secretBoundaries": {
+    "serverOnly": [
+      "DATABASE_URL",
+      "SESSION_SECRET",
+      "PAYMENT_WEBHOOK_SECRET",
+      "AI_PROVIDER_API_KEY",
+      "EMAIL_SMTP_PASSWORD"
+    ],
+    "forbiddenClientPrefixes": [
+      "PUBLIC_",
+      "NEXT_PUBLIC_",
+      "VITE_",
+      "EXPO_PUBLIC_"
+    ],
+    "requireSeparateKeysPerEnv": [
+      "development",
+      "staging",
+      "production"
+    ]
+  },
+  "structuredLogSchema": {
+    "requiredFields": [
+      "timestamp",
+      "level",
+      "request_id",
+      "service",
+      "route",
+      "status",
+      "latency_ms"
+    ],
+    "optionalContextFields": [
+      "org_id",
+      "user_id",
+      "error_code"
+    ],
+    "redactedKeys": [
+      "password",
+      "token",
+      "authorization",
+      "cookie",
+      "api_key",
+      "secret",
+      "card_number"
+    ]
+  },
+  "alertThresholds": [
+    {
+      "metric": "http_5xx_rate_percent",
+      "window": "5m",
+      "warnAt": 1,
+      "pageAt": 3
+    },
+    {
+      "metric": "api_p95_latency_ms",
+      "window": "10m",
+      "warnAt": 1200,
+      "pageAt": 3000
+    },
+    {
+      "metric": "webhook_signature_failures",
+      "window": "5m",
+      "warnAt": 3,
+      "pageAt": 10
+    },
+    {
+      "metric": "failed_background_jobs",
+      "window": "15m",
+      "warnAt": 1,
+      "pageAt": 5
+    }
+  ],
+  "httpTimeoutsMs": {
+    "defaultExternalFetch": 8000,
+    "llmGeneration": 25000,
+    "databaseQuery": 5000
+  }
+}

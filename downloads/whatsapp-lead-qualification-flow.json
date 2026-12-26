@@ -1,0 +1,52 @@
+{
+  "title": "WhatsApp Lead Bot Qualification & Handoff Config",
+  "description": "Minimal 3-question qualification flow designed to keep leads moving without annoying buyers.",
+  "policy": {
+    "maxQualificationQuestions": 3,
+    "allowPriceInvention": false,
+    "defaultOnError": "route_to_human",
+    "quietHoursBehavior": "acknowledge_once_and_queue_for_morning"
+  },
+  "safeAutoAnswers": [
+    "business_hours",
+    "service_area_or_delivery_cities",
+    "starting_price_range_from_published_sheet",
+    "booking_link"
+  ],
+  "qualificationSteps": [
+    {
+      "id": "q1_need",
+      "prompt": "Hi! Thanks for messaging [Brand]. What are you looking to buy or build?",
+      "captures": "service_or_product"
+    },
+    {
+      "id": "q2_timing",
+      "prompt": "Got it. When do you ideally want this ready or delivered?",
+      "captures": "timeline"
+    },
+    {
+      "id": "q3_scope",
+      "prompt": "Last quick detail — rough quantity, city, or budget range so I point you to the right option?",
+      "captures": "scope_or_budget"
+    }
+  ],
+  "handoffTriggers": [
+    "custom_pricing_or_discount_request",
+    "complaint_or_urgent_support",
+    "refund_or_cancellation",
+    "confidence_below_0_85",
+    "user_types_human_or_call"
+  ],
+  "ownerAlertTemplate": {
+    "channel": "owner_whatsapp_or_internal_queue",
+    "fields": [
+      "customer_name",
+      "phone",
+      "service_or_product",
+      "timeline",
+      "scope_or_budget",
+      "handoff_reason",
+      "chat_summary_1_line"
+    ]
+  }
+}

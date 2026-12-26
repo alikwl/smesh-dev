@@ -43,7 +43,7 @@ Starting prices and timelines are listed on each service page and in the package
 - Photo-to-ad with voiceover using Gemini and Google AI Studio: https://smesh.dev/resources/photo-to-ad-with-voiceover/
 - Customer enquiry handling with Claude: https://smesh.dev/resources/customer-enquiry-handling-with-claude/
 - No-code one-page shop site with Claude: https://smesh.dev/resources/one-page-shop-with-claude/
-- Blog (seven complete engineering and AI studio guides): https://smesh.dev/blog/
+- Blog (eight complete engineering guides with featured images, inline SVG diagrams, and 16 free downloadable files): https://smesh.dev/blog/
 - RSS feed: https://smesh.dev/rss.xml
 
 ## Blog guides
@@ -54,6 +54,11 @@ Starting prices and timelines are listed on each service page and in the package
 - How to brief an AI video ad so it sounds like your brand: https://smesh.dev/blog/how-to-brief-an-ai-video-ad/
 - When you need a WhatsApp lead bot instead of faster manual replies: https://smesh.dev/blog/whatsapp-lead-bot-vs-manual-replies/
 - What an internal operations console should replace first: https://smesh.dev/blog/internal-ops-console-what-to-replace-first/
+- The Demo-to-Production Gap: 5 Engineering Checks Before Launch Week: https://smesh.dev/blog/demo-to-production-gap/
+
+## Free downloadable resource kits
+- Every blog guide includes 2 free, no-signup downloads in `/downloads/` (JSON schemas, SQL starter tables, JavaScript helpers, video ad briefs, and production QA checklists).
+- Examples: https://smesh.dev/downloads/demo-to-production-5-check-audit.md , https://smesh.dev/downloads/production-readiness-config.json , https://smesh.dev/downloads/ai-enquiry-triage-schema.json , https://smesh.dev/downloads/ops-console-rbac-audit-schema.sql
 
 ## Legal and trust
 - Privacy Policy: https://smesh.dev/privacy/
