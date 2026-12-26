@@ -701,3 +701,13 @@
   }
   .ai-scene [data-ai-step] { transition: none; }
 }
+
+@media (max-width: 640px) {
+  .hero-studio { padding-top: 1.3rem; }
+  .hero-studio-grid { gap: 1.2rem; }
+  .hero-studio h1 { font-size: clamp(2.2rem, 10.2vw, 2.7rem); }
+  .hero-studio .lede { margin-top: 0.8rem; font-size: 0.98rem; line-height: 1.5; }
+  .hero-studio-actions { margin-top: 1.1rem; }
+  .hero-studio-actions .btn { min-height: 46px; padding-block: 0.7rem; }
+  .trust-pills { margin-top: 0.9rem; }
+}
