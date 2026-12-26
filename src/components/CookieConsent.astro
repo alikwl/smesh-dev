@@ -40,74 +40,132 @@
   </div>
 </div>
 
-<script>
-  const KEY = 'smesh_cookie_consent';
-  const banner = document.querySelector('[data-cookie-banner]');
-  const prefs = document.querySelector('[data-cookie-prefs]');
-  const toggle = document.querySelector('[data-cookie-toggle]');
-  const analytics = document.querySelector('[data-cookie-analytics]');
+<script is:inline>
+  /* Cookie notice controller. Plain inline script + delegated listeners so the
+     close / decline / accept buttons work in every mobile and in-app WebView.
+     The banner is ALWAYS hidden in the DOM before any storage write is attempted. */
+  (function () {
+    if (window.__smeshCookieConsentBound) return;
+    window.__smeshCookieConsentBound = true;
 
-  function readChoice() {
-    try {
-      const raw = localStorage.getItem(KEY);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
+    var KEY = 'smesh_cookie_consent';
+
+    function bannerEl() { return document.querySelector('[data-cookie-banner]'); }
+
+    function parse(raw) {
+      if (!raw) return null;
+      try { return JSON.parse(raw); } catch (e) { return { decision: 'saved' }; }
+    }
+
+    function readChoice() {
+      var v = null;
+      try { v = parse(localStorage.getItem(KEY)); } catch (e) {}
+      if (v) return v;
+      try { v = parse(sessionStorage.getItem(KEY)); } catch (e) {}
+      if (v) return v;
+      try {
+        var m = document.cookie.match(/(?:^|;\s*)smesh_cookie_consent=([^;]*)/);
+        if (m) v = parse(decodeURIComponent(m[1]));
+      } catch (e) {}
+      return v;
+    }
+
+    function writeChoice(choice) {
+      var payload;
+      try {
+        payload = JSON.stringify({
+          essential: true,
+          analytics: Boolean(choice && choice.analytics),
+          decision: choice && choice.decision,
+          updatedAt: new Date().toISOString()
+        });
+      } catch (e) { payload = '{"essential":true}'; }
+      try { localStorage.setItem(KEY, payload); } catch (e) {}
+      try { sessionStorage.setItem(KEY, payload); } catch (e) {}
+      try { document.cookie = KEY + '=' + encodeURIComponent(payload) + '; path=/; max-age=31536000; SameSite=Lax'; } catch (e) {}
+      try {
+        window.dispatchEvent(new CustomEvent('smesh:cookie-consent', { detail: choice }));
+      } catch (e) {}
+    }
+
+    function setPrefs(open) {
+      var prefs = document.querySelector('[data-cookie-prefs]');
+      var toggle = document.querySelector('[data-cookie-toggle]');
+      if (prefs) prefs.hidden = !open;
+      if (toggle) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    function hideBanner() {
+      var banner = bannerEl();
+      if (document.body) document.body.classList.remove('cookie-pending');
+      if (banner) {
+        banner.hidden = true;
+        banner.style.setProperty('display', 'none', 'important');
+        banner.setAttribute('aria-hidden', 'true');
+        banner.setAttribute('data-cookie-dismissed', '');
+        banner.classList.add('is-dismissed');
+      }
+      setPrefs(false);
+    }
+
+    function showBanner(openSettings) {
+      var banner = bannerEl();
+      if (!banner) return;
+      banner.classList.remove('is-dismissed');
+      banner.removeAttribute('data-cookie-dismissed');
+      banner.removeAttribute('aria-hidden');
+      banner.style.removeProperty('display');
+      banner.hidden = false;
+      var saved = readChoice();
+      var analytics = document.querySelector('[data-cookie-analytics]');
+      if (analytics) analytics.checked = Boolean(saved && saved.analytics);
+      setPrefs(Boolean(openSettings));
+    }
+
+    function closestAttr(node, attr) {
+      while (node && node !== document) {
+        if (node.nodeType === 1 && node.hasAttribute && node.hasAttribute(attr)) return node;
+        node = node.parentNode;
+      }
       return null;
     }
-  }
 
-  function writeChoice(choice) {
-    localStorage.setItem(KEY, JSON.stringify({ ...choice, updatedAt: new Date().toISOString() }));
-    window.dispatchEvent(new CustomEvent('smesh:cookie-consent', { detail: choice }));
-  }
+    function onActivate(event) {
+      var t = event.target;
+      if (!t) return;
+      if (t.nodeType !== 1) t = t.parentNode;
+      if (closestAttr(t, 'data-cookie-close')) {
+        // Closing without a choice does not count as consent, and does not block the page.
+        hideBanner();
+      } else if (closestAttr(t, 'data-cookie-decline')) {
+        hideBanner();
+        writeChoice({ essential: true, analytics: false, decision: 'declined' });
+      } else if (closestAttr(t, 'data-cookie-accept')) {
+        hideBanner();
+        writeChoice({ essential: true, analytics: false, decision: 'understood' });
+      } else if (closestAttr(t, 'data-cookie-save')) {
+        var analytics = document.querySelector('[data-cookie-analytics]');
+        var on = Boolean(analytics && analytics.checked);
+        hideBanner();
+        writeChoice({ essential: true, analytics: on, decision: 'custom' });
+      } else if (closestAttr(t, 'data-cookie-toggle')) {
+        var toggle = document.querySelector('[data-cookie-toggle]');
+        setPrefs(!(toggle && toggle.getAttribute('aria-expanded') === 'true'));
+      } else if (closestAttr(t, 'data-cookie-open')) {
+        showBanner(true);
+      }
+    }
 
-  function showBanner(openSettings) {
-    if (!(banner instanceof HTMLElement)) return;
-    banner.hidden = false;
-    const saved = readChoice();
-    if (analytics instanceof HTMLInputElement) analytics.checked = Boolean(saved && saved.analytics);
-    if (openSettings) setPrefs(true);
-  }
+    document.addEventListener('click', onActivate, false);
 
-  function hideBanner() {
-    if (banner instanceof HTMLElement) banner.hidden = true;
-    setPrefs(false);
-  }
-
-  function setPrefs(open) {
-    if (prefs instanceof HTMLElement) prefs.hidden = !open;
-    if (toggle instanceof HTMLButtonElement) toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-
-  if (!readChoice()) showBanner(false);
-
-  document.querySelector('[data-cookie-close]')?.addEventListener('click', () => {
-    // Closing without a choice does not count as consent, and does not block the page.
-    hideBanner();
-  });
-
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') !== 'true';
-    setPrefs(open);
-  });
-
-  document.querySelector('[data-cookie-decline]')?.addEventListener('click', () => {
-    writeChoice({ essential: true, analytics: false, decision: 'declined' });
-    hideBanner();
-  });
-
-  document.querySelector('[data-cookie-accept]')?.addEventListener('click', () => {
-    writeChoice({ essential: true, analytics: false, decision: 'understood' });
-    hideBanner();
-  });
-
-  document.querySelector('[data-cookie-save]')?.addEventListener('click', () => {
-    const on = analytics instanceof HTMLInputElement ? analytics.checked : false;
-    writeChoice({ essential: true, analytics: on, decision: 'custom' });
-    hideBanner();
-  });
-
-  document.querySelectorAll('[data-cookie-open]').forEach((button) => {
-    button.addEventListener('click', () => showBanner(true));
-  });
+    function syncInitial() {
+      // A choice saved earlier (including the cookie / sessionStorage fallbacks) keeps the notice closed.
+      if (readChoice()) hideBanner();
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncInitial);
+    } else {
+      syncInitial();
+    }
+  })();
 </script>

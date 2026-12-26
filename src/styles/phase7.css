@@ -54,8 +54,16 @@
 }
 
 /* Show the first-visit cookie notice with the first paint instead of after scripts run. */
-body.cookie-pending .cookie-banner[hidden] {
+body.cookie-pending .cookie-banner[hidden]:not(.is-dismissed):not([data-cookie-dismissed]) {
   display: block;
+}
+
+/* Once dismissed, the notice stays closed no matter what other rules say. */
+.cookie-banner.is-dismissed,
+.cookie-banner[data-cookie-dismissed],
+body.cookie-pending .cookie-banner.is-dismissed,
+body.cookie-pending .cookie-banner[data-cookie-dismissed] {
+  display: none !important;
 }
 
 /* Above-the-fold hero content must paint immediately (no reveal delay on the LCP element). */

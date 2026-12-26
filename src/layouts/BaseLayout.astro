@@ -182,7 +182,7 @@ const ogAlt = `${pageTitle} — branded Smesh.dev share card`;
     <slot name="head" />
   </head>
   <body>
-    <script is:inline>try{if(!localStorage.getItem("smesh_cookie_consent"))document.body.classList.add("cookie-pending")}catch(e){}</script>
+    <script is:inline>(function(){var k="smesh_cookie_consent",v=null;try{v=localStorage.getItem(k)}catch(e){}if(!v){try{v=sessionStorage.getItem(k)}catch(e){}}if(!v){try{var m=document.cookie.match(/(?:^|;\s*)smesh_cookie_consent=([^;]*)/);if(m)v=m[1]}catch(e){}}if(!v)document.body.classList.add("cookie-pending")})()</script>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
     <Navigation />
