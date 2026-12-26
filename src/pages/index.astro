@@ -250,6 +250,11 @@ const skills = [
         <h2>Seven ways to build, launch, and <em>grow.</em></h2>
         <p class="muted">Software you own, plus the video and lead systems that bring customers in. Each engagement is scoped around a working result and a founder who can explain every decision.</p>
       </div>
+      <div style="margin:0 0 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#0B1220;color:#F3E7DC;border:1px solid #243044;border-radius:16px;padding:18px 22px;" data-reveal>
+        <p style="margin:0;color:#F3E7DC;font-size:0.98rem;line-height:1.45;"><strong>Boost-ready creative:</strong> Watch all 7 live animated carousel ad demos, high-res stills, and grab the free brief kit.</p>
+        <a class="btn btn-primary" href="/services/animated-ads/">Animated Ad Demos →</a>
+      </div>
+
       <div class="home-svc-grid">
         {services.map((service) => (
           <article class="home-svc" data-reveal>
@@ -263,10 +268,6 @@ const skills = [
             <a class="home-svc-link" href={`/services/${service.slug}/`} aria-label={`Explore ${service.title}`}></a>
           </article>
         ))}
-      </div>
-      <div style="margin-top:24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;background:#0B1220;color:#F3E7DC;border:1px solid #243044;border-radius:16px;padding:18px 22px;" data-reveal>
-        <p style="margin:0;color:#F3E7DC;font-size:0.98rem;line-height:1.45;"><strong>Boost-ready creative:</strong> Watch all 7 live animated carousel ad demos, high-res stills, and grab the free brief kit.</p>
-        <a class="btn btn-primary" href="/services/animated-ads/">Animated Ad Demos →</a>
       </div>
     </div>
   </section>
