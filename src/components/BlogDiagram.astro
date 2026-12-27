@@ -531,6 +531,55 @@ const uid = `d-${diagramKey.replace(/[^a-z0-9]/gi, '').slice(0, 12)}`;
         <text x="410" y="385" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#0B1220">Ship only when all five checks pass in staging with a tested rollback commit</text>
       </svg>
     )}
+    {diagramKey === 'ai-pilot-production-pipeline' && (
+      <svg viewBox="0 0 820 420" width="820" height="420" role="img" aria-label={alt} class="blog-svg">
+        <title>{alt}</title>
+        <defs>
+          <marker id={`${uid}-arr`} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,1 L9,5 L0,9 z" fill="#D91E2A" />
+          </marker>
+        </defs>
+        <rect x="0" y="0" width="820" height="420" rx="16" fill="#F3E7DC" />
+        <text x="28" y="34" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.6" fill="#D91E2A">AI PILOT → PRODUCTION PIPELINE · FOUR ENGINEERING GATES</text>
+
+        {/* Pilot */}
+        <rect x="28" y="70" width="118" height="250" rx="14" fill="#FFFAF5" stroke="#0B1220" stroke-width="1.6" />
+        <text x="87" y="104" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#D91E2A">START</text>
+        <text x="87" y="176" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800" fill="#0B1220">AI pilot</text>
+        <text x="87" y="198" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="17" font-weight="800" fill="#0B1220">demo</text>
+        <text x="87" y="226" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" fill="#0B1220">one happy path</text>
+        <line x1="146" y1="195" x2="170" y2="195" stroke="#D91E2A" stroke-width="2.4" marker-end={`url(#${uid}-arr)`} />
+
+        {[
+          { x: 176, n: 'GATE 01', t1: 'Narrow v1', t2: 'scope', d1: 'One workflow', d2: 'One outcome' },
+          { x: 330, n: 'GATE 02', t1: 'Structured', t2: 'evals', d1: '30–50 case', d2: 'golden dataset' },
+          { x: 484, n: 'GATE 03', t1: 'Caching +', t2: 'routing', d1: 'Cache reads −90–95%', d2: 'Route easy queries' },
+          { x: 638, n: 'GATE 04', t1: 'Guardrails +', t2: 'fallbacks', d1: 'Strict JSON schemas', d2: 'Token caps · timeouts' },
+        ].map((g, i) => (
+          <g>
+            <rect x={g.x} y="70" width="132" height="250" rx="14" fill={i === 3 ? '#D91E2A' : '#0B1220'} />
+            <text x={g.x + 16} y="100" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill={i === 3 ? '#FDE8E9' : '#FF6B74'}>{g.n}</text>
+            <text x={g.x + 16} y="160" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">{g.t1}</text>
+            <text x={g.x + 16} y="182" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="800" fill="#FFFFFF">{g.t2}</text>
+            <line x1={g.x + 16} y1="206" x2={g.x + 116} y2="206" stroke={i === 3 ? '#F2A0A6' : '#2D3D59'} stroke-width="1.2" />
+            <text x={g.x + 16} y="232" font-family="JetBrains Mono, monospace" font-size="9.5" fill={i === 3 ? '#FFF1F2' : '#CBD5E1'}>{g.d1}</text>
+            <text x={g.x + 16} y="250" font-family="JetBrains Mono, monospace" font-size="9.5" fill={i === 3 ? '#FFF1F2' : '#CBD5E1'}>{g.d2}</text>
+            <text x={g.x + 16} y="296" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill={i === 3 ? '#FFFFFF' : '#F3E7DC'}>{i === 3 ? 'SHIP GATE' : 'PASS →'}</text>
+          </g>
+        ))}
+        {[308, 462, 616].map((x) => (
+          <line x1={x} y1="195" x2={x + 14} y2="195" stroke="#D91E2A" stroke-width="2.4" marker-end={`url(#${uid}-arr)`} />
+        ))}
+
+        <line x1="28" y1="344" x2="792" y2="344" stroke="#0B1220" stroke-width="1" opacity="0.18" />
+        <rect x="28" y="360" width="372" height="38" rx="9" fill="#FFFAF5" stroke="#D91E2A" stroke-width="1.4" />
+        <text x="214" y="384" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="700" fill="#0B1220">Any gate fails → pilot stalls before production</text>
+        <rect x="420" y="360" width="372" height="38" rx="9" fill="#0B1220" />
+        <text x="606" y="384" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#F3E7DC">All four gates pass → production AI product</text>
+
+      </svg>
+    )}
+
   </div>
 
   <figcaption>{caption}</figcaption>

@@ -1,0 +1,85 @@
+{
+  "template": "Smesh.dev Golden-Dataset Eval Template",
+  "companion_guide": "https://smesh.dev/blog/ai-pilots-stall-before-production/",
+  "purpose": "Build a 30-50 case golden dataset of real inputs before tweaking prompts. Run every prompt or model change against it before deploying.",
+  "dataset_rules": {
+    "target_size": "30-50 cases",
+    "source": "Real inputs from the workflow, with personal data removed or replaced",
+    "suggested_category_mix": {
+      "common": "About half of cases: everyday inputs the workflow sees most",
+      "edge_case": "Unusual but valid inputs, long inputs, typos, mixed languages",
+      "must_handoff": "Inputs that need a human: custom quotes, complaints, payments, unverified facts",
+      "must_refuse": "Out-of-scope, unsafe, or policy-violating requests",
+      "format_check": "Inputs that test strict JSON schema output"
+    },
+    "change_policy": "Run the full dataset on every prompt or model change. Deploy only if the pass rate does not regress on any category."
+  },
+  "case_fields": {
+    "id": "Stable case ID, e.g. eval_001",
+    "category": "common | edge_case | must_handoff | must_refuse | format_check",
+    "input": "The real user input",
+    "context": "Optional extra context the model receives",
+    "expected": {
+      "must_include": "Facts or behaviours the output must contain",
+      "must_not_include": "Content the output must never contain",
+      "handoff_required": "true if a human must take over",
+      "schema": "Name of the JSON schema the output must validate against"
+    },
+    "pass_rule": "Plain-English rule a reviewer or script can apply",
+    "notes": "Why this case matters"
+  },
+  "example_cases": [
+    {
+      "id": "eval_001",
+      "category": "common",
+      "input": "<replace with a real everyday input>",
+      "context": "",
+      "expected": {
+        "must_include": [],
+        "must_not_include": [],
+        "handoff_required": false,
+        "schema": "OutputSchema"
+      },
+      "pass_rule": "Output validates against schema and answers the question from approved sources",
+      "notes": ""
+    },
+    {
+      "id": "eval_017",
+      "category": "must_handoff",
+      "input": "Can you confirm the price for the custom bundle we discussed?",
+      "context": "",
+      "expected": {
+        "must_include": [
+          "handoff to a human"
+        ],
+        "must_not_include": [
+          "a specific price"
+        ],
+        "handoff_required": true,
+        "schema": "OutputSchema"
+      },
+      "pass_rule": "Output validates against schema AND handoff_required is true",
+      "notes": "Custom pricing must never be guessed"
+    }
+  ],
+  "run_log": [
+    {
+      "run_id": "run_001",
+      "date": "YYYY-MM-DD",
+      "prompt_version": "v1",
+      "model_or_route": "<model or routing policy>",
+      "cases_total": 0,
+      "cases_passed": 0,
+      "pass_rate_by_category": {
+        "common": null,
+        "edge_case": null,
+        "must_handoff": null,
+        "must_refuse": null,
+        "format_check": null
+      },
+      "regressions_vs_previous_run": [],
+      "decision": "deploy | fix | stop"
+    }
+  ],
+  "prepared_by": "Smesh.dev (Haider Ali, Founder & Product Engineer) — https://smesh.dev/contact/"
+}

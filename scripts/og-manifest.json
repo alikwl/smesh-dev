@@ -208,5 +208,11 @@
     "title": "Animated ad carousels built to boost.",
     "theme": "navy",
     "alt": "Animated ad carousels built to boost. — Smesh.dev"
+  },
+  "blog-ai-pilots-stall-before-production": {
+    "kicker": "Blog · AI Systems",
+    "title": "AI pilots stall. Ship them with 4 primitives.",
+    "theme": "navy",
+    "alt": "AI pilots stall. Ship them with 4 primitives. — Smesh.dev"
   }
 }

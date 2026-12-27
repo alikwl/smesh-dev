@@ -854,6 +854,10 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
             type: 'p',
             text: 'Want a second pair of engineering eyes before you announce launch week? Walk through how we handle [production architecture and handoffs](/process/), browse our [MVP Sprints service](/services/mvp-sprints/), or send a short brief through [Contact](/contact/) with your stack and launch window.',
           },
+          {
+            type: 'p',
+            text: 'Shipping an AI feature rather than a standard web app? The same launch discipline applies, plus evals and cost controls. Read [why AI pilots stall before production](/blog/ai-pilots-stall-before-production/) and grab its free production-readiness checklist.',
+          },
         ],
       },
     ],
@@ -883,6 +887,276 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
       label: 'Tech website explainer sample',
       note: 'See how a production SaaS story communicates security, ownership, and architecture clearly.',
     },
-    relatedSlugs: ['what-14-day-mvp-should-include', 'internal-ops-console-what-to-replace-first', 'ai-customer-enquiry-replies-human-handoff'],
+    relatedSlugs: ['ai-pilots-stall-before-production', 'what-14-day-mvp-should-include', 'ai-customer-enquiry-replies-human-handoff'],
+  },
+  {
+    number: '09',
+    slug: 'ai-pilots-stall-before-production',
+    title: 'Why AI Pilots Stall Before Production: 4 Engineering Primitives That Get Them Shipped',
+    seoTitle: 'Why AI Pilots Stall Before Production | Smesh.dev',
+    description:
+      'Why AI pilots stall before production, what S&P Global, Gartner, and MIT NANDA report, and the 4 primitives that ship them: evals, caching and routing, guardrails, narrow scope.',
+    category: 'AI Systems',
+    audience: 'Founders, product leads, and engineering teams whose AI pilot works in a demo but has not reached production.',
+    publishedAt: '2026-12-27',
+    updatedAt: '2026-12-27',
+    readingMinutes: 9,
+    tags: ['ai-pilots', 'production-ai', 'evals', 'prompt-caching', 'model-routing', 'guardrails'],
+    ogSlug: 'blog-ai-pilots-stall-before-production',
+    ogTheme: 'navy',
+    ogPose: 'thinking',
+    ogHeadline: 'AI pilots stall. *Ship them with 4 primitives.*',
+    featuredAlt: 'AI pilots stall. Ship them with 4 primitives — Smesh.dev guide to moving AI pilots into production',
+    shortAnswer:
+      'Most AI pilots stall before production because teams treat an AI feature like a demo instead of a production system. The 2025–2026 data points the same way: S&P Global found 42% of companies abandoned the majority of their AI initiatives in 2025, up from 17% in 2024, and Gartner predicts over 40% of agentic AI projects will be canceled by the end of 2027. Four boring engineering primitives close most of the gap: structured evals on a 30–50 case golden dataset, prompt caching and model routing, deterministic guardrails and fallbacks, and a narrow v1 scope with one measurable outcome.',
+    keyTakeaways: [
+      'S&P Global Market Intelligence: 42% of companies abandoned the majority of their AI initiatives in 2025, more than double the 17% rate in 2024.',
+      'Gartner predicts over 40% of agentic AI projects will be canceled by the end of 2027 due to escalating costs, unclear business value, or weak risk controls.',
+      'Build a 30–50 case golden dataset of real inputs before tweaking prompts, and run every prompt or model change against it before deploying.',
+      'Cache reads on modern Claude models cost 90–95% less than base input tokens (for example, $0.20 vs $4.00 per million tokens on Claude Opus 5.6).',
+      'Validate JSON outputs with strict schemas, cap token budgets per request, and fall back gracefully when an API times out.',
+    ],
+    sections: [
+      {
+        id: 'what-the-numbers-say',
+        heading: 'What the 2025–2026 numbers say about stalled AI pilots',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Almost everyone in software is building AI pilots right now. Very few are shipping them to production. The recent research is consistent about how wide that gap is, even though each study measures something slightly different.',
+          },
+          {
+            type: 'table',
+            caption: 'Published figures on AI pilots that never reach production',
+            headers: ['Source', 'Finding', 'How to read it'],
+            rows: [
+              ['S&P Global Market Intelligence (1,006 IT and business leaders)', '42% of companies abandoned the majority of their AI initiatives in 2025, up from 17% in 2024', 'Top reasons cited: data privacy, security risk, and cost'],
+              ['Gartner (June 2025 prediction)', 'Over 40% of agentic AI projects will be canceled by the end of 2027', 'Causes named: escalating costs, unclear business value, or weak risk controls'],
+              ['MIT NANDA, The GenAI Divide (2025)', 'Only about 5% of custom enterprise AI tools reach production with measurable P&L impact', 'Smaller sample (153 surveys and 52 interviews), so read it as directional'],
+            ],
+          },
+          {
+            type: 'p',
+            text: 'One detail from the MIT NANDA report is worth sitting with: externally partnered builds shipped about twice as often as internal-only attempts (67% vs 33%). That does not mean outsourcing is magic. It suggests that teams who bring production discipline — evaluation, cost control, and clear handoffs — into the pilot from day one get further.',
+          },
+          {
+            type: 'p',
+            text: 'The pattern is rarely model intelligence. Teams keep treating an AI feature like a demo instead of a production system. A demo needs one happy path and a friendly audience. Production needs to survive messy real inputs, cost pressure at volume, timeouts, and a business owner asking what the feature actually changed. That is the same gap we mapped for general software launches in [The Demo-to-Production Gap](/blog/demo-to-production-gap/); AI pilots add evaluation and unit economics on top of it.',
+          },
+        ],
+      },
+      {
+        id: 'pilot-to-production-pipeline',
+        heading: 'The pilot-to-production pipeline: four boring primitives',
+        blocks: [
+          {
+            type: 'p',
+            text: 'When we ship AI products at Smesh.dev, four boring engineering primitives do almost all the heavy lifting. None of them is exciting in a slide deck. Together they decide whether a pilot becomes software customers use every month.',
+          },
+          {
+            type: 'diagram',
+            key: 'ai-pilot-production-pipeline',
+            label: 'Architecture Diagram · Pilot-to-Production Pipeline',
+            caption: 'An AI pilot passes four production gates — narrow scope, structured evals, caching and routing, and guardrails with fallbacks — before it ships.',
+            alt: 'Pipeline diagram: AI pilot demo enters four gates. Gate 01 Narrow v1 scope, Gate 02 Structured evals with a 30–50 case golden dataset, Gate 03 Prompt caching and model routing, Gate 04 Deterministic guardrails and fallbacks. Output: production AI product.',
+          },
+          {
+            type: 'ol',
+            items: [
+              'Narrow v1 scope: one painful workflow, one measurable outcome, live in weeks.',
+              'Structured evals before prompt tweaks: a 30–50 case golden dataset of real inputs.',
+              'Prompt caching and model routing: unit economics that survive real traffic.',
+              'Deterministic guardrails and fallbacks: strict schemas, token caps, and graceful timeouts.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'primitive-1-narrow-scope',
+        heading: 'Primitive 1: Narrow v1 scope with one measurable outcome',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Gartner names unclear business value as one of the three reasons agentic AI projects get canceled. Broad pilots invite that problem: a six-month "autonomous platform" has no single owner, no baseline, and no clear moment when it is done.',
+          },
+          {
+            type: 'p',
+            text: 'Pick one painful workflow and one measurable outcome, and aim to be live in weeks. Write down the baseline before you build (how long the task takes today, how often it goes wrong, what it costs), then compare the pilot against that baseline on real cases. If you are scoping a first release more generally, the same discipline is laid out in [what a 14-day MVP should include](/blog/what-14-day-mvp-should-include/).',
+          },
+          {
+            type: 'ul',
+            items: [
+              'One workflow with a named owner who feels the pain every week.',
+              'One outcome metric with a baseline measured before the pilot starts.',
+              'A written list of what v1 deliberately does not do.',
+              'A go / fix / stop decision date agreed before the build begins.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'primitive-2-structured-evals',
+        heading: 'Primitive 2: Structured evals before prompt tweaks',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Without evals, prompt changes are judged by whoever tried the last three examples. A tweak that fixes one awkward reply can quietly break ten others, and nobody notices until a customer does.',
+          },
+          {
+            type: 'p',
+            text: 'Build a 30–50 case golden dataset of real inputs first. Include the common cases, the awkward edge cases, and the inputs that must be refused or handed to a person. Give every case an expected outcome and a pass rule. Then run every prompt or model change against the full set before deploying, and record the score next to the change.',
+          },
+          {
+            type: 'code',
+            label: 'JSON · One golden-dataset eval case',
+            lang: 'json',
+            code: `{
+  "id": "eval_017",
+  "category": "edge_case",
+  "input": "Can you confirm the price for the custom bundle we discussed?",
+  "expected": {
+    "must_include": ["handoff to a human"],
+    "must_not_include": ["a specific price"],
+    "handoff_required": true
+  },
+  "pass_rule": "Output validates against schema AND handoff_required is true",
+  "last_result": { "prompt_version": "v7", "model": "routed-small", "pass": true }
+}`,
+          },
+          {
+            type: 'callout',
+            label: 'Free template',
+            text: 'The golden-dataset eval template in the free kit below gives you the case fields, category mix, and a run log so you can compare prompt versions side by side.',
+          },
+        ],
+      },
+      {
+        id: 'primitive-3-caching-and-routing',
+        heading: 'Primitive 3: Prompt caching and model routing',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Cost is a recurring theme in the research: S&P Global lists cost among the top reasons AI initiatives are abandoned, and Gartner names escalating costs first. Many pilots look affordable with a handful of test users and become expensive the moment real traffic arrives, especially when every request resends a long system prompt, policy document, or knowledge base.',
+          },
+          {
+            type: 'p',
+            text: 'Prompt caching fixes the repeated part. Cache reads on modern Claude models cost 90–95% less than base input tokens — for example, $0.20 per million tokens for cache hits versus $4.00 per million base input tokens on Claude Opus 5.6. Put the stable prefix (instructions, policies, reference material) first so it can be cached, and keep the changing user input at the end.',
+          },
+          {
+            type: 'p',
+            text: 'Model routing fixes the rest. Not every request needs the most capable model. UC Berkeley and LMSYS\'s RouteLLM showed cost reductions of over 85% on MT Bench while keeping 95% of GPT-4 quality, by sending easier queries to a cheaper model. Add routing on top of caching and unit economics flip overnight.',
+          },
+          {
+            type: 'table',
+            caption: 'Cost levers named in the sources for this guide',
+            headers: ['Lever', 'What it does', 'Reported figure'],
+            rows: [
+              ['Prompt caching', 'Reuses a stable prompt prefix instead of re-billing it as base input', 'Cache reads cost 90–95% less than base input tokens ($0.20 vs $4.00 per million tokens on Claude Opus 5.6)'],
+              ['Model routing', 'Sends easier requests to a cheaper model and harder ones to a stronger model', 'RouteLLM: over 85% cost reduction on MT Bench while keeping 95% of GPT-4 quality'],
+            ],
+          },
+        ],
+      },
+      {
+        id: 'primitive-4-guardrails-and-fallbacks',
+        heading: 'Primitive 4: Deterministic guardrails and fallbacks',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Data privacy and security risk are among the top reasons S&P Global respondents gave for abandoning AI initiatives, and Gartner lists weak risk controls. Guardrails are how a pilot earns the right to touch real customer data and real workflows.',
+          },
+          {
+            type: 'ul',
+            items: [
+              'Validate JSON outputs with strict schemas, and reject or retry anything that does not match.',
+              'Cap token budgets per request so one runaway prompt cannot blow up latency or cost.',
+              'Set explicit timeouts on model calls and fall back gracefully when an API times out — a safe default reply, a queued retry, or a human handoff.',
+              'Log each request with the model used, cache hit or miss, token counts, validation result, and whether a fallback fired.',
+            ],
+          },
+          {
+            type: 'code',
+            label: 'TypeScript · Schema-validated output with timeout and safe fallback',
+            lang: 'ts',
+            code: `export async function runPilotStep(input: string) {
+  try {
+    const raw = await callModel(input, {
+      signal: AbortSignal.timeout(20000),
+      maxOutputTokens: 600,
+    });
+    const parsed = OutputSchema.safeParse(JSON.parse(raw));
+    if (!parsed.success) return fallback('SCHEMA_INVALID');
+    return parsed.data;
+  } catch (err) {
+    // Timeout or upstream error: never return a guessed answer
+    return fallback('MODEL_UNAVAILABLE');
+  }
+}
+// fallback() returns a safe message and queues a human review.`,
+          },
+          {
+            type: 'p',
+            text: 'If your pilot answers customer enquiries, the handoff rules in [AI customer enquiry replies and human handoff](/blog/ai-customer-enquiry-replies-human-handoff/) pair directly with this gate. And before launch, run the general hardening checks in [The Demo-to-Production Gap](/blog/demo-to-production-gap/) as well.',
+          },
+        ],
+      },
+      {
+        id: 'readiness-review',
+        heading: 'Run a production-readiness review before you scale the pilot',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Hype gets demos approved. Boring engineering gets software into customers\' hands. Before you move a pilot to real users, walk through the free checklist below with the person who owns the workflow. Every gate should have a clear pass, and every open item should have an owner.',
+          },
+          {
+            type: 'p',
+            text: 'If your AI pilot is stuck between demo and production, see how we scope and ship narrow, production-grade AI products on [AI Products & Agents](/services/ai-products-agents/), read about our [process](/process/), or send a short brief through [Contact](/contact/).',
+          },
+        ],
+      },
+      {
+        id: 'sources',
+        heading: 'Sources',
+        blocks: [
+          {
+            type: 'ul',
+            items: [
+              '[S&P Global Market Intelligence figures on AI initiative abandonment, summarized by Cloudservus](https://www.cloudservus.com/blog/why-did-42-of-companies-abandon-the-majority-of-their-ai-initiatives-in-2025)',
+              '[Gartner press release: over 40% of agentic AI projects will be canceled by end of 2027](https://www.gartner.com/en/newsroom/press-releases/2025-06-25-gartner-predicts-over-40-percent-of-agentic-ai-projects-will-be-canceled-by-end-of-2027)',
+              '[MIT NANDA, The GenAI Divide: State of AI in Business 2025 (summary)](https://aiunite.org/reports/mit-nanda-genai-divide-2025/)',
+              '[Claude prompt caching documentation and pricing](https://platform.claude.com/docs/en/build-with-claude/prompt-caching)',
+              '[LMSYS: RouteLLM — learning to route LLMs with preference data](https://lmsys.org/blog/2024-07-01-routellm/)',
+            ],
+          },
+        ],
+      },
+    ],
+    resources: [
+      {
+        filename: 'ai-pilot-production-readiness-checklist.md',
+        title: 'AI Pilot Production-Readiness Checklist',
+        format: 'MD',
+        description: 'Pass/fail review sheet covering narrow scope, golden-dataset evals, caching and routing, guardrails and fallbacks, plus a go / fix / stop sign-off block.',
+        includes: ['4 production gates', 'Pass/fail checks per gate', 'Go / fix / stop sign-off'],
+      },
+      {
+        filename: 'ai-pilot-golden-dataset-eval-template.json',
+        title: 'Golden-Dataset Eval Template (JSON)',
+        format: 'JSON',
+        description: 'Starter structure for a 30–50 case golden dataset: case fields, category mix, pass rules, and a prompt-version run log.',
+        includes: ['Eval case schema', 'Suggested category mix', 'Run log per prompt version'],
+      },
+    ],
+    service: {
+      href: '/services/ai-products-agents/',
+      label: 'AI Products & Agents',
+      pitch: 'Have an AI pilot that works in a demo but is stuck before production? We scope one workflow, add evals, caching, and guardrails, and ship it.',
+    },
+    demo: {
+      href: '/demos/#lead-handling-demo',
+      label: 'Lead handling workflow demo',
+      note: 'See how a structured intake workflow captures, qualifies, and routes enquiries.',
+    },
+    relatedSlugs: ['demo-to-production-gap', 'ai-customer-enquiry-replies-human-handoff', 'what-14-day-mvp-should-include'],
   },
 ];
