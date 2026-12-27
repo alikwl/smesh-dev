@@ -5,8 +5,17 @@
     <link>https://smesh.dev/blog/</link>
     <description>Practical engineering guides from Haider Ali at Smesh.dev covering launch readiness, 14-day MVPs, AI enquiry replies, WhatsApp lead bots, internal ops consoles, and vertical video ads — each with inline diagrams and free downloadable templates.</description>
     <language>en-us</language>
-    <lastBuildDate>Sat, 26 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://smesh.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Why AI Pilots Stall Before Production: 4 Engineering Primitives That Get Them Shipped</title>
+      <link>https://smesh.dev/blog/ai-pilots-stall-before-production/</link>
+      <guid isPermaLink="true">https://smesh.dev/blog/ai-pilots-stall-before-production/</guid>
+      <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
+      <category>AI Systems</category>
+      <description>Why AI pilots stall before production, what S&amp;P Global, Gartner, and MIT NANDA report, and the 4 primitives that ship them: evals, caching and routing, guardrails, narrow scope.</description>
+      <author>hello@smesh.dev (Haider Ali)</author>
+    </item>
     <item>
       <title>What an internal operations console should replace first</title>
       <link>https://smesh.dev/blog/internal-ops-console-what-to-replace-first/</link>
