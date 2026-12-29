@@ -22,7 +22,7 @@
       <guid isPermaLink="true">https://smesh.dev/blog/saas-sprawl-vs-custom-internal-tool/</guid>
       <pubDate>Tue, 29 Dec 2026 08:00:00 GMT</pubDate>
       <category>Internal Tools</category>
-      <description>An audit framework for SaaS sprawl: find unused licenses and overlapping subscriptions, decide what to keep, cut, or build, and replace one workflow with a custom internal tool.</description>
+      <description>Audit SaaS sprawl: find unused licenses and overlapping tools, decide what to keep or cut, and replace one messy workflow with a custom internal tool.</description>
       <author>hello@smesh.dev (Haider Ali)</author>
     </item>
     <item>
@@ -31,7 +31,7 @@
       <guid isPermaLink="true">https://smesh.dev/blog/ai-pilots-stall-before-production/</guid>
       <pubDate>Sun, 27 Dec 2026 08:00:00 GMT</pubDate>
       <category>AI Systems</category>
-      <description>Why AI pilots stall before production, what S&amp;P Global, Gartner, and MIT NANDA report, and the 4 primitives that ship them: evals, caching and routing, guardrails, narrow scope.</description>
+      <description>Why AI pilots stall before production, what S&amp;P Global and Gartner report, and 4 primitives that ship them: evals, caching, guardrails, narrow scope.</description>
       <author>hello@smesh.dev (Haider Ali)</author>
     </item>
     <item>
