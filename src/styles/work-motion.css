@@ -78,6 +78,8 @@
 
 .wm-toggle {
   appearance: none;
+  min-width: 48px;
+  justify-content: center;
   border: 1px solid rgba(243, 231, 220, 0.2);
   background: rgba(243, 231, 220, 0.08);
   color: var(--cream);
@@ -299,9 +301,9 @@
   font-family: var(--font-mono);
   font-size: 0.71rem;
   color: #f3e7dc;
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .wm-code-dot {
@@ -468,39 +470,73 @@
 }
 
 /* ---- Anchored 3D Clay Mascot (Boldly overlapping window bottom-right edge) ---- */
+/* The square artwork has transparent edges; offsets account for those edges
+   so roughly half of the visible character extends below the window. */
+.wm-card {
+  --wm-mascot-size: 124px;
+  --wm-mascot-drop: 62px;
+  --wm-mascot-right: -8px;
+  --wm-mascot-space: 72px;
+}
+
+@media (min-width: 641px) {
+  .wm-card {
+    --wm-mascot-size: 156px;
+    --wm-mascot-drop: 78px;
+    --wm-mascot-right: -24px;
+    --wm-mascot-space: 88px;
+  }
+}
+
+@media (min-width: 981px) {
+  .wm-card {
+    --wm-mascot-size: 184px;
+    --wm-mascot-drop: 92px;
+    --wm-mascot-right: -32px;
+    --wm-mascot-space: 102px;
+  }
+}
+
 .wm-mascot {
   position: absolute;
-  right: -10px;
-  bottom: -14px;
-  width: 86px;
-  height: 86px;
+  right: var(--wm-mascot-right);
+  bottom: calc(-1 * var(--wm-mascot-drop));
+  width: var(--wm-mascot-size);
+  height: var(--wm-mascot-size);
   object-fit: contain;
   pointer-events: none;
   z-index: 4;
   filter: drop-shadow(0 12px 22px rgba(11, 18, 32, 0.42));
 }
 
-@media (min-width: 640px) {
-  .wm-mascot {
-    width: 112px;
-    height: 112px;
-    right: -14px;
-    bottom: -18px;
-  }
-}
-
 .wm-card.is-playing .wm-mascot {
   animation: wm-mascot-float 3.4s ease-in-out infinite;
 }
 
-/* Give scenes right padding when mascot is anchored so text never collides */
-.wm-window--has-mascot .wm-scene {
-  padding-right: 68px;
+/* All four beats share one grid cell. The tallest beat sets a stable height
+   before any image loads, and every beat keeps the reserved mascot space. */
+.wm-card .wm-window--has-mascot .wm-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  padding: 14px 12px var(--wm-mascot-space);
 }
 
-@media (min-width: 640px) {
-  .wm-window--has-mascot .wm-scene {
-    padding-right: 88px;
+.wm-card .wm-window--has-mascot .wm-scene {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  min-width: 0;
+  padding: 0;
+}
+
+.wm-window--has-mascot + .wm-controls {
+  margin-top: calc(var(--wm-mascot-drop) - 4px);
+}
+
+@media (min-width: 641px) {
+  .wm-card .wm-window--has-mascot .wm-stage {
+    padding: 16px 16px var(--wm-mascot-space);
   }
 }
 
@@ -766,16 +802,6 @@
   .wm-card--compact .wm-stage {
     min-height: 282px;
   }
-  .wm-window--has-mascot .wm-scene {
-    padding-right: 0;
-    padding-bottom: 18px;
-  }
-  .wm-mascot {
-    width: 72px;
-    height: 72px;
-    right: -4px;
-    bottom: -10px;
-  }
   .studio-beat-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -787,5 +813,47 @@
     grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: 2rem;
     align-items: start;
+  }
+}
+
+/* Homepage hero tabs: same anchored mascot treatment and reserved space. */
+.hero-visual.studio-showcase {
+  --studio-mascot-size: 124px;
+  --studio-mascot-drop: 62px;
+  --studio-mascot-right: -8px;
+  padding-bottom: calc(var(--studio-mascot-drop) + 8px);
+}
+
+.hero-visual.studio-showcase .studio-mascot {
+  width: var(--studio-mascot-size);
+  height: var(--studio-mascot-size);
+  right: var(--studio-mascot-right);
+  bottom: 8px;
+  object-fit: contain;
+}
+
+.hero-visual.studio-showcase .studio-stage {
+  padding-bottom: 72px;
+}
+
+@media (min-width: 641px) {
+  .hero-visual.studio-showcase {
+    --studio-mascot-size: 156px;
+    --studio-mascot-drop: 78px;
+    --studio-mascot-right: -24px;
+  }
+  .hero-visual.studio-showcase .studio-stage {
+    padding-bottom: 88px;
+  }
+}
+
+@media (min-width: 981px) {
+  .hero-visual.studio-showcase {
+    --studio-mascot-size: 184px;
+    --studio-mascot-drop: 92px;
+    --studio-mascot-right: -32px;
+  }
+  .hero-visual.studio-showcase .studio-stage {
+    padding-bottom: 102px;
   }
 }
