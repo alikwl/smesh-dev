@@ -40,7 +40,7 @@ const schema = {
 
 <BaseLayout
   title="Blog — Engineering Guides & Free Kits | Smesh.dev"
-  description="Ten practical guides from Smesh.dev on launch readiness, AI pilots, 14-day MVPs, AI enquiry replies, WhatsApp bots, ops consoles, and video ads — with free downloads."
+  description="Eleven practical engineering guides from Smesh.dev on AI pilots, 14-day MVPs, SaaS UI systems, ops consoles, and video ads — with 23 free downloads."
   path="/blog"
   breadcrumb="Blog"
   schema={schema}
@@ -128,7 +128,7 @@ const schema = {
               data-blog-card
               data-category={post.category}
             >
-              <a class="blog-card-thumb" href={`/blog/${post.slug}/`} aria-label={`Read ${post.title}`}>
+              <a class="blog-card-thumb" href={`/blog/${post.slug}/`}>
                 <img
                   src={`/images/og/${post.ogSlug}.webp`}
                   alt={post.featuredAlt ?? `${post.title} — Smesh.dev`}
@@ -138,7 +138,7 @@ const schema = {
                   decoding="async"
                 />
                 {kitCount > 0 && (
-                  <span class="blog-card-kit-badge">+{kitCount} Free {kitCount === 1 ? 'File' : 'Files'}</span>
+                  <span class="blog-card-kit-badge" aria-hidden="true">+{kitCount} Free {kitCount === 1 ? 'File' : 'Files'}</span>
                 )}
               </a>
 

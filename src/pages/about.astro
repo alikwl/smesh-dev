@@ -3,6 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import SocialCards from '../components/SocialCards.astro';
 import { site } from '../data/site';
 
+const profileSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: 'About Haider Ali — Founder & Product Engineer',
+  url: 'https://smesh.dev/about/',
+  dateModified: '2026-12-29',
+  mainEntity: { '@id': 'https://smesh.dev/#founder' },
+};
+
 const stack = [
   { group: 'Frontend', items: 'TypeScript, Astro, Next.js, accessible UI systems' },
   { group: 'Backend', items: 'Typed APIs, auth, background jobs, validation' },
@@ -16,6 +25,7 @@ const stack = [
   title="About Haider Ali — Founder & Product Engineer"
   description="About Haider Ali, Founder and Product Engineer at Smesh.dev. Engineering philosophy, technical stack, and verified studio links."
   path="/about"
+  schema={profileSchema}
 >
   <section class="page-hero">
     <div class="shell about-grid">
@@ -28,7 +38,7 @@ const stack = [
       <div class="portrait-card" data-reveal>
         <picture>
           <source srcset="/images/founder/haider-main.avif" type="image/avif" />
-          <img src="/images/founder/haider-main.webp" alt="Portrait of Haider Ali, Founder and Product Engineer at Smesh.dev" width="864" height="1152" />
+          <img src="/images/founder/haider-main.webp" alt="Portrait of Haider Ali, Founder and Product Engineer at Smesh.dev" width="864" height="1152" fetchpriority="high" decoding="async" />
         </picture>
       </div>
     </div>

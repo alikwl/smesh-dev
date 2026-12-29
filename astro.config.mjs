@@ -3,6 +3,9 @@ import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
 
 const blogUpdatedMap = {
+  '/about/': '2026-12-29',
+  '/ai-usage-rights/': '2026-12-29',
+  '/blog/': '2026-12-29',
   '/blog/turn-product-photo-into-vertical-video-ad/': '2026-12-26',
   '/blog/ai-customer-enquiry-replies-human-handoff/': '2026-12-26',
   '/blog/one-page-shop-whatsapp-ordering/': '2026-12-26',
@@ -10,9 +13,21 @@ const blogUpdatedMap = {
   '/blog/how-to-brief-an-ai-video-ad/': '2026-12-26',
   '/blog/whatsapp-lead-bot-vs-manual-replies/': '2026-12-26',
   '/blog/internal-ops-console-what-to-replace-first/': '2026-12-26',
-  '/blog/ai-pilots-stall-before-production/': '2026-12-27',
+  '/blog/demo-to-production-gap/': '2026-12-26',
+  '/blog/ai-pilots-stall-before-production/': '2026-12-29',
   '/blog/saas-sprawl-vs-custom-internal-tool/': '2026-12-29',
-  '/blog/': '2026-12-29',
+  '/blog/saas-ui-color-type-systems/': '2026-12-29',
+  '/contact/': '2026-12-29',
+  '/cookies/': '2026-12-29',
+  '/disclaimer/': '2026-12-29',
+  '/refund-policy/': '2026-12-29',
+  '/resources/customer-enquiry-handling-with-claude/': '2026-12-29',
+  '/resources/one-page-shop-with-claude/': '2026-12-29',
+  '/resources/photo-to-ad-with-voiceover/': '2026-12-29',
+  '/services/': '2026-12-29',
+  '/services/animated-ads/': '2026-12-29',
+  '/terms/': '2026-12-29',
+  '/work/': '2026-12-29',
 };
 
 export default defineConfig({

@@ -44,7 +44,7 @@ Starting prices and timelines are listed on each service page and in the package
 - Photo-to-ad with voiceover using Gemini and Google AI Studio: https://smesh.dev/resources/photo-to-ad-with-voiceover/
 - Customer enquiry handling with Claude: https://smesh.dev/resources/customer-enquiry-handling-with-claude/
 - No-code one-page shop site with Claude: https://smesh.dev/resources/one-page-shop-with-claude/
-- Blog (ten complete engineering guides with featured images, inline SVG diagrams, and 20 free downloadable files): https://smesh.dev/blog/
+- Blog (eleven complete engineering guides with featured images, inline SVG diagrams, and 23 free downloadable files): https://smesh.dev/blog/
 - RSS feed: https://smesh.dev/rss.xml
 
 ## Blog guides
@@ -58,10 +58,11 @@ Starting prices and timelines are listed on each service page and in the package
 - The Demo-to-Production Gap: 5 Engineering Checks Before Launch Week: https://smesh.dev/blog/demo-to-production-gap/
 - Why AI Pilots Stall Before Production: 4 Engineering Primitives That Get Them Shipped: https://smesh.dev/blog/ai-pilots-stall-before-production/
 - SaaS Sprawl vs. One Custom Internal Tool: What to Keep, Cut, and Build: https://smesh.dev/blog/saas-sprawl-vs-custom-internal-tool/
+- SaaS UI Color & Font Systems: 6 WCAG-Verified Palettes + Free Token Kit: https://smesh.dev/blog/saas-ui-color-type-systems/
 
 ## Free downloadable resource kits
-- Every blog guide includes 2 free, no-signup downloads in `/downloads/` (JSON schemas, SQL starter tables, JavaScript helpers, video ad briefs, and production QA checklists).
-- Examples: https://smesh.dev/downloads/saas-stack-audit-build-vs-buy-scorecard.md , https://smesh.dev/downloads/saas-subscription-inventory.csv , https://smesh.dev/downloads/animated-ad-creative-brief.md , https://smesh.dev/downloads/meta-instagram-boost-checklist.md , https://smesh.dev/downloads/demo-to-production-5-check-audit.md , https://smesh.dev/downloads/ai-pilot-production-readiness-checklist.md , https://smesh.dev/downloads/ai-pilot-golden-dataset-eval-template.json , https://smesh.dev/downloads/production-readiness-config.json , https://smesh.dev/downloads/ai-enquiry-triage-schema.json , https://smesh.dev/downloads/ops-console-rbac-audit-schema.sql
+- Every blog guide includes 2–3 free, no-signup downloads in `/downloads/` (CSS variable kits, Tailwind themes, Figma tokens, JSON schemas, SQL starter tables, JavaScript helpers, video ad briefs, and production QA checklists).
+- Examples: https://smesh.dev/downloads/saas-ui-color-type-systems.css , https://smesh.dev/downloads/saas-ui-tailwind-themes.js , https://smesh.dev/downloads/saas-ui-figma-tokens.json , https://smesh.dev/downloads/saas-stack-audit-build-vs-buy-scorecard.md , https://smesh.dev/downloads/saas-subscription-inventory.csv , https://smesh.dev/downloads/animated-ad-creative-brief.md , https://smesh.dev/downloads/meta-instagram-boost-checklist.md , https://smesh.dev/downloads/demo-to-production-5-check-audit.md , https://smesh.dev/downloads/ai-pilot-production-readiness-checklist.md , https://smesh.dev/downloads/ai-pilot-golden-dataset-eval-template.json , https://smesh.dev/downloads/production-readiness-config.json , https://smesh.dev/downloads/ai-enquiry-triage-schema.json , https://smesh.dev/downloads/ops-console-rbac-audit-schema.sql
 
 ## Legal and trust
 - Privacy Policy: https://smesh.dev/privacy/

@@ -400,11 +400,10 @@ const heroReelSchema = {
               </div>
               <div class="aa-card-media">
                 <video
-                  autoplay
                   muted
                   loop
                   playsinline
-                  preload="metadata"
+                  preload="none"
                   data-autoplay-loop
                   data-aa-loop-video
                   poster={slide.poster}
@@ -439,13 +438,12 @@ const heroReelSchema = {
         <article class="aa-reveal-card">
           <div class="aa-reveal-media">
             <video
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              data-autoplay-loop
-              data-aa-loop-video
+                  muted
+                  loop
+                  playsinline
+                  preload="none"
+                  data-autoplay-loop
+                  data-aa-loop-video
               poster={revealSlide.poster}
               width="1080"
               height="1350"
@@ -1300,7 +1298,7 @@ const heroReelSchema = {
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--crimson);
+    color: #B51621;
     margin: 0;
   }
 
@@ -1723,7 +1721,7 @@ const heroReelSchema = {
     font-family: var(--font-mono);
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--crimson);
+    color: #FF6B74;
     letter-spacing: 0.1em;
   }
 
@@ -1777,7 +1775,7 @@ const heroReelSchema = {
   }
 
   .aa-compare-tag-red {
-    color: var(--crimson);
+    color: #B51621;
   }
 
   .aa-compare-col ul {
@@ -1914,7 +1912,7 @@ const heroReelSchema = {
     font-family: var(--font-mono);
     font-size: 0.69rem;
     font-weight: 700;
-    color: var(--crimson);
+    color: #B51621;
     letter-spacing: 0.04em;
     overflow-wrap: anywhere;
   }
@@ -2004,7 +2002,7 @@ const heroReelSchema = {
     font-family: var(--font-mono);
     font-size: 0.78rem;
     font-weight: 700;
-    color: var(--crimson);
+    color: #B51621;
     text-decoration: none;
   }
 

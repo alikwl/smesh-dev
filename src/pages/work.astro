@@ -3,12 +3,22 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import WorkMotionExplainer from '../components/WorkMotionExplainer.astro';
 import { showcases } from '../data/work';
 import type { ExplainerId } from '../data/work-explainers';
+
+const workSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Work — Product Showcases & Architecture Demos',
+  url: 'https://smesh.dev/work/',
+  about: { '@id': 'https://smesh.dev/#organization' },
+};
+
 ---
 
 <BaseLayout
   title="Work — Product Showcases & Architecture Demos"
   description="Smesh.dev product showcases and architecture demos: multi-tenant SaaS, grounded AI pipelines, RLS, and 14-day MVPs. Representative builds, labeled."
   path="/work"
+  schema={workSchema}
 >
   <section class="page-hero">
     <div class="shell" data-reveal>

@@ -3,12 +3,21 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import LeadForm from '../components/LeadForm.astro';
 import SocialCards from '../components/SocialCards.astro';
 import { contact, site } from '../data/site';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: 'Contact Smesh.dev — Send a Project Brief',
+  url: 'https://smesh.dev/contact/',
+  mainEntity: { '@id': 'https://smesh.dev/#organization' },
+};
 ---
 
 <BaseLayout
   title="Contact — Send a Project Brief"
   description="Send a Smesh.dev project brief, book a free 30-minute scoping call, or message Haider Ali on WhatsApp. Quick replies, directly from Haider."
   path="/contact/"
+  schema={contactSchema}
 >
   <section class="page-hero">
     <div class="shell contact-hero" data-reveal>

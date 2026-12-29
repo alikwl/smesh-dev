@@ -9,10 +9,28 @@ const serviceSchema = services.map((service) => ({
   '@type': 'Service',
   name: service.title,
   description: service.summary,
-  provider: { '@type': 'Organization', name: 'Smesh.dev', url: 'https://smesh.dev' },
+  provider: { '@id': 'https://smesh.dev/#organization' },
   areaServed: 'Worldwide',
   url: `https://smesh.dev/services/${service.slug}/`,
 }));
+
+const animatedAdsService = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Animated Ad Carousels & Vertical Video Ads',
+  description: 'Scroll-stopping animated ad carousels, studio stills, and voiced vertical video ads for product launches and paid social.',
+  provider: { '@id': 'https://smesh.dev/#organization' },
+  areaServed: 'Worldwide',
+  url: 'https://smesh.dev/services/animated-ads/',
+};
+
+const collectionSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: 'Services — Web Apps, AI Products, MVPs & Ads',
+  url: 'https://smesh.dev/services/',
+  about: { '@id': 'https://smesh.dev/#organization' },
+};
 
 const breadcrumb = {
   '@context': 'https://schema.org',
@@ -33,7 +51,7 @@ const groups = [
   title="Services — Web Apps, AI, Video & Bots | Smesh.dev"
   description="Seven Smesh.dev services: web apps, AI agents, ops consoles, 14-day MVPs, short video ads, auto lead handling, and custom WhatsApp bots you own."
   path="/services"
-  schema={[...serviceSchema, breadcrumb]}
+  schema={[collectionSchema, ...serviceSchema, animatedAdsService, breadcrumb]}
 >
   <section class="svc-hero hub-hero">
     <div class="shell">

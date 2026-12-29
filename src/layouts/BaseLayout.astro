@@ -253,7 +253,7 @@ const ogAlt = `${pageTitle} — branded Smesh.dev share card`;
     </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    {noindex ? <meta name="robots" content="noindex, follow" /> : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
     <meta name="author" content="Haider Ali, Smesh.dev" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     {!noindex && <link rel="canonical" href={canonical} />}

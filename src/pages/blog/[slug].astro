@@ -330,7 +330,7 @@ const schema = {
             const rCount = r.resources?.length ?? 0;
             return (
               <article class="blog-card blog-related-card">
-                <a class="blog-card-thumb" href={`/blog/${r.slug}/`} aria-label={`Read ${r.title}`}>
+                <a class="blog-card-thumb" href={`/blog/${r.slug}/`}>
                   <img
                     src={`/images/og/${r.ogSlug}.webp`}
                     alt={r.featuredAlt ?? `${r.title} — Smesh.dev`}
@@ -340,7 +340,7 @@ const schema = {
                     decoding="async"
                   />
                   {rCount > 0 && (
-                    <span class="blog-card-kit-badge">+{rCount} Free</span>
+                    <span class="blog-card-kit-badge" aria-hidden="true">+{rCount} Free</span>
                   )}
                 </a>
                 <div class="blog-card-body">
