@@ -10,6 +10,9 @@ const blogUpdatedMap = {
   '/blog/how-to-brief-an-ai-video-ad/': '2026-12-26',
   '/blog/whatsapp-lead-bot-vs-manual-replies/': '2026-12-26',
   '/blog/internal-ops-console-what-to-replace-first/': '2026-12-26',
+  '/blog/ai-pilots-stall-before-production/': '2026-12-27',
+  '/blog/saas-sprawl-vs-custom-internal-tool/': '2026-12-29',
+  '/blog/': '2026-12-29',
 };
 
 export default defineConfig({
