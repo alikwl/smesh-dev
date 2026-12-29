@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { demoVideos } from '../../data/demos';
 import { contact, site } from '../../data/site';
 import '../../styles/services.css';
+import WorkMotionExplainer from '../../components/WorkMotionExplainer.astro';
 
 const slides = [
   {
@@ -349,6 +350,17 @@ const heroReelSchema = {
 
       </div>
 
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="aa-motion-title" style="padding-bottom:0;">
+    <div class="shell" data-reveal>
+      <div class="section-head">
+        <p class="kicker">How an animated ad kit works</p>
+        <h2 id="aa-motion-title">From static photo to <em>boost-ready</em> carousel.</h2>
+        <p class="muted">Four beats showing what changes when you replace flat feed posts with a looping 4:5 carousel kit.</p>
+      </div>
+      <WorkMotionExplainer id="animated-ads" showMascot={true} />
     </div>
   </section>
 

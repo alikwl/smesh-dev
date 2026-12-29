@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Mascot from '../components/Mascot.astro';
+import WorkMotionExplainer from '../components/WorkMotionExplainer.astro';
+import type { ExplainerId } from '../data/work-explainers';
 import '../styles/home-studio.css';
 import { faqs, site, contact, packages } from '../data/site';
 import { services } from '../data/services';
@@ -131,6 +133,12 @@ const skills = [
                 <div class="float-chip chip-b"><span class="chip-ico chip-ico-light" aria-hidden="true">✦</span><span>No Actors Needed</span></div>
                 <div class="float-chip chip-c"><span class="ratio-dots" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>7 live demo slides</span></div>
               </div>
+              <div class="studio-beat-strip" aria-label="4-beat overview">
+                <div class="studio-beat-item"><b>01 Problem</b><span>Static posts scrolled past</span></div>
+                <div class="studio-beat-item"><b>02 Built</b><span>4:5 kinetic ad loop</span></div>
+                <div class="studio-beat-item"><b>03 Flow</b><span>Brief → Motion → Pack</span></div>
+                <div class="studio-beat-item"><b>04 Outcome</b><span>5–7 slides + stills</span></div>
+              </div>
               <div class="studio-foot">
                 <p><span class="concept-tag">Concept sample</span> Animated carousel ads from the studio demo kit.</p>
                 <a class="studio-link" href="/services/animated-ads/">See animated ad demos <span aria-hidden="true">→</span></a>
@@ -160,6 +168,12 @@ const skills = [
                     <span class="ai-handoff">Human follow-up</span>
                   </div>
                 </div>
+              </div>
+              <div class="studio-beat-strip" aria-label="4-beat overview">
+                <div class="studio-beat-item"><b>01 Problem</b><span>Slow replies & guesses</span></div>
+                <div class="studio-beat-item"><b>02 Built</b><span>Grounded enquiry bot</span></div>
+                <div class="studio-beat-item"><b>03 Flow</b><span>Sources → Qualify → Alert</span></div>
+                <div class="studio-beat-item"><b>04 Outcome</b><span>Cited reply + handoff</span></div>
               </div>
               <div class="studio-foot">
                 <p>Tap a prompt to replay the qualification flow.</p>
@@ -195,6 +209,12 @@ const skills = [
                   </ol>
                 </div>
               </div>
+              <div class="studio-beat-strip" aria-label="4-beat overview">
+                <div class="studio-beat-item"><b>01 Problem</b><span>Fragile MVP & lock-in</span></div>
+                <div class="studio-beat-item"><b>02 Built</b><span>Multi-tenant SaaS UI</span></div>
+                <div class="studio-beat-item"><b>03 Flow</b><span>Auth → Typed API → RLS</span></div>
+                <div class="studio-beat-item"><b>04 Outcome</b><span>100% repo yours</span></div>
+              </div>
               <div class="studio-foot">
                 <p>Auth, tenancy, and CI/CD included. The repository ends up in your GitHub.</p>
                 <a class="studio-link" href="/services/web-apps-saas/">Explore web apps <span aria-hidden="true">→</span></a>
@@ -219,6 +239,12 @@ const skills = [
                   </ul>
                   <div class="ops-audit"><span class="pulse-dot" aria-hidden="true"></span> Every status change logged with who and when</div>
                 </div>
+              </div>
+              <div class="studio-beat-strip" aria-label="4-beat overview">
+                <div class="studio-beat-item"><b>01 Problem</b><span>Sheets & chat chaos</span></div>
+                <div class="studio-beat-item"><b>02 Built</b><span>Live orders queue</span></div>
+                <div class="studio-beat-item"><b>03 Flow</b><span>Intake → Role → Audit</span></div>
+                <div class="studio-beat-item"><b>04 Outcome</b><span>One owned tool</span></div>
               </div>
               <div class="studio-foot">
                 <p>One queue replaces scattered spreadsheets and group-chat updates.</p>
@@ -604,12 +630,10 @@ const skills = [
               <p class="kicker">{item.label}</p>
               <h3>{item.title}</h3>
               <p class="muted">{item.summary}</p>
-              <a class="btn btn-ghost" href="/work/">Open the showcase</a>
+              <a class="btn btn-ghost" href={`/work/#${item.id}`}>Open the showcase</a>
             </div>
-            <div class="video-frame">
-              <video data-autoplay-loop muted loop playsinline controls preload="none" poster={item.poster}>
-                <source src={item.video} type="video/mp4" />
-              </video>
+            <div>
+              <WorkMotionExplainer id={item.id as ExplainerId} compact={true} showMascot={true} />
             </div>
           </article>
         ))}

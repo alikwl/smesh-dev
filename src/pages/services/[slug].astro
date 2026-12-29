@@ -2,6 +2,18 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ServiceDemo from '../../components/ServiceDemo.astro';
 import ServiceSamples from '../../components/ServiceSamples.astro';
+import WorkMotionExplainer from '../../components/WorkMotionExplainer.astro';
+import type { ExplainerId } from '../../data/work-explainers';
+
+const serviceExplainerMap: Record<string, ExplainerId> = {
+  'web-apps-saas': 'saas-ops',
+  'ai-products-agents': 'rag-product',
+  'ops-consoles-custom-tools': 'ops-console',
+  'mvp-sprints': 'mvp-launch',
+  'video-creation': 'video-ads',
+  'auto-lead-handling': 'lead-handling',
+  'ai-automation-whatsapp-bots': 'whatsapp-bot',
+};
 import { services } from '../../data/services';
 import { contact } from '../../data/site';
 
@@ -212,14 +224,7 @@ const schema = [
         <p class="muted">Studio motion from smesh.dev, plus concept samples of the screens and alerts this service produces. Narrated concept samples for this service are below when one matches, and every sample is on the demos page.</p>
       </div>
       <div class="preview-stack" data-reveal>
-        {service.preview.video && (
-          <figure class="preview-video">
-            <video muted loop playsinline controls preload="none" poster={service.preview.video.poster}>
-              <source src={service.preview.video.src} type="video/mp4" />
-            </video>
-            <figcaption>{service.preview.video.label}</figcaption>
-          </figure>
-        )}
+        <WorkMotionExplainer id={serviceExplainerMap[service.slug] ?? 'saas-ops'} showMascot={true} />
         <div class="preview-cards">
           {service.preview.cards.map((card, i) => (
             <div class:list={['preview-card', { 'preview-card-dark': i % 2 === 1 }]}>
@@ -228,11 +233,6 @@ const schema = [
               <ul>{card.lines.map((l) => <li>{l}</li>)}</ul>
             </div>
           ))}
-          <div class="preview-card preview-card-soon">
-            <span class="concept-badge">Concept sample</span>
-            <strong>{service.title} video preview</strong>
-            <ul><li>Scripted explainer in production</li><li>Vertical and landscape versions</li></ul>
-          </div>
         </div>
       </div>
     </div>

@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import WorkMotionExplainer from '../components/WorkMotionExplainer.astro';
 import { showcases } from '../data/work';
+import type { ExplainerId } from '../data/work-explainers';
 ---
 
 <BaseLayout
@@ -12,7 +14,7 @@ import { showcases } from '../data/work';
     <div class="shell" data-reveal>
       <p class="kicker">Work</p>
       <h1>Showcases that explain the <em>system,</em> not a slogan.</h1>
-      <p class="lede">These are representative studio builds and architecture demos. They are labeled as such. They show how Smesh.dev designs tenancy, retrieval, security, and handoff.</p>
+      <p class="lede">These are representative studio builds and architecture demos. Each one walks through the problem, what gets built, how it works, and what you own at handoff.</p>
     </div>
   </section>
 
@@ -29,13 +31,11 @@ import { showcases } from '../data/work';
             ))}
           </div>
         </div>
-        <div class="video-frame">
-          <video data-autoplay-loop muted loop playsinline controls preload="none" poster={item.poster}>
-            <source src={item.video} type="video/mp4" />
-          </video>
+        <div>
+          <WorkMotionExplainer id={item.id as ExplainerId} showMascot={true} />
         </div>
       </div>
-      <div data-tabs style="margin-top:1.3rem;">
+      <div data-tabs style="margin-top:1.5rem;">
         <div class="tabs" role="tablist" aria-label={`${item.title} architecture`}>
           {item.tabs.map((tab, index) => (
             <button class="tab tab-light" type="button" role="tab" data-tab={tab.id} aria-selected={index === 0 ? 'true' : 'false'}>{tab.label}</button>

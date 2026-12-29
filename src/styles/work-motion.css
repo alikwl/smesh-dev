@@ -1,0 +1,791 @@
+/* ==========================================================================
+   Work Motion Explainers — Smesh.dev 60-30-10 Editorial + Kinetic System
+   Zero layout shift, mobile-first, IntersectionObserver-gated, reduced-motion safe.
+   ========================================================================== */
+
+.wm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 100%;
+}
+
+.wm-window {
+  position: relative;
+  background: linear-gradient(165deg, #121c2e 0%, #0b1220 62%, #090f1b 100%);
+  color: var(--cream);
+  border: 1px solid #243044;
+  border-radius: 20px;
+  box-shadow: 0 22px 54px rgba(11, 18, 32, 0.22);
+  overflow: visible;
+}
+
+.wm-bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 14px;
+  border-bottom: 1px solid rgba(243, 231, 220, 0.09);
+  background: rgba(11, 18, 32, 0.65);
+  border-radius: 20px 20px 0 0;
+}
+
+.wm-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+.wm-dot-r { background: #d91e2a; }
+.wm-dot-a { background: #f59e0b; }
+.wm-dot-g { background: #22c55e; }
+
+.wm-bar-title {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(243, 231, 220, 0.72);
+  letter-spacing: 0.01em;
+  margin-left: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wm-bar-right {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+}
+
+.wm-badge {
+  font-family: var(--font-sans);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(243, 231, 220, 0.1);
+  color: var(--cream);
+  border: 1px solid rgba(243, 231, 220, 0.18);
+  white-space: nowrap;
+}
+
+.wm-toggle {
+  appearance: none;
+  border: 1px solid rgba(243, 231, 220, 0.2);
+  background: rgba(243, 231, 220, 0.08);
+  color: var(--cream);
+  border-radius: 999px;
+  height: 26px;
+  padding: 0 9px;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: background 180ms ease, border-color 180ms ease;
+}
+
+.wm-toggle:hover,
+.wm-toggle:focus-visible {
+  background: rgba(217, 30, 42, 0.22);
+  border-color: var(--crimson);
+  outline: none;
+}
+
+/* Fixed-height stage guarantees CLS = 0 across all 4 beats */
+.wm-stage {
+  position: relative;
+  min-height: 276px;
+  padding: 18px 16px 20px;
+  overflow: hidden;
+  border-radius: 0 0 20px 20px;
+}
+
+.wm-card--compact .wm-stage {
+  min-height: 256px;
+  padding: 15px 14px 16px;
+}
+
+/* Subtle moving grid shimmer inside dark navy stage */
+.wm-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(217, 30, 42, 0.16), transparent 46%),
+    linear-gradient(rgba(243, 231, 220, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(243, 231, 220, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  pointer-events: none;
+}
+
+/* Individual beat scenes stacked cleanly with spring transitions */
+.wm-scene {
+  position: absolute;
+  inset: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.985);
+  pointer-events: none;
+  transition: opacity 380ms cubic-bezier(0.16, 1, 0.3, 1),
+              transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wm-card--compact .wm-scene {
+  inset: 14px 14px 15px;
+  gap: 9px;
+}
+
+.wm-card[data-beat="0"] .wm-scene[data-scene="0"],
+.wm-card[data-beat="1"] .wm-scene[data-scene="1"],
+.wm-card[data-beat="2"] .wm-scene[data-scene="2"],
+.wm-card[data-beat="3"] .wm-scene[data-scene="3"] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.wm-scene-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wm-step-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: #fff;
+}
+
+.wm-step-pill--muted {
+  background: rgba(243, 231, 220, 0.14);
+  color: var(--cream);
+}
+
+.wm-scene-title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(0.98rem, 2.2vw, 1.14rem);
+  font-weight: 800;
+  line-height: 1.22;
+  color: var(--cream);
+  max-width: 92%;
+}
+
+.wm-scene-sub {
+  margin: -4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: rgba(243, 231, 220, 0.72);
+}
+
+/* ---- BEAT 01: PROBLEM (Tension cards with jagged crimson status) ---- */
+.wm-problem-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.wm-problem-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(243, 231, 220, 0.05);
+  border: 1px dashed rgba(217, 30, 42, 0.48);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--cream);
+}
+
+.wm-problem-state {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fecaca;
+  background: rgba(217, 30, 42, 0.25);
+  border: 1px solid rgba(217, 30, 42, 0.55);
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.wm-card.is-playing[data-beat="0"] .wm-problem-item {
+  animation: wm-stagger-in 460ms cubic-bezier(0.16, 1, 0.3, 1) both,
+             wm-tension-pulse 1.9s ease-in-out infinite 520ms;
+}
+.wm-card.is-playing[data-beat="0"] .wm-problem-item:nth-child(2) {
+  animation-delay: 90ms, 660ms;
+}
+.wm-card.is-playing[data-beat="0"] .wm-problem-item:nth-child(3) {
+  animation-delay: 180ms, 800ms;
+}
+
+/* ---- BEAT 02: BUILT (Animated UI surface + live code/status bar) ---- */
+.wm-ui-rows {
+  display: grid;
+  gap: 7px;
+}
+
+.wm-ui-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: rgba(243, 231, 220, 0.07);
+  border: 1px solid rgba(243, 231, 220, 0.14);
+  font-size: 0.78rem;
+}
+
+.wm-ui-row.is-accent {
+  background: rgba(217, 30, 42, 0.14);
+  border-color: rgba(217, 30, 42, 0.65);
+  box-shadow: 0 0 0 1px rgba(217, 30, 42, 0.22);
+}
+
+.wm-ui-key {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: rgba(243, 231, 220, 0.72);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  flex: 0 0 auto;
+}
+
+.wm-ui-val {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--cream);
+  text-align: right;
+  font-size: 0.78rem;
+}
+
+.wm-code-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #060a13;
+  border: 1px solid #243044;
+  font-family: var(--font-mono);
+  font-size: 0.71rem;
+  color: #f3e7dc;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.wm-code-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: #22c55e;
+  flex: 0 0 auto;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.8);
+}
+
+.wm-card.is-playing[data-beat="1"] .wm-ui-row {
+  animation: wm-stagger-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.wm-card.is-playing[data-beat="1"] .wm-ui-row:nth-child(2) { animation-delay: 110ms; }
+.wm-card.is-playing[data-beat="1"] .wm-ui-row:nth-child(3) { animation-delay: 220ms; }
+.wm-card.is-playing[data-beat="1"] .wm-code-strip {
+  animation: wm-stagger-in 460ms cubic-bezier(0.16, 1, 0.3, 1) 300ms both;
+}
+
+/* ---- BEAT 03: HOW IT WORKS (4-node sequential glowing packet flow) ---- */
+.wm-flow-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 2px;
+}
+
+@media (min-width: 560px) {
+  .wm-flow-track {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+}
+
+.wm-flow-node {
+  position: relative;
+  padding: 10px 9px;
+  border-radius: 12px;
+  background: rgba(243, 231, 220, 0.06);
+  border: 1px solid rgba(243, 231, 220, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.wm-flow-idx {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--crimson);
+}
+
+.wm-flow-name {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+.wm-flow-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: rgba(243, 231, 220, 0.72);
+  line-height: 1.25;
+}
+
+.wm-flow-line {
+  position: relative;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(243, 231, 220, 0.12);
+  overflow: hidden;
+  margin-top: 4px;
+}
+
+.wm-flow-pulse {
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 38%;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, var(--crimson), #f3e7dc, transparent);
+}
+
+.wm-card.is-playing[data-beat="2"] .wm-flow-pulse {
+  animation: wm-packet-sweep 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.wm-card.is-playing[data-beat="2"] .wm-flow-node {
+  animation: wm-node-spotlight 2.6s ease-in-out infinite;
+}
+.wm-card.is-playing[data-beat="2"] .wm-flow-node:nth-child(1) { animation-delay: 0ms; }
+.wm-card.is-playing[data-beat="2"] .wm-flow-node:nth-child(2) { animation-delay: 420ms; }
+.wm-card.is-playing[data-beat="2"] .wm-flow-node:nth-child(3) { animation-delay: 840ms; }
+.wm-card.is-playing[data-beat="2"] .wm-flow-node:nth-child(4) { animation-delay: 1260ms; }
+
+/* ---- BEAT 04: OUTCOME (Deliverables + glossy sheen badge) ---- */
+.wm-outcome-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 7px;
+}
+
+.wm-outcome-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.wm-check {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: var(--crimson);
+  color: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+
+.wm-own-badge {
+  position: relative;
+  align-self: flex-start;
+  margin-top: 2px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--cream);
+  color: var(--navy);
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  overflow: hidden;
+}
+
+.wm-own-badge::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.75) 50%, transparent 80%);
+  transform: translateX(-120%);
+}
+
+.wm-card.is-playing[data-beat="3"] .wm-outcome-list li {
+  animation: wm-stagger-in 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.wm-card.is-playing[data-beat="3"] .wm-outcome-list li:nth-child(2) { animation-delay: 100ms; }
+.wm-card.is-playing[data-beat="3"] .wm-outcome-list li:nth-child(3) { animation-delay: 200ms; }
+.wm-card.is-playing[data-beat="3"] .wm-own-badge::after {
+  animation: wm-sheen 2.2s ease-in-out infinite 350ms;
+}
+
+/* ---- Anchored 3D Clay Mascot (Boldly overlapping window bottom-right edge) ---- */
+.wm-mascot {
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  width: 86px;
+  height: 86px;
+  object-fit: contain;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 12px 22px rgba(11, 18, 32, 0.42));
+}
+
+@media (min-width: 640px) {
+  .wm-mascot {
+    width: 112px;
+    height: 112px;
+    right: -14px;
+    bottom: -18px;
+  }
+}
+
+.wm-card.is-playing .wm-mascot {
+  animation: wm-mascot-float 3.4s ease-in-out infinite;
+}
+
+/* Give scenes right padding when mascot is anchored so text never collides */
+.wm-window--has-mascot .wm-scene {
+  padding-right: 68px;
+}
+
+@media (min-width: 640px) {
+  .wm-window--has-mascot .wm-scene {
+    padding-right: 88px;
+  }
+}
+
+/* ---- Beat Progress Pills + High-Contrast One-Line Caption Strip ---- */
+.wm-controls {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.wm-beat-btn {
+  position: relative;
+  appearance: none;
+  border: 1px solid rgba(11, 18, 32, 0.16);
+  background: #fff9f3;
+  color: var(--navy);
+  border-radius: 10px;
+  padding: 7px 6px 9px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 180ms ease, background 180ms ease, transform 160ms ease;
+}
+
+.wm-beat-btn:hover,
+.wm-beat-btn:focus-visible {
+  border-color: var(--navy);
+  outline: none;
+}
+
+.wm-beat-btn[aria-selected="true"] {
+  background: var(--navy);
+  color: var(--cream);
+  border-color: var(--navy);
+}
+
+.wm-beat-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--crimson);
+  line-height: 1;
+}
+
+.wm-beat-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 800;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wm-beat-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 0%;
+  background: var(--crimson);
+}
+
+.wm-card.is-playing .wm-beat-btn[aria-selected="true"] .wm-beat-bar {
+  animation: wm-progress-fill var(--wm-beat-ms, 2800ms) linear forwards;
+}
+
+.wm-card:not(.is-playing) .wm-beat-btn[aria-selected="true"] .wm-beat-bar {
+  width: 100%;
+}
+
+/* One-line caption box (always high-contrast Navy on Cream) */
+.wm-caption-box {
+  background: #fff9f3;
+  border: 1px solid rgba(11, 18, 32, 0.14);
+  border-left: 4px solid var(--crimson);
+  border-radius: 10px;
+  padding: 9px 12px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.wm-caption-text {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--navy);
+}
+
+/* Static all-4-beats fallback (hidden normally, shown for prefers-reduced-motion) */
+.wm-reduced-list {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 6px;
+}
+
+.wm-reduced-list li {
+  background: #fff9f3;
+  border: 1px solid rgba(11, 18, 32, 0.14);
+  border-radius: 9px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* ---- Studio Showcase compact 4-beat strip on Homepage Hero ---- */
+.studio-beat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(243, 231, 220, 0.12);
+}
+
+.studio-beat-item {
+  background: rgba(243, 231, 220, 0.06);
+  border: 1px solid rgba(243, 231, 220, 0.12);
+  border-radius: 8px;
+  padding: 5px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.studio-beat-item b {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #f87171;
+}
+
+.studio-beat-item span {
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.2;
+}
+
+/* ---- Demos page 4-beat explainer switcher ---- */
+.wm-demo-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.wm-demo-tab {
+  appearance: none;
+  border: 1px solid rgba(11, 18, 32, 0.18);
+  background: #fff9f3;
+  color: var(--navy);
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
+}
+
+.wm-demo-tab[aria-selected="true"] {
+  background: var(--navy);
+  color: var(--cream);
+  border-color: var(--navy);
+}
+
+.wm-demo-tab:hover,
+.wm-demo-tab:focus-visible {
+  border-color: var(--crimson);
+  outline: none;
+}
+
+/* ---- Keyframes ---- */
+@keyframes wm-stagger-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes wm-tension-pulse {
+  0%, 100% { border-color: rgba(217, 30, 42, 0.45); }
+  50% { border-color: rgba(217, 30, 42, 0.92); background: rgba(217, 30, 42, 0.11); }
+}
+
+@keyframes wm-packet-sweep {
+  0% { left: -38%; }
+  100% { left: 108%; }
+}
+
+@keyframes wm-node-spotlight {
+  0%, 100% {
+    border-color: rgba(243, 231, 220, 0.16);
+    background: rgba(243, 231, 220, 0.06);
+    transform: translateY(0);
+  }
+  18%, 34% {
+    border-color: var(--crimson);
+    background: rgba(217, 30, 42, 0.18);
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes wm-sheen {
+  0% { transform: translateX(-120%); }
+  55%, 100% { transform: translateX(140%); }
+}
+
+@keyframes wm-mascot-float {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-6px) rotate(1.5deg); }
+}
+
+@keyframes wm-progress-fill {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+/* ---- Reduced Motion: Static fallback + all 4 one-line captions visible ---- */
+@media (prefers-reduced-motion: reduce) {
+  .wm-card *,
+  .wm-card *::before,
+  .wm-card *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .wm-reduced-list {
+    display: grid;
+  }
+  .wm-caption-box {
+    display: none;
+  }
+}
+
+/* ---- Mobile tweaks (390px) ---- */
+@media (max-width: 480px) {
+  .wm-bar {
+    padding: 9px 11px;
+    gap: 5px;
+  }
+  .wm-badge {
+    display: none;
+  }
+  .wm-stage {
+    min-height: 298px;
+    padding: 14px 12px 16px;
+  }
+  .wm-card--compact .wm-stage {
+    min-height: 282px;
+  }
+  .wm-window--has-mascot .wm-scene {
+    padding-right: 0;
+    padding-bottom: 18px;
+  }
+  .wm-mascot {
+    width: 72px;
+    height: 72px;
+    right: -4px;
+    bottom: -10px;
+  }
+  .studio-beat-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Clean 2-column desktop split on /work/ with motion explainer prominent on the right */
+@media (min-width: 981px) {
+  .work-block > .split {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 2rem;
+    align-items: start;
+  }
+}

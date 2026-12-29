@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { demoVideos } from '../data/demos';
 import { contact } from '../data/site';
 import Mascot from '../components/Mascot.astro';
+import WorkMotionExplainer from '../components/WorkMotionExplainer.astro';
 import MascotSwitcher from '../components/MascotSwitcher.astro';
 
 const schema = {
@@ -52,6 +53,36 @@ const videoSchemas = demoVideos.map((video) => ({
         <span class="concept-badge">Concept sample</span>
         <strong>Hook, problem, solution, result, CTA</strong>
         <p>Each sample is a short narrated cut with captions, a synthetic voiceover, and original sound accents.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="explainers" aria-labelledby="explainers-title" style="padding-bottom:0;">
+    <div class="shell" data-reveal>
+      <div class="section-head">
+        <p class="kicker">Motion explainers</p>
+        <h2 id="explainers-title">How each build works in <em>four beats.</em></h2>
+        <p class="muted">Pick a build type below to see the problem, what gets built, how it runs, and what gets handed over.</p>
+      </div>
+      <div data-tabs>
+        <div class="wm-demo-switcher" role="tablist" aria-label="Build type motion explainers">
+          <button class="wm-demo-tab" type="button" role="tab" data-tab="wm-saas" aria-selected="true">SaaS &amp; Ops Console</button>
+          <button class="wm-demo-tab" type="button" role="tab" data-tab="wm-rag" aria-selected="false">Grounded AI / RAG</button>
+          <button class="wm-demo-tab" type="button" role="tab" data-tab="wm-ads" aria-selected="false">Animated Ad Kit</button>
+          <button class="wm-demo-tab" type="button" role="tab" data-tab="wm-mvp" aria-selected="false">14-Day MVP</button>
+        </div>
+        <div role="tabpanel" data-panel="wm-saas">
+          <WorkMotionExplainer id="saas-ops" showMascot={true} />
+        </div>
+        <div role="tabpanel" data-panel="wm-rag" hidden>
+          <WorkMotionExplainer id="rag-product" showMascot={true} />
+        </div>
+        <div role="tabpanel" data-panel="wm-ads" hidden>
+          <WorkMotionExplainer id="animated-ads" showMascot={true} />
+        </div>
+        <div role="tabpanel" data-panel="wm-mvp" hidden>
+          <WorkMotionExplainer id="mvp-launch" showMascot={true} />
+        </div>
       </div>
     </div>
   </section>

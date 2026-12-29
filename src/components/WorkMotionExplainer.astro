@@ -1,0 +1,266 @@
+---
+import '../styles/work-motion.css';
+import { workExplainers, type ExplainerId } from '../data/work-explainers';
+
+interface Props {
+  id: ExplainerId;
+  compact?: boolean;
+  showMascot?: boolean;
+}
+
+const { id, compact = false, showMascot = true } = Astro.props;
+const data = workExplainers[id];
+const hasMascot = Boolean(showMascot && data.mascot);
+const captions = data.beats.map((b) => b.caption);
+---
+
+<div
+  class:list={['wm-card', { 'wm-card--compact': compact }]}
+  data-work-explainer
+  data-beat="0"
+  data-captions={JSON.stringify(captions)}
+  style="--wm-beat-ms: 2800ms;"
+>
+  <div class:list={['wm-window', { 'wm-window--has-mascot': hasMascot }]}>
+    <div class="wm-bar">
+      <span class="wm-dot wm-dot-r" aria-hidden="true"></span>
+      <span class="wm-dot wm-dot-a" aria-hidden="true"></span>
+      <span class="wm-dot wm-dot-g" aria-hidden="true"></span>
+      <span class="wm-bar-title">{data.windowTitle}</span>
+      <div class="wm-bar-right">
+        <span class="wm-badge">{data.badge}</span>
+        <button class="wm-toggle" type="button" data-wm-toggle aria-pressed="false" aria-label="Pause motion explainer">
+          <span data-wm-toggle-label>Pause</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="wm-stage">
+      <!-- Beat 01: Problem -->
+      <div class="wm-scene" data-scene="0">
+        <div class="wm-scene-head">
+          <span class="wm-step-pill">01 · {data.problemVisual.eyebrow}</span>
+        </div>
+        <p class="wm-scene-title">{data.problemVisual.title}</p>
+        <ul class="wm-problem-list">
+          {data.problemVisual.items.map((item) => (
+            <li class="wm-problem-item">
+              <span>{item.label}</span>
+              <span class="wm-problem-state">{item.state}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Beat 02: Built -->
+      <div class="wm-scene" data-scene="1">
+        <div class="wm-scene-head">
+          <span class="wm-step-pill">02 · Built</span>
+        </div>
+        <p class="wm-scene-title">{data.builtVisual.title}</p>
+        <p class="wm-scene-sub">{data.builtVisual.subtitle}</p>
+        <div class="wm-ui-rows">
+          {data.builtVisual.rows.map((row) => (
+            <div class:list={['wm-ui-row', { 'is-accent': row.accent }]}>
+              <span class="wm-ui-key">{row.key}</span>
+              <span class="wm-ui-val">{row.value}</span>
+            </div>
+          ))}
+        </div>
+        {data.builtVisual.codeLine && (
+          <div class="wm-code-strip">
+            <span class="wm-code-dot" aria-hidden="true"></span>
+            <span>{data.builtVisual.codeLine}</span>
+          </div>
+        )}
+      </div>
+
+      <!-- Beat 03: How it works -->
+      <div class="wm-scene" data-scene="2">
+        <div class="wm-scene-head">
+          <span class="wm-step-pill">03 · How it works</span>
+        </div>
+        <p class="wm-scene-title">{data.beats[2].headline}</p>
+        <div class="wm-flow-track">
+          {data.flowNodes.map((node, i) => (
+            <div class="wm-flow-node">
+              <span class="wm-flow-idx">0{i + 1}</span>
+              <span class="wm-flow-name">{node}</span>
+              <span class="wm-flow-sub">{data.flowSub[i]}</span>
+            </div>
+          ))}
+        </div>
+        <div class="wm-flow-line" aria-hidden="true">
+          <span class="wm-flow-pulse"></span>
+        </div>
+      </div>
+
+      <!-- Beat 04: Outcome -->
+      <div class="wm-scene" data-scene="3">
+        <div class="wm-scene-head">
+          <span class="wm-step-pill">04 · Outcome</span>
+        </div>
+        <p class="wm-scene-title">{data.outcomeVisual.headline}</p>
+        <ul class="wm-outcome-list">
+          {data.outcomeVisual.deliverables.map((d) => (
+            <li><span class="wm-check" aria-hidden="true">✓</span><span>{d}</span></li>
+          ))}
+        </ul>
+        <span class="wm-own-badge">{data.outcomeVisual.ownershipBadge}</span>
+      </div>
+    </div>
+
+    {hasMascot && data.mascot && (
+      <img
+        class="wm-mascot"
+        src={data.mascot.src}
+        alt=""
+        aria-hidden="true"
+        width="640"
+        height="640"
+        loading="lazy"
+        decoding="async"
+      />
+    )}
+  </div>
+
+  <div class="wm-controls" role="tablist" aria-label="Motion explainer steps">
+    {data.beats.map((beat, i) => (
+      <button
+        type="button"
+        role="tab"
+        class="wm-beat-btn"
+        data-wm-beat={i}
+        aria-selected={i === 0 ? 'true' : 'false'}
+      >
+        <span class="wm-beat-num">{beat.step}</span>
+        <span class="wm-beat-label">{beat.shortTag}</span>
+        <span class="wm-beat-bar" aria-hidden="true"></span>
+      </button>
+    ))}
+  </div>
+
+  <div class="wm-caption-box" aria-live="polite">
+    <p class="wm-caption-text" data-wm-caption>{data.beats[0].caption}</p>
+  </div>
+
+  <ol class="wm-reduced-list" aria-label="Explainer summary">
+    {data.beats.map((beat) => (
+      <li><strong>{beat.step} {beat.tag}:</strong> {beat.caption.replace(/^[^:]+:s*/, '')}</li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  function initWorkExplainers() {
+    const cards = document.querySelectorAll('[data-work-explainer]');
+    if (!cards.length) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const BEAT_MS = 2800;
+
+    cards.forEach((card) => {
+      if (card.getAttribute('data-wm-init') === '1') return;
+      card.setAttribute('data-wm-init', '1');
+
+      const btns = [...card.querySelectorAll('[data-wm-beat]')];
+      const captionEl = card.querySelector('[data-wm-caption]');
+      const toggleBtn = card.querySelector('[data-wm-toggle]');
+      const toggleLabel = card.querySelector('[data-wm-toggle-label]');
+      let captions = [];
+      try {
+        captions = JSON.parse(card.getAttribute('data-captions') || '[]');
+      } catch {
+        captions = [];
+      }
+
+      let beat = prefersReduced ? 1 : 0;
+      let userPaused = prefersReduced;
+      let inView = false;
+      let timer = null;
+
+      const setBeat = (nextBeat) => {
+        beat = ((nextBeat % 4) + 4) % 4;
+        card.setAttribute('data-beat', String(beat));
+        btns.forEach((btn, idx) => {
+          btn.setAttribute('aria-selected', String(idx === beat));
+          const bar = btn.querySelector('.wm-beat-bar');
+          if (bar && idx === beat && card.classList.contains('is-playing')) {
+            bar.style.animation = 'none';
+            void bar.offsetWidth;
+            bar.style.animation = '';
+          }
+        });
+        if (captionEl && captions[beat]) {
+          captionEl.textContent = captions[beat];
+        }
+      };
+
+      const stopTimer = () => {
+        if (timer !== null) {
+          window.clearInterval(timer);
+          timer = null;
+        }
+      };
+
+      const syncPlayback = () => {
+        const shouldPlay = !prefersReduced && !userPaused && inView && !document.hidden;
+        card.classList.toggle('is-playing', shouldPlay);
+        if (toggleBtn && toggleLabel) {
+          toggleBtn.setAttribute('aria-pressed', String(!shouldPlay));
+          toggleBtn.setAttribute('aria-label', shouldPlay ? 'Pause motion explainer' : 'Play motion explainer');
+          toggleLabel.textContent = shouldPlay ? 'Pause' : 'Play';
+        }
+        stopTimer();
+        if (shouldPlay) {
+          setBeat(beat);
+          timer = window.setInterval(() => setBeat(beat + 1), BEAT_MS);
+        }
+      };
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = Number(btn.getAttribute('data-wm-beat') || 0);
+          setBeat(target);
+          if (!userPaused && inView && !prefersReduced) {
+            stopTimer();
+            timer = window.setInterval(() => setBeat(beat + 1), BEAT_MS);
+          }
+        });
+      });
+
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          if (prefersReduced) return;
+          userPaused = !userPaused;
+          syncPlayback();
+        });
+      }
+
+      setBeat(beat);
+
+      if (!prefersReduced && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              inView = entry.isIntersecting;
+              syncPlayback();
+            });
+          },
+          { threshold: 0.15 }
+        );
+        io.observe(card);
+      } else {
+        inView = true;
+        syncPlayback();
+      }
+
+      document.addEventListener('visibilitychange', syncPlayback);
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initWorkExplainers);
+  } else {
+    initWorkExplainers();
+  }
+</script>
