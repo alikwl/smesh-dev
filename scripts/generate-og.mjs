@@ -46,6 +46,7 @@ export const cards = [
   ['blog-demo-to-production-gap', 'Blog · MVP Sprints', 'Demo works. *Five checks before launch.*', 'cream', 'pointing'],
   ['blog-ai-pilots-stall-before-production', 'Blog · AI Systems', 'AI pilots stall. *Ship them with 4 primitives.*', 'navy', 'thinking'],
   ["blog-saas-sprawl-vs-custom-internal-tool", "Blog · Internal Tools", "SaaS sprawl? *Replace the glue.*", "navy", "working"],
+  ["blog-saas-ui-color-type-systems", "Blog · Web Apps & SaaS", "Your SaaS UI isn't bad. Your *colors* are.", "cream", "pointing"],
   ['privacy', 'Legal & trust', 'Privacy *Policy.*', 'navy', null],
   ['terms', 'Legal & trust', 'Terms of *Service.*', 'cream', null],
   ['cookies', 'Legal & trust', 'Cookie *Policy.*', 'navy', null],

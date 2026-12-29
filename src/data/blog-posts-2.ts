@@ -864,7 +864,7 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
           },
           {
             type: 'p',
-            text: "Planning an internal tool to replace several subscriptions? Start with [SaaS sprawl vs. one custom internal tool](/blog/saas-sprawl-vs-custom-internal-tool/) to decide what to keep, cut, and build.",
+            text: "Planning an internal tool to replace several subscriptions? Start with [SaaS sprawl vs. one custom internal tool](/blog/saas-sprawl-vs-custom-internal-tool/) to decide what to keep, cut, and build. Polishing your dashboard UI before launch? Grab our [6 WCAG-verified SaaS UI color & font systems](/blog/saas-ui-color-type-systems/) with free CSS, Tailwind, and Figma tokens.",
           },
         ],
       },
@@ -1452,6 +1452,231 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
       "internal-ops-console-what-to-replace-first",
       "demo-to-production-gap",
       "what-14-day-mvp-should-include"
+    ]
+  },
+  {
+    "number": "11",
+    "slug": "saas-ui-color-type-systems",
+    "title": "6 WCAG-Verified SaaS UI Color & Font Systems (Free Hex, CSS & Figma Kit)",
+    "seoTitle": "6 WCAG-Verified SaaS UI Color & Font Systems | Smesh.dev",
+    "description": "Six SaaS UI color and font systems with verified WCAG 2.1 AA/AAA contrast ratios, free Google Fonts, and copy-paste CSS, Tailwind, and Figma JSON downloads.",
+    "category": "Web Apps & SaaS",
+    "audience": "Founders, product engineers, and indie builders who want clean, high-trust SaaS and AI interfaces without guessing hex codes.",
+    "publishedAt": "2026-12-30",
+    "updatedAt": "2026-12-30",
+    "readingMinutes": 8,
+    "tags": [
+      "design-systems",
+      "saas-ui",
+      "wcag-contrast",
+      "color-palettes",
+      "typography"
+    ],
+    "ogSlug": "blog-saas-ui-color-type-systems",
+    "ogTheme": "cream",
+    "ogPose": "pointing",
+    "ogHeadline": "Your SaaS UI isn't bad. Your *colors* are.",
+    "featuredAlt": "Six WCAG-verified SaaS UI color and font systems with free CSS, Tailwind, and Figma tokens — Smesh.dev",
+    "shortAnswer": "WebAIM's February 2026 Million report found that 83.9% of the top 1,000,000 home pages fail text contrast — the #1 accessibility failure on the web for eight straight years. Most early SaaS dashboards do not need a full redesign; they need a disciplined five-token color system (canvas, surface, primary ink, muted label, and one accent) where every text pair clears WCAG 2.1 Level AA (4.5:1) or AAA (7.0:1). Below are six verified systems you can paste directly into CSS, Tailwind, or Figma.",
+    "keyTakeaways": [
+      "WebAIM Million (Feb 2026) measured low-contrast text on 83.9% of the top 1,000,000 home pages, up from 79.1% in 2025.",
+      "W3C WCAG 2.1 requires at least 4.5:1 contrast for normal body text (Level AA), 7.0:1 for enhanced readability (Level AAA), and 3.0:1 for large text and UI boundaries.",
+      "Every system below uses exactly 5 core color roles plus free Google Fonts — primary ink pairs range from 14.56:1 to 18.07:1 (all AAA) and primary CTA buttons range from 5.18:1 to 9.07:1 (all AA/AAA).",
+      "Download the free, ungated CSS variables, Tailwind config, and W3C/Figma JSON token file at the bottom of this guide."
+    ],
+    "sections": [
+      {
+        "id": "why-saas-ui-feels-off",
+        "heading": "Why most early SaaS dashboards look unfinished",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "When a founder shows us a working MVP that feels slightly off, the layout and component hierarchy are rarely the problem. The culprit is almost always color discipline: pure white cards on pure white backgrounds, pale gray labels that disappear on laptop screens, or three competing accent colors fighting for attention."
+          },
+          {
+            "type": "p",
+            "text": "This is not a niche issue. In February 2026, WebAIM's Million study evaluated the top 1,000,000 home pages and found low-contrast text on 83.9% of them — up from 79.1% in 2025 and the single most common WCAG failure for eight consecutive years. Under W3C WCAG 2.1 (Success Criteria 1.4.3 and 1.4.11), normal body text needs at least a 4.5:1 contrast ratio (Level AA), enhanced readability targets 7.0:1 (Level AAA), and large headings or UI controls need at least 3.0:1."
+          },
+          {
+            "type": "callout",
+            "label": "The 5-token rule",
+            "text": "Lock five tokens before you write your first dashboard screen: Canvas (page background), Surface (elevated card), Ink (primary headings and copy), Muted (secondary labels that still pass >=4.5:1), and one Accent with an explicit Accent Ink for primary buttons."
+          }
+        ]
+      },
+      {
+        "id": "six-verified-systems",
+        "heading": "6 WCAG-verified SaaS UI color & font systems",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Each system below was tested on a representative SaaS or AI product screen (concept samples: Ledgerly, TraceGrid, DispatchOS, PulseDock, LaunchPad, and FieldNote) and checked mathematically using the WCAG 2.1 relative luminance formula. Every font pairing uses 100% free Google Fonts."
+          },
+          {
+            "type": "diagram",
+            "key": "saas-ui-color-systems",
+            "label": "Visual Swipe File",
+            "caption": "All six SaaS UI color and typography systems with verified primary ink contrast ratios.",
+            "alt": "Six WCAG-verified SaaS UI color palettes with hex codes, Google Font pairings, and contrast ratios"
+          },
+          {
+            "type": "table",
+            "caption": "Complete token matrix with mathematically verified WCAG 2.1 contrast ratios",
+            "headers": [
+              "System",
+              "Mode",
+              "Canvas / Surface",
+              "Ink / Muted",
+              "Accent (Btn Ink)",
+              "Google Fonts",
+              "WCAG Ratios"
+            ],
+            "rows": [
+              [
+                "01 · Editorial Fintech",
+                "Light",
+                "#F8F7F4 / #FFFFFF",
+                "#0F172A / #475569",
+                "#1D4ED8 (#FFFFFF)",
+                "Instrument Serif + Inter + JetBrains Mono",
+                "Ink 16.66:1 AAA · Btn 6.70:1 AA"
+              ],
+              [
+                "02 · Midnight AI Console",
+                "Dark",
+                "#090D16 / #111827",
+                "#F1F5F9 / #94A3B8",
+                "#38BDF8 (#090D16)",
+                "Space Grotesk + Inter + JetBrains Mono",
+                "Ink 17.74:1 AAA · Btn 9.07:1 AAA"
+              ],
+              [
+                "03 · Warm Ops Studio",
+                "Light",
+                "#F5EFE6 / #FFFDF9",
+                "#1C1917 / #57534E",
+                "#C2410C (#FFFFFF)",
+                "Plus Jakarta Sans + IBM Plex Mono",
+                "Ink 15.30:1 AAA · Btn 5.18:1 AA"
+              ],
+              [
+                "04 · Clinical Precision",
+                "Light",
+                "#F4F7FA / #FFFFFF",
+                "#0B1F33 / #475569",
+                "#0F766E (#FFFFFF)",
+                "DM Sans + Fira Code",
+                "Ink 15.53:1 AAA · Btn 5.47:1 AA"
+              ],
+              [
+                "05 · Carbon Signal",
+                "Dark",
+                "#111113 / #1C1C20",
+                "#FAFAFA / #A1A1AA",
+                "#F59E0B (#111113)",
+                "Syne + Plus Jakarta Sans + JetBrains Mono",
+                "Ink 18.07:1 AAA · Btn 8.78:1 AAA"
+              ],
+              [
+                "06 · Botanical Modern",
+                "Light",
+                "#F3F6F2 / #FFFFFF",
+                "#14261C / #425B4B",
+                "#1B5E3A (#FFFFFF)",
+                "Fraunces + Inter + IBM Plex Mono",
+                "Ink 14.56:1 AAA · Btn 7.75:1 AAA"
+              ]
+            ]
+          }
+        ]
+      },
+      {
+        "id": "how-to-pick-your-system",
+        "heading": "How to choose the right system for your product",
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "01 · Editorial Fintech — Use for billing dashboards, treasury tools, and B2B finance apps where calm authority matters more than flash. Pairing Instrument Serif for KPI figures with Inter for controls creates instant visual hierarchy.",
+              "02 · Midnight AI Console — Built for AI eval dashboards, prompt trace viewers, and developer tools. Deep obsidian (#090D16) with electric cyan (#38BDF8) and dark button ink (#090D16) delivers 9.07:1 AAA button contrast without neon glare.",
+              "03 · Warm Ops Studio — Ideal for internal dispatch queues, CRM tools, and operations consoles used 6+ hours a day. Warm sandstone (#F5EFE6) reduces stark white eye fatigue while terracotta (#C2410C) flags urgent actions clearly.",
+              "04 · Clinical Precision — Best for HealthTech, logistics, compliance, and audit-heavy SaaS. Cool mist (#F4F7FA) with deep harbor ink (#0B1F33) and deep teal (#0F766E) keeps dense tables effortless to scan.",
+              "05 · Carbon Signal — Designed for high-energy SaaS launches, product pages, and creator tools. Signal amber (#F59E0B) with dark carbon text (#111113) pops off dark surfaces at 8.78:1 AAA.",
+              "06 · Botanical Modern — Fits client portals, documentation hubs, and collaborative workspaces where buyers want calm focus over corporate blue."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "paste-into-your-app",
+        "heading": "Paste one system into CSS or Tailwind in 60 seconds",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Avoid scattering raw hex codes across components. Define semantic CSS custom properties once at the root (or under a data-theme attribute) so every card, table, and button inherits verified contrast automatically."
+          },
+          {
+            "type": "code",
+            "label": "Example: Editorial Fintech CSS tokens",
+            "lang": "css",
+            "code": ":root {\n  --ui-canvas: #F8F7F4;\n  --ui-surface: #FFFFFF;\n  --ui-border: #E5E2DC;\n  --ui-ink: #0F172A;\n  --ui-muted: #475569;\n  --ui-accent: #1D4ED8;\n  --ui-accent-ink: #FFFFFF;\n}\n\nbody {\n  background: var(--ui-canvas);\n  color: var(--ui-ink);\n  font-family: 'Inter', system-ui, sans-serif;\n}\n\n.btn-primary {\n  background: var(--ui-accent);\n  color: var(--ui-accent-ink);\n}"
+          },
+          {
+            "type": "p",
+            "text": "Shipping a new MVP soon? Pair these UI tokens with [what a 14-day MVP should include](/blog/what-14-day-mvp-should-include/) and run the [5 engineering checks before launch week](/blog/demo-to-production-gap/) before opening signups. Replacing spreadsheets with an internal dashboard? Read [what to replace first in an internal ops console](/blog/internal-ops-console-what-to-replace-first/)."
+          }
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "filename": "saas-ui-color-type-systems.css",
+        "title": "All 6 Systems — CSS Variables",
+        "format": "CSS",
+        "description": "Drop-in CSS custom properties with [data-theme] selectors and Google Font import lines for all six verified systems.",
+        "includes": [
+          "6 theme blocks",
+          "Google Fonts imports",
+          "WCAG ratio comments"
+        ]
+      },
+      {
+        "filename": "saas-ui-tailwind-themes.js",
+        "title": "Tailwind CSS Theme Config",
+        "format": "JS",
+        "description": "Ready-to-import Tailwind theme.extend color palettes and fontFamily definitions for all six SaaS UI systems.",
+        "includes": [
+          "6 color palettes",
+          "Display/sans/mono fonts",
+          "WCAG metadata"
+        ]
+      },
+      {
+        "filename": "saas-ui-figma-tokens.json",
+        "title": "Figma / W3C Design Tokens",
+        "format": "JSON",
+        "description": "W3C Design Tokens and Figma Variables-compatible JSON with exact hex values, font stacks, and verified contrast scores.",
+        "includes": [
+          "W3C $value/$type schema",
+          "All 6 light & dark themes",
+          "Verified WCAG scores"
+        ]
+      }
+    ],
+    "service": {
+      "href": "/services/web-apps-saas/",
+      "label": "Web Apps & SaaS MVPs",
+      "pitch": "Need a clean, production-grade SaaS app or AI dashboard shipped in weeks with 100% code ownership? Let's scope your build."
+    },
+    "demo": {
+      "href": "/demos/#before-after",
+      "label": "Before / after UI contrast slider",
+      "note": "See how disciplined color tokens and visual hierarchy transform a cluttered screen."
+    },
+    "relatedSlugs": [
+      "what-14-day-mvp-should-include",
+      "demo-to-production-gap",
+      "internal-ops-console-what-to-replace-first"
     ]
   },
 ];

@@ -1,0 +1,303 @@
+{
+  "$metadata": {
+    "source": "https://smesh.dev/blog/saas-ui-color-type-systems/",
+    "standard": "W3C Design Tokens / Figma Variables compatible",
+    "wcagStandard": "WCAG 2.1 Level AA (>=4.5:1) & AAA (>=7.0:1)"
+  },
+  "systems": {
+    "01-editorial-fintech": {
+      "mode": "light",
+      "bestFor": [
+        "Billing dashboards",
+        "Treasury apps",
+        "B2B fintech"
+      ],
+      "wcag": {
+        "inkOnCanvas": 16.66,
+        "inkOnSurface": 17.85,
+        "mutedOnSurface": 7.58,
+        "button": 6.7
+      },
+      "color": {
+        "canvas": {
+          "$value": "#F8F7F4",
+          "$type": "color"
+        },
+        "surface": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#E5E2DC",
+          "$type": "color"
+        },
+        "ink": {
+          "$value": "#0F172A",
+          "$type": "color"
+        },
+        "muted": {
+          "$value": "#475569",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "#1D4ED8",
+          "$type": "color"
+        },
+        "accentInk": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        }
+      },
+      "typography": {
+        "display": "Instrument Serif",
+        "sans": "Inter",
+        "mono": "JetBrains Mono"
+      }
+    },
+    "02-midnight-ai-console": {
+      "mode": "dark",
+      "bestFor": [
+        "AI products",
+        "Eval dashboards",
+        "Developer tools"
+      ],
+      "wcag": {
+        "inkOnCanvas": 17.74,
+        "inkOnSurface": 16.19,
+        "mutedOnSurface": 6.92,
+        "button": 9.07
+      },
+      "color": {
+        "canvas": {
+          "$value": "#090D16",
+          "$type": "color"
+        },
+        "surface": {
+          "$value": "#111827",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#1F2937",
+          "$type": "color"
+        },
+        "ink": {
+          "$value": "#F1F5F9",
+          "$type": "color"
+        },
+        "muted": {
+          "$value": "#94A3B8",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "#38BDF8",
+          "$type": "color"
+        },
+        "accentInk": {
+          "$value": "#090D16",
+          "$type": "color"
+        }
+      },
+      "typography": {
+        "display": "Space Grotesk",
+        "sans": "Inter",
+        "mono": "JetBrains Mono"
+      }
+    },
+    "03-warm-ops-studio": {
+      "mode": "light",
+      "bestFor": [
+        "Internal ops consoles",
+        "CRM",
+        "Dispatch & booking tools"
+      ],
+      "wcag": {
+        "inkOnCanvas": 15.3,
+        "inkOnSurface": 17.21,
+        "mutedOnSurface": 7.51,
+        "button": 5.18
+      },
+      "color": {
+        "canvas": {
+          "$value": "#F5EFE6",
+          "$type": "color"
+        },
+        "surface": {
+          "$value": "#FFFDF9",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#E7DDD0",
+          "$type": "color"
+        },
+        "ink": {
+          "$value": "#1C1917",
+          "$type": "color"
+        },
+        "muted": {
+          "$value": "#57534E",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "#C2410C",
+          "$type": "color"
+        },
+        "accentInk": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        }
+      },
+      "typography": {
+        "display": "Plus Jakarta Sans",
+        "sans": "Plus Jakarta Sans",
+        "mono": "IBM Plex Mono"
+      }
+    },
+    "04-clinical-precision": {
+      "mode": "light",
+      "bestFor": [
+        "HealthTech",
+        "Logistics",
+        "Compliance analytics"
+      ],
+      "wcag": {
+        "inkOnCanvas": 15.53,
+        "inkOnSurface": 16.69,
+        "mutedOnSurface": 7.58,
+        "button": 5.47
+      },
+      "color": {
+        "canvas": {
+          "$value": "#F4F7FA",
+          "$type": "color"
+        },
+        "surface": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#DCE4EE",
+          "$type": "color"
+        },
+        "ink": {
+          "$value": "#0B1F33",
+          "$type": "color"
+        },
+        "muted": {
+          "$value": "#475569",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "#0F766E",
+          "$type": "color"
+        },
+        "accentInk": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        }
+      },
+      "typography": {
+        "display": "DM Sans",
+        "sans": "DM Sans",
+        "mono": "Fira Code"
+      }
+    },
+    "05-carbon-signal": {
+      "mode": "dark",
+      "bestFor": [
+        "SaaS landing pages",
+        "Product launches",
+        "Creator tools"
+      ],
+      "wcag": {
+        "inkOnCanvas": 18.07,
+        "inkOnSurface": 16.27,
+        "mutedOnSurface": 6.63,
+        "button": 8.78
+      },
+      "color": {
+        "canvas": {
+          "$value": "#111113",
+          "$type": "color"
+        },
+        "surface": {
+          "$value": "#1C1C20",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#2E2E34",
+          "$type": "color"
+        },
+        "ink": {
+          "$value": "#FAFAFA",
+          "$type": "color"
+        },
+        "muted": {
+          "$value": "#A1A1AA",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "#F59E0B",
+          "$type": "color"
+        },
+        "accentInk": {
+          "$value": "#111113",
+          "$type": "color"
+        }
+      },
+      "typography": {
+        "display": "Syne",
+        "sans": "Plus Jakarta Sans",
+        "mono": "JetBrains Mono"
+      }
+    },
+    "06-botanical-modern": {
+      "mode": "light",
+      "bestFor": [
+        "Client portals",
+        "Docs",
+        "Calm workspaces"
+      ],
+      "wcag": {
+        "inkOnCanvas": 14.56,
+        "inkOnSurface": 15.86,
+        "mutedOnSurface": 7.42,
+        "button": 7.75
+      },
+      "color": {
+        "canvas": {
+          "$value": "#F3F6F2",
+          "$type": "color"
+        },
+        "surface": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        },
+        "border": {
+          "$value": "#D8E3D6",
+          "$type": "color"
+        },
+        "ink": {
+          "$value": "#14261C",
+          "$type": "color"
+        },
+        "muted": {
+          "$value": "#425B4B",
+          "$type": "color"
+        },
+        "accent": {
+          "$value": "#1B5E3A",
+          "$type": "color"
+        },
+        "accentInk": {
+          "$value": "#FFFFFF",
+          "$type": "color"
+        }
+      },
+      "typography": {
+        "display": "Fraunces",
+        "sans": "Inter",
+        "mono": "IBM Plex Mono"
+      }
+    }
+  }
+}
