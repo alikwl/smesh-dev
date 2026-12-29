@@ -4,7 +4,7 @@ import LegalLayout from '../components/LegalLayout.astro';
 
 <LegalLayout
   title="Privacy Policy"
-  description="How Smesh.dev handles project briefs, cookie choices, local storage, and third-party links, plus how to request data deletion."
+  description="How Smesh.dev handles project briefs, cookie choices, Google Analytics, and third-party links, plus how to request data deletion."
   path="/privacy/"
   heading="Privacy"
   emphasis="Policy."
@@ -50,10 +50,27 @@ import LegalLayout from '../components/LegalLayout.astro';
 
   <h2>5. Cookies and browser storage</h2>
   <p>
-    The site does not set tracking cookies. It stores your cookie-notice choice in your browser's <code>localStorage</code>
-    under the key <code>smesh_cookie_consent</code>, so the notice does not keep reappearing. Optional analytics stay off
-    unless you turn them on, and no analytics script is loaded on the site today. Details are in the
-    <a href="/cookies/">Cookie Policy</a>.
+    smesh.dev stores your cookie-notice choice in your browser, so the notice does not keep reappearing.
+  </p>
+
+  <h3>Google Analytics</h3>
+  <p>
+    With your consent, we use Google Analytics 4, a web analytics service provided by Google, to understand how visitors use
+    smesh.dev and improve the site. Analytics is off by default, and the Google Analytics script loads only after you accept.
+    We use Google Consent Mode v2. Advertising storage, advertising user data, and ad personalization remain disabled.
+  </p>
+  <p>
+    Google Analytics collects information such as the pages you visit, the referring website, approximate location derived from
+    your IP address, browser and device information, and interactions like scrolling and video plays. We also record when a
+    project brief is sent successfully and when visitors click WhatsApp or Calendly links. Our custom events do not include
+    the name, email address, phone number, or message you enter in a project brief.
+  </p>
+  <p>
+    Google may process this information on servers outside Pakistan. Read
+    <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">how Google uses information from sites that use its services</a>.
+    You can withdraw consent at any time using Cookie Settings in the footer, or use the
+    <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Google Analytics opt-out browser add-on</a>.
+    Details are in the <a href="/cookies/">Cookie Policy</a>.
   </p>
 
   <h2>6. Fonts and hosting</h2>
@@ -72,7 +89,7 @@ import LegalLayout from '../components/LegalLayout.astro';
   <h2>8. Retention</h2>
   <p>
     Briefs stay in Cloudflare KV and in the studio inbox for as long as needed to respond to the enquiry and manage any project that follows,
-    unless you ask for earlier deletion. Your cookie choice stays in your browser until you clear site data.
+    unless you ask for earlier deletion. Your cookie choice stays in your browser until you clear site data. Google Analytics event-level data is retained for two months, and user-level data for fourteen months.
   </p>
 
   <h2>9. Your choices and deletion requests</h2>

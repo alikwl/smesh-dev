@@ -1,19 +1,8 @@
-// Consent-gated, zero-dependency analytics events for Smesh.dev.
-// Events are emitted only when localStorage smesh_cookie_consent has analytics === true.
-// Nothing is sent over the network: events go to window.dataLayer (for a future GA4/GTM setup)
-// and are announced as a `smesh:analytics` CustomEvent on window.
-
-const CONSENT_KEY = 'smesh_cookie_consent';
+// Consent-gated analytics events for Smesh.dev.
+// Consent Mode v2 and the Google Analytics tag are initialized in BaseLayout.
 
 function analyticsAllowed() {
-  try {
-    const raw = localStorage.getItem(CONSENT_KEY);
-    if (!raw) return false;
-    const saved = JSON.parse(raw);
-    return Boolean(saved && saved.analytics === true);
-  } catch {
-    return false;
-  }
+  return typeof window.smeshAnalyticsAllowed === 'function' && window.smeshAnalyticsAllowed();
 }
 
 function placementOf(link) {
@@ -44,6 +33,14 @@ export function trackEvent(name, params = {}) {
   };
   window.dataLayer = window.dataLayer || [];
   window.dataLayer.push(payload);
+  const gaName = name === 'lead_form_submit' ? (params.result === 'sent' ? 'generate_lead' : null) : name;
+  if (gaName && typeof window.gtag === 'function') {
+    const gaParams = { page_path: window.location.pathname };
+    Object.keys(params).forEach((key) => {
+      if (params[key] !== undefined) gaParams[key] = params[key];
+    });
+    window.gtag('event', gaName, gaParams);
+  }
   window.dispatchEvent(new CustomEvent('smesh:analytics', { detail: payload }));
   return true;
 }
@@ -55,11 +52,21 @@ function initAnalytics() {
       const target = event.target instanceof Element ? event.target : null;
       const link = target && target.closest('a[href]');
       if (!link) return;
-      const href = link.getAttribute('href') || '';
-      if (/^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) {
-        trackEvent('whatsapp_click', { placement: placementOf(link), link_url: href.split('?')[0] });
-      } else if (/^https:\/\/calendly\.com\//.test(href)) {
-        trackEvent('booking_click', { placement: placementOf(link), link_url: href });
+      let url;
+      try { url = new URL(link.getAttribute('href') || '', window.location.href); } catch { return; }
+      const host = url.hostname.toLowerCase();
+      const clickParams = {
+        placement: placementOf(link),
+        link_url: url.origin + url.pathname,
+        transport_type: 'beacon',
+      };
+      if (host === 'wa.me' || host === 'api.whatsapp.com' || host === 'web.whatsapp.com') {
+        trackEvent('whatsapp_click', clickParams);
+      } else if (url.protocol === 'whatsapp:') {
+        delete clickParams.link_url;
+        trackEvent('whatsapp_click', clickParams);
+      } else if (host === 'calendly.com' || host === 'www.calendly.com') {
+        trackEvent('booking_click', clickParams);
       }
     },
     true

@@ -9,7 +9,7 @@
     <h2 id="cookie-title">Cookies on Smesh.dev</h2>
     <p id="cookie-copy">
       Essential cookies and local storage keep the site working, including remembering this choice.
-      Optional analytics cookies, if enabled later, would help us understand visits. They stay off unless you turn them on.
+      Optional Google Analytics cookies help us understand visits. They stay off unless you accept.
       Read the <a href="/cookies/">Cookie Policy</a>.
     </p>
 
@@ -24,7 +24,7 @@
       <label class="cookie-pref">
         <div>
           <strong>Optional analytics</strong>
-          <p>Off by default. No analytics script loads unless this is on.</p>
+          <p>Google Analytics is off by default. It loads only if you turn this on.</p>
         </div>
         <input type="checkbox" data-cookie-analytics />
       </label>
@@ -35,7 +35,7 @@
 
     <div class="cookie-actions">
       <button type="button" class="btn cookie-decline" data-cookie-decline>Decline</button>
-      <button type="button" class="btn cookie-accept" data-cookie-accept>I understand</button>
+      <button type="button" class="btn cookie-accept" data-cookie-accept>Accept</button>
     </div>
   </div>
 </div>
@@ -142,7 +142,7 @@
         writeChoice({ essential: true, analytics: false, decision: 'declined' });
       } else if (closestAttr(t, 'data-cookie-accept')) {
         hideBanner();
-        writeChoice({ essential: true, analytics: false, decision: 'understood' });
+        writeChoice({ essential: true, analytics: true, decision: 'accepted' });
       } else if (closestAttr(t, 'data-cookie-save')) {
         var analytics = document.querySelector('[data-cookie-analytics]');
         var on = Boolean(analytics && analytics.checked);
@@ -160,7 +160,9 @@
 
     function syncInitial() {
       // A choice saved earlier (including the cookie / sessionStorage fallbacks) keeps the notice closed.
-      if (readChoice()) hideBanner();
+      var saved = readChoice();
+      // Visitors who acknowledged the old notice never chose whether to allow Google Analytics.
+      if (saved && saved.decision !== 'understood') hideBanner();
     }
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', syncInitial);

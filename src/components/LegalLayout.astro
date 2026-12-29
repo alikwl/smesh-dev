@@ -53,7 +53,7 @@ const current = path.endsWith('/') ? path : path + '/';
       <aside class="legal-draft" role="note" aria-label="Draft notice">
         <p class="legal-draft-flag">Draft for review</p>
         <p>Draft prepared for review — have a qualified legal professional review before relying on this as formal legal advice.</p>
-        <p class="legal-updated">Last updated: December 26, 2026</p>
+        <p class="legal-updated">Last updated: {path === '/privacy/' || path === '/cookies/' ? 'December 29, 2026' : 'December 26, 2026'}</p>
       </aside>
 
       <slot />

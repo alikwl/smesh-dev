@@ -4,18 +4,18 @@ import LegalLayout from '../components/LegalLayout.astro';
 
 <LegalLayout
   title="Cookie Policy"
-  description="How smesh.dev uses browser storage for your cookie choice, and why optional analytics stay off by default."
+  description="How smesh.dev stores your cookie choice and uses Google Analytics only with your consent."
   path="/cookies/"
   heading="Cookie"
   emphasis="Policy."
-  lede="smesh.dev keeps one small preference in your browser. Here is exactly what it stores and how to change it."
+  lede="smesh.dev remembers your cookie choice and uses Google Analytics only if you accept. Here is what it stores and how to change it."
 >
   <h2>1. What the site stores</h2>
   <p>
-    smesh.dev does not set its own cookies and does not use advertising or tracking cookies.
-    The cookie notice saves your choice in your browser's <code>localStorage</code> under the key
-    <code>smesh_cookie_consent</code>. The saved value records whether essential storage is on, whether optional analytics
-    is on, which button you chose, and when you chose it.
+    smesh.dev saves your cookie choice in your browser's <code>localStorage</code>, with <code>sessionStorage</code> and a
+    first-party cookie as backups. The saved value records whether essential storage is on, whether optional analytics
+    is on, which button you chose, and when you chose it. With your consent, Google Analytics also sets cookies to
+    distinguish visitors and sessions. smesh.dev does not use advertising cookies.
   </p>
 
   <div class="legal-table-wrap">
@@ -26,9 +26,21 @@ import LegalLayout from '../components/LegalLayout.astro';
       <tbody>
         <tr>
           <td><code>smesh_cookie_consent</code></td>
-          <td>Browser <code>localStorage</code></td>
+          <td>Browser <code>localStorage</code>, <code>sessionStorage</code>, and first-party cookie</td>
           <td>Remembers your cookie-notice choice so it does not keep asking</td>
           <td>Essential</td>
+        </tr>
+        <tr>
+          <td><code>_ga</code></td>
+          <td>First-party cookie</td>
+          <td>Google Analytics uses it to distinguish visitors. Expires after up to 2 years.</td>
+          <td>Optional analytics</td>
+        </tr>
+        <tr>
+          <td><code>_ga_YKEQS0R9DB</code></td>
+          <td>First-party cookie</td>
+          <td>Google Analytics uses it to maintain session information. Expires after up to 2 years.</td>
+          <td>Optional analytics</td>
         </tr>
       </tbody>
     </table>
@@ -36,20 +48,22 @@ import LegalLayout from '../components/LegalLayout.astro';
 
   <h2>2. Essential storage</h2>
   <p>
-    Remembering your choice is essential for the notice to work as you asked. It stays in your browser until you clear site data
-    for smesh.dev. It is not sent to the studio.
+    Remembering your choice is essential for the notice to work as you asked. Browser storage keeps it until you clear site data
+    or, for session storage, until the session ends. The backup cookie lasts up to one year. This preference is not sent to the studio.
   </p>
 
   <h2>3. Optional analytics</h2>
   <p>
-    Optional analytics are <strong>off by default</strong>. The notice lets you turn the analytics preference on, and that preference
-    is saved with your choice. No analytics script is installed on the site today, so turning it on does not currently load any tracker.
-    If analytics are added later, they will only load after you have turned this preference on.
+    Google Analytics 4 is <strong>off by default</strong>. The site uses Google Consent Mode v2, and the Google Analytics script
+    loads only after you accept analytics. It then measures page views and interactions, such as scrolling, successful project
+    brief submissions, and clicks on WhatsApp and Calendly links. Advertising storage, advertising user data, and ad personalization
+    remain disabled. If you withdraw consent, the site stops sending analytics and removes the Google Analytics cookies.
+    See the <a href="/privacy/">Privacy Policy</a> for more about how Google processes this information.
   </p>
 
   <h2>4. Your choices in the notice</h2>
   <ul>
-    <li><strong>I understand</strong> saves your choice with optional analytics off.</li>
+    <li><strong>Accept</strong> turns on Google Analytics and saves your choice for later visits.</li>
     <li><strong>Decline</strong> saves your choice with optional analytics off.</li>
     <li><strong>Cookie settings →</strong> opens the switches, and <strong>Save settings</strong> saves what you picked.</li>
     <li>Closing the notice with × without choosing does not count as consent, and the notice may appear again on a later visit.</li>
@@ -73,17 +87,24 @@ import LegalLayout from '../components/LegalLayout.astro';
     function describe() {
       if (!(status instanceof HTMLElement)) return;
       let saved: { analytics?: boolean } | null = null;
-      try {
-        const raw = localStorage.getItem('smesh_cookie_consent');
-        saved = raw ? JSON.parse(raw) : null;
-      } catch {
-        saved = null;
+      for (const storage of ['localStorage', 'sessionStorage'] as const) {
+        try {
+          const raw = window[storage].getItem('smesh_cookie_consent');
+          if (raw) saved = JSON.parse(raw);
+        } catch {}
+        if (saved) break;
+      }
+      if (!saved) {
+        try {
+          const match = document.cookie.match(/(?:^|;\s*)smesh_cookie_consent=([^;]*)/);
+          if (match) saved = JSON.parse(decodeURIComponent(match[1]));
+        } catch {}
       }
       if (!saved) {
         status.textContent = 'Current choice: none saved yet. Optional analytics are off.';
       } else {
         status.textContent = saved.analytics
-          ? 'Current choice: optional analytics preference on. No analytics script is installed today.'
+          ? 'Current choice: optional Google Analytics is on.'
           : 'Current choice: saved with optional analytics off.';
       }
     }

@@ -140,6 +140,117 @@ const ogAlt = `${pageTitle} — branded Smesh.dev share card`;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      /* Google Analytics 4, Consent Mode v2. The async Google tag loads only after analytics consent. */
+      (function () {
+        if (window.__smeshGA) return;
+        window.__smeshGA = true;
+        var ID = 'G-YKEQS0R9DB';
+        var KEY = 'smesh_cookie_consent';
+        var loaded = false;
+        var allowed = false;
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { window.dataLayer.push(arguments); }
+        window.gtag = window.gtag || gtag;
+        gtag('consent', 'default', {
+          analytics_storage: 'denied',
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied'
+        });
+
+        function parse(raw) {
+          if (!raw) return null;
+          try { return JSON.parse(raw); } catch (e) { return { decision: 'saved' }; }
+        }
+        function savedConsent() {
+          var v = null;
+          try { v = parse(localStorage.getItem(KEY)); } catch (e) {}
+          if (!v) { try { v = parse(sessionStorage.getItem(KEY)); } catch (e) {} }
+          if (!v) {
+            try {
+              var m = document.cookie.match(/(?:^|;\s*)smesh_cookie_consent=([^;]*)/);
+              if (m) v = parse(decodeURIComponent(m[1]));
+            } catch (e) {}
+          }
+          return Boolean(v && v.analytics === true);
+        }
+        function clearAnalyticsCookies() {
+          try {
+            document.cookie.split(';').forEach(function (part) {
+              var name = part.split('=')[0].trim();
+              if (!/^(_ga($|_)|_gid$|_gat($|_))/.test(name)) return;
+              var host = window.location.hostname;
+              var domains = ['', host, '.' + host];
+              var pieces = host.split('.');
+              if (pieces.length > 2) domains.push('.' + pieces.slice(-2).join('.'));
+              domains.forEach(function (domain) {
+                document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + (domain ? '; domain=' + domain : '');
+              });
+            });
+          } catch (e) {}
+        }
+        function apply(on, initial) {
+          if (on) {
+            window['ga-disable-' + ID] = false;
+            if (!allowed || initial) gtag('consent', 'update', { analytics_storage: 'granted' });
+            allowed = true;
+            if (!loaded) {
+              loaded = true;
+              gtag('js', new Date());
+              gtag('config', ID, {
+                allow_google_signals: false,
+                allow_ad_personalization_signals: false
+              });
+              var script = document.createElement('script');
+              script.async = true;
+              script.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+              document.head.appendChild(script);
+            }
+          } else {
+            if (allowed || !initial) gtag('consent', 'update', { analytics_storage: 'denied' });
+            allowed = false;
+            window['ga-disable-' + ID] = true;
+            clearAnalyticsCookies();
+          }
+        }
+        apply(savedConsent(), true);
+        window.addEventListener('smesh:cookie-consent', function (event) {
+          apply(Boolean(event.detail && event.detail.analytics === true), false);
+        });
+        window.addEventListener('storage', function (event) {
+          if (event.key === KEY || event.key === null) apply(savedConsent(), false);
+        });
+        window.smeshAnalyticsAllowed = function () { return allowed; };
+
+        /* Enhanced measurement records outbound links. Hide prefilled messages while
+           click listeners run, and restore the original link before navigation. */
+        var masked = null;
+        function restoreLink() {
+          if (!masked) return;
+          masked.link.setAttribute('href', masked.href);
+          masked = null;
+        }
+        ['click', 'auxclick'].forEach(function (type) {
+          window.addEventListener(type, function (event) {
+            if (!loaded) return;
+            restoreLink();
+            var t = event.target;
+            if (t && t.nodeType !== 1) t = t.parentElement;
+            var link = t && t.closest ? t.closest('a[href]') : null;
+            if (!link) return;
+            var href = link.getAttribute('href') || '';
+            if (/^(https?:\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\/|whatsapp:|mailto:)/i.test(href) && /[?#]/.test(href)) {
+              masked = { link: link, href: href };
+              link.setAttribute('href', href.split(/[?#]/)[0]);
+              setTimeout(restoreLink, 0);
+            }
+          }, true);
+          // Restore on the final bubbling phase, after Google's listeners have read the link.
+          window.addEventListener(type, restoreLink, false);
+        });
+      })();
+    </script>
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, follow" />}
@@ -182,7 +293,7 @@ const ogAlt = `${pageTitle} — branded Smesh.dev share card`;
     <slot name="head" />
   </head>
   <body>
-    <script is:inline>(function(){var k="smesh_cookie_consent",v=null;try{v=localStorage.getItem(k)}catch(e){}if(!v){try{v=sessionStorage.getItem(k)}catch(e){}}if(!v){try{var m=document.cookie.match(/(?:^|;\s*)smesh_cookie_consent=([^;]*)/);if(m)v=m[1]}catch(e){}}if(!v)document.body.classList.add("cookie-pending")})()</script>
+    <script is:inline>(function(){var k="smesh_cookie_consent",v=null;try{v=localStorage.getItem(k)}catch(e){}if(!v){try{v=sessionStorage.getItem(k)}catch(e){}}if(!v){try{var m=document.cookie.match(/(?:^|;\s*)smesh_cookie_consent=([^;]*)/);if(m)v=m[1]}catch(e){}}var legacy=false;try{var rc=v;try{rc=decodeURIComponent(v)}catch(e){}legacy=!!v&&JSON.parse(rc).decision==="understood"}catch(e){}if(!v||legacy)document.body.classList.add("cookie-pending")})()</script>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <div class="grain" aria-hidden="true"></div>
     <Navigation />
