@@ -29,7 +29,7 @@ export const contact = {
   whatsappUrl: 'https://wa.me/923422222752',
   email: 'hello@smesh.dev',
   bookingUrl: 'https://calendly.com/oxixxa/30min',
-  responseTime: 'Replies within 4 business hours (PKT / UTC+5)',
+  responseTime: 'Quick replies, directly from Haider',
 } as const;
 
 export const packages = [
@@ -137,6 +137,6 @@ export const faqs = [
   {
     question: 'How do we start?',
     answer:
-      'Book a free 30-minute scoping call, or send a project brief from the contact page. Include the product, users, timeline, and constraints. Haider replies within 4 business hours (PKT / UTC+5) with a scoped next step.',
+      'Book a free 30-minute scoping call, or send a project brief from the contact page. Include the product, users, timeline, and constraints. Haider replies quickly with a scoped next step.',
   },
 ] as const;
