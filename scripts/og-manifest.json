@@ -108,7 +108,7 @@
     "alt": "No-code one-page shop site with Claude. — Smesh.dev"
   },
   "blog": {
-    "kicker": "Blog · 8 published guides",
+    "kicker": "Blog · 10 published guides",
     "title": "Practical notes on shipping real products.",
     "theme": "cream",
     "alt": "Practical notes on shipping real products. — Smesh.dev"
@@ -214,5 +214,11 @@
     "title": "AI pilots stall. Ship them with 4 primitives.",
     "theme": "navy",
     "alt": "AI pilots stall. Ship them with 4 primitives. — Smesh.dev"
+  },
+  "blog-saas-sprawl-vs-custom-internal-tool": {
+    "kicker": "Blog · Internal Tools",
+    "title": "SaaS sprawl? Replace the glue.",
+    "theme": "navy",
+    "alt": "SaaS sprawl? Replace the glue. — Smesh.dev"
   }
 }

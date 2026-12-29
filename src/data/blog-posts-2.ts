@@ -596,6 +596,10 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
               'Document ownership clearly: who manages user access, where backups live, and how to redeploy from your owned repository.',
             ],
           },
+          {
+            type: 'p',
+            text: "Not sure yet whether to keep your subscriptions or build? Read [SaaS sprawl vs. one custom internal tool](/blog/saas-sprawl-vs-custom-internal-tool/) and use its free audit checklist and subscription inventory.",
+          },
         ],
       },
     ],
@@ -857,6 +861,10 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
           {
             type: 'p',
             text: 'Shipping an AI feature rather than a standard web app? The same launch discipline applies, plus evals and cost controls. Read [why AI pilots stall before production](/blog/ai-pilots-stall-before-production/) and grab its free production-readiness checklist.',
+          },
+          {
+            type: 'p',
+            text: "Planning an internal tool to replace several subscriptions? Start with [SaaS sprawl vs. one custom internal tool](/blog/saas-sprawl-vs-custom-internal-tool/) to decide what to keep, cut, and build.",
           },
         ],
       },
@@ -1158,5 +1166,292 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
       note: 'See how a structured intake workflow captures, qualifies, and routes enquiries.',
     },
     relatedSlugs: ['demo-to-production-gap', 'ai-customer-enquiry-replies-human-handoff', 'what-14-day-mvp-should-include'],
+  },
+  {
+    "number": "10",
+    "slug": "saas-sprawl-vs-custom-internal-tool",
+    "title": "SaaS Sprawl vs. One Custom Internal Tool: What to Keep, Cut, and Build",
+    "seoTitle": "SaaS Sprawl vs. Custom Internal Tools | Smesh.dev",
+    "description": "An audit framework for SaaS sprawl: find unused licenses and overlapping subscriptions, decide what to keep, cut, or build, and replace one workflow with a custom internal tool.",
+    "category": "Internal Tools",
+    "audience": "Founders, operations leads, and finance teams whose everyday workflows are split across subscriptions and spreadsheets.",
+    "publishedAt": "2026-12-29",
+    "updatedAt": "2026-12-29",
+    "readingMinutes": 8,
+    "tags": [
+      "saas-sprawl",
+      "software-spend",
+      "build-vs-buy",
+      "internal-tools",
+      "custom-software"
+    ],
+    "ogSlug": "blog-saas-sprawl-vs-custom-internal-tool",
+    "ogTheme": "navy",
+    "ogPose": "working",
+    "ogHeadline": "SaaS sprawl? *Replace the glue.*",
+    "featuredAlt": "SaaS sprawl? Replace the glue — Smesh.dev guide to auditing software spend and deciding when to build one custom internal tool",
+    "shortAnswer": "Before you buy another subscription, audit the tools you already pay for and find the workflow where your team keeps copying data between them. Zylo's 2026 SaaS Management Index reports median SaaS spend of $9,455 per employee, with an average of 36% of SaaS licenses unused when measured against industry-recommended utilization levels. Reclaim unused licenses first, keep specialist tools such as payroll, email, and accounting, and consider one custom internal tool only when a core workflow depends on overlapping subscriptions and manual spreadsheet handoffs.",
+    "keyTakeaways": [
+      "Zylo 2026: median SaaS spend per employee is $9,455.",
+      "Organizations leave an average of 36% of their SaaS licenses unused, measured against industry-recommended utilization levels.",
+      "78% of surveyed IT leaders reported unexpected charges tied to consumption-based or AI pricing models in the last 12 months.",
+      "61% of the surveyed IT leaders were forced to cut projects due to unplanned SaaS cost increases.",
+      "Audit and cut waste before building. A custom tool should replace one clearly defined workflow, not your entire software stack."
+    ],
+    "sections": [
+      {
+        "id": "what-the-2026-numbers-say",
+        "heading": "What the 2026 SaaS spending data shows",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Software subscriptions are easy to start and hard to review. One team buys a form builder, another adds an approval app, and a third pays for reporting. Each invoice looks reasonable on its own. The full cost only appears when you put every charge on the same list, along with the hours people spend moving data between those tools."
+          },
+          {
+            "type": "p",
+            "text": "[Zylo's 2026 SaaS Management Index](https://zylo.com/news/2026-saas-management-index), published on January 29, 2026, is based on more than 40 million SaaS licenses and $75 billion in spend under management. Its cost figures describe where that spending becomes difficult to control:"
+          },
+          {
+            "type": "table",
+            "caption": "Cost and utilization findings from Zylo's 2026 SaaS Management Index",
+            "headers": [
+              "Finding",
+              "Reported figure",
+              "What to check in your own stack"
+            ],
+            "rows": [
+              [
+                "SaaS spend per employee",
+                "$9,455 median",
+                "Total your annual SaaS spend and divide it by your employee count. Treat the median as a benchmark, not a target."
+              ],
+              [
+                "Unused licenses",
+                "36% on average, measured against industry-recommended utilization levels",
+                "Compare paid seats with active users before each renewal."
+              ],
+              [
+                "Unexpected charges",
+                "78% of surveyed IT leaders reported unexpected charges tied to consumption-based or AI pricing in the last 12 months",
+                "List every tool with usage-based or AI pricing and check whether it supports alerts or spending limits."
+              ],
+              [
+                "Projects cut",
+                "61% of surveyed IT leaders were forced to cut projects due to unplanned SaaS cost increases",
+                "Ask whether software costs are displacing work your team already planned."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "The last two figures come from Zylo's survey of 218 IT leaders. Zylo's data is useful context, but it does not say that any one company should replace its subscriptions with custom software. That decision depends on your invoices, your workflows, and who will maintain the software afterward."
+          }
+        ]
+      },
+      {
+        "id": "audit-your-saas-stack",
+        "heading": "Step 1: Build one inventory of everything you pay for",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Start with money, not with a list of features. Combine company card statements, invoices, reimbursement records, and department budgets so that tools expensed by individual employees are included. Add a row for every subscription to the free inventory CSV below."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Owner and workflow. Name the person accountable for the tool and the job it does. An owner is more useful than a department name when a renewal date arrives.",
+              "Actual cost. Convert monthly and annual charges into annual cost. Record usage-based charges separately where the invoice allows it.",
+              "Paid seats and active users. Use the vendor's own activity report and note the period you checked.",
+              "Renewal and cancellation terms. Record the renewal date, the notice period, and anything you would lose if you canceled early.",
+              "Data and duplication. Note which records the tool stores, how to export them, and which other tools do the same job.",
+              "Manual glue. Write down every place someone exports, copies, or retypes data to get it into the next tool."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Then take the easy actions before considering any build: reclaim unused seats, downgrade plans, cancel tools nobody uses, and set alerts on usage-based charges. You may solve part of the problem without building anything."
+          }
+        ]
+      },
+      {
+        "id": "subscription-pile-vs-one-tool",
+        "heading": "Where the subscription pile breaks down",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Consider an illustrative order or customer onboarding workflow. A request arrives through a form tool. Someone copies it into a spreadsheet, asks for approval in another app, tracks the work in a task board, and updates a reporting tool at the end of the week. The problem is not any single subscription. It is the copying, the conflicting versions, and the lack of one record that everyone trusts."
+          },
+          {
+            "type": "diagram",
+            "key": "saas-sprawl-vs-custom-tool",
+            "label": "Architecture Diagram · SaaS Sprawl vs. One Internal Tool",
+            "caption": "Illustrative comparison: eight subscriptions connected by spreadsheets and manual copying, versus one custom internal tool with a single database. Payroll, email, and accounting stay as separate specialist systems.",
+            "alt": "Left: eight illustrative subscriptions for forms, approvals, tasks, scheduling, reporting, documents, notifications, and customer tracking connect through spreadsheets and manual copying. Right: intake, approvals, status, and reports share one custom internal tool and one database, while payroll, email, and accounting remain separate."
+          },
+          {
+            "type": "p",
+            "text": "A focused internal tool gives that workflow one place to start and one place to finish. The request is entered once. Approvals update the same record. The status view and the report read from the same database. Before choosing that first workflow, see [what an internal operations console should replace first](/blog/internal-ops-console-what-to-replace-first/)."
+          }
+        ]
+      },
+      {
+        "id": "keep-cut-build",
+        "heading": "Step 2: Decide what to keep, cut, consolidate, or build",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Not every tool should be custom. Payroll, email, and accounting are usually better bought from vendors that specialize in them and keep up with the changes they require. The stronger candidates for custom software are the workflows that are specific to how your business operates."
+          },
+          {
+            "type": "table",
+            "caption": "Four decisions for each subscription in your audit",
+            "headers": [
+              "Decision",
+              "When it fits",
+              "Next action"
+            ],
+            "rows": [
+              [
+                "Keep",
+                "The tool is actively used, fits the workflow, and its cost is justified.",
+                "Keep it, right-size the seats, and assign a renewal owner."
+              ],
+              [
+                "Cut or downgrade",
+                "The tool is unused, or paid seats and features exceed what the team needs.",
+                "Reclaim seats or schedule cancellation before the notice deadline."
+              ],
+              [
+                "Consolidate",
+                "Two or more tools do the same job, and one of them covers the need well enough.",
+                "Move users to the better tool after testing the data export."
+              ],
+              [
+                "Replace with custom",
+                "Several tools support fragments of one core workflow, and people bridge the gaps manually.",
+                "Scope one internal tool for that workflow and compare its full cost."
+              ]
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Use the scorecard in the free checklist to make this a written decision. Give the workflow a point for each sign that custom software fits: it is core to how you make money, the same data is retyped repeatedly, several paid tools overlap, per-seat pricing discourages giving the right people access, or your team bends its process around the vendor. Also check the opposite case: if one existing product already fits, or nobody can own and maintain a custom tool, buying or consolidating is usually the better choice."
+          }
+        ]
+      },
+      {
+        "id": "compare-full-costs",
+        "heading": "Step 3: Compare the full cost over the same period",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "A custom tool avoids the per-seat fees of the subscriptions it replaces, but it is not free to run. Compare both options over the same period, for example three years, using your own numbers."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Current stack cost: annual subscription and usage charges for the tools the new build would replace, plus the staff time spent on manual copying and reconciliation.",
+              "Custom tool cost: the initial build, data migration, hosting, backups, security updates, ongoing maintenance, and any retained tools the workflow still needs.",
+              "Transition cost: the weeks when old and new systems run together, plus time spent training the team."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Only count subscriptions you can actually cancel or reduce. If a tool also supports another department, keep its remaining cost in the calculation. If renewals are annual, savings may begin only when those contracts end."
+          },
+          {
+            "type": "code",
+            "label": "Plain text · Cost comparison worksheet",
+            "lang": "text",
+            "code": "Comparison period (years):\nCurrent cost = (subscriptions you can cancel or reduce\n                + manual copying and reconciliation) x years\n\nCustom cost  = initial build + data migration + training\n               + (hosting + maintenance + retained tools) x years\n               + transition overhead\n\nDecision: keep / consolidate / build / defer\nOwner:\nReview date:"
+          },
+          {
+            "type": "p",
+            "text": "To measure the manual work itself, use our [handoff cost audit and rollout sheet](/downloads/spreadsheet-replacement-audit.md). It ranks the handoffs that consume the most time each week."
+          }
+        ]
+      },
+      {
+        "id": "build-and-retire",
+        "heading": "Step 4: Build one workflow, then retire the old tools",
+        "blocks": [
+          {
+            "type": "ol",
+            "items": [
+              "Define the boundary. Choose one workflow with one owner. Write down the records it creates, who can view or change them, and what the first release will not do. Our guide to [what a 14-day MVP should include](/blog/what-14-day-mvp-should-include/) applies the same scoping discipline.",
+              "Agree on ownership. Confirm before development that your business controls the repository, hosting accounts, and database, and that you can export your data.",
+              "Test the migration. Export data from each old tool, remove duplicates, and check a sample of records against the new database before switching.",
+              "Run both in parallel briefly. Let the team complete real work in the new tool, compare results, and keep a documented way back if something fails.",
+              "Cancel on schedule. Make the old system read-only, archive a final export, and cancel each retired subscription before its renewal notice deadline.",
+              "Review after launch. Compare actual invoices and manual work with the baseline from your audit."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "An internal tool still needs real authentication, permissions, error handling, and backups. Run through [The Demo-to-Production Gap](/blog/demo-to-production-gap/) before switching over. If you plan to add AI features to the tool later, read [why AI pilots stall before production](/blog/ai-pilots-stall-before-production/) and fix the underlying data and workflow first."
+          },
+          {
+            "type": "callout",
+            "label": "Free resource kit",
+            "text": "Download the SaaS stack audit and build-vs-buy scorecard, plus the subscription inventory CSV, in the free kit below. Start with your latest invoices and fill in one row per subscription."
+          },
+          {
+            "type": "p",
+            "text": "If your team pays for several tools just to move data between them, see how we design and hand over [Ops Consoles & Custom Tools](/services/ops-consoles-custom-tools/), read about our [process](/process/), or [send us a short brief](/contact/) describing the workflow."
+          }
+        ]
+      },
+      {
+        "id": "sources",
+        "heading": "Sources",
+        "blocks": [
+          {
+            "type": "ul",
+            "items": [
+              "[Zylo: 2026 SaaS Management Index announcement (January 29, 2026)](https://zylo.com/news/2026-saas-management-index)"
+            ]
+          }
+        ]
+      }
+    ],
+    "resources": [
+      {
+        "filename": "saas-stack-audit-build-vs-buy-scorecard.md",
+        "title": "SaaS Stack Audit & Build-vs-Buy Scorecard",
+        "format": "MD",
+        "description": "Checklist for reviewing subscriptions and licenses, a build-vs-buy scorecard, a cost comparison worksheet, and a safe cancellation and rollout plan.",
+        "includes": [
+          "Subscription audit checklist",
+          "Build-vs-buy scorecard",
+          "Cost and cutover worksheets"
+        ]
+      },
+      {
+        "filename": "saas-subscription-inventory.csv",
+        "title": "SaaS Subscription Inventory (CSV)",
+        "format": "CSV",
+        "description": "Blank spreadsheet for tracking every subscription: owner, annual cost, paid and active seats, renewal dates, manual handoffs, and a keep, cut, consolidate, or replace decision.",
+        "includes": [
+          "One row per subscription",
+          "Cost and license columns",
+          "Renewal and decision columns"
+        ]
+      }
+    ],
+    "service": {
+      "href": "/services/ops-consoles-custom-tools/",
+      "label": "Internal Ops Consoles & Custom Tools",
+      "pitch": "Paying for several tools to move data between them? We scope one workflow and build an internal tool your business owns."
+    },
+    "demo": {
+      "href": "/demos/#before-after",
+      "label": "Before / after design slider",
+      "note": "See how clutter drops away when a screen is designed around one operator task."
+    },
+    "relatedSlugs": [
+      "internal-ops-console-what-to-replace-first",
+      "demo-to-production-gap",
+      "what-14-day-mvp-should-include"
+    ]
   },
 ];
