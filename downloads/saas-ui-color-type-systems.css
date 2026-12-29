@@ -1,0 +1,117 @@
+/* ============================================================================
+   Smesh.dev — 6 WCAG-Verified SaaS UI Color & Typography Systems
+   Free resource kit from: https://smesh.dev/blog/saas-ui-color-type-systems/
+   Every primary ink pair passes WCAG 2.1 AAA (14.6:1–18.1:1).
+   Every muted label and button pair passes WCAG 2.1 AA or AAA (5.2:1–9.1:1).
+   ============================================================================ */
+
+/* Optional: load the free Google Fonts for the system you choose */
+/* System 01: @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap'); */
+/* System 02: @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap'); */
+/* System 03: @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;700&display=swap'); */
+/* System 04: @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fira+Code:wght@500;700&display=swap'); */
+/* System 05: @import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap'); */
+/* System 06: @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap'); */
+
+:root,
+[data-theme="editorial-fintech"] {
+  /* 01 · Editorial Fintech (Light) — Ink/Canvas 16.66:1 AAA · Btn 6.70:1 AA */
+  --ui-canvas: #F8F7F4;
+  --ui-surface: #FFFFFF;
+  --ui-border: #E5E2DC;
+  --ui-ink: #0F172A;
+  --ui-muted: #475569;
+  --ui-accent: #1D4ED8;
+  --ui-accent-ink: #FFFFFF;
+  --ui-accent-soft: #DBEAFE;
+  --ui-status-bg: #D1FAE5;
+  --ui-status-ink: #065F46;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="midnight-ai-console"] {
+  /* 02 · Midnight AI Console (Dark) — Ink/Canvas 17.74:1 AAA · Btn 9.07:1 AAA */
+  --ui-canvas: #090D16;
+  --ui-surface: #111827;
+  --ui-border: #1F2937;
+  --ui-ink: #F1F5F9;
+  --ui-muted: #94A3B8;
+  --ui-accent: #38BDF8;
+  --ui-accent-ink: #090D16;
+  --ui-accent-soft: #1E3A5F;
+  --ui-status-bg: #064E3B;
+  --ui-status-ink: #34D399;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="warm-ops-studio"] {
+  /* 03 · Warm Ops Studio (Light) — Ink/Canvas 15.30:1 AAA · Btn 5.18:1 AA */
+  --ui-canvas: #F5EFE6;
+  --ui-surface: #FFFDF9;
+  --ui-border: #E7DDD0;
+  --ui-ink: #1C1917;
+  --ui-muted: #57534E;
+  --ui-accent: #C2410C;
+  --ui-accent-ink: #FFFFFF;
+  --ui-accent-soft: #FFEDD5;
+  --ui-status-bg: #DCFCE7;
+  --ui-status-ink: #166534;
+  --font-display: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+[data-theme="clinical-precision"] {
+  /* 04 · Clinical Precision (Light) — Ink/Canvas 15.53:1 AAA · Btn 5.47:1 AA */
+  --ui-canvas: #F4F7FA;
+  --ui-surface: #FFFFFF;
+  --ui-border: #DCE4EE;
+  --ui-ink: #0B1F33;
+  --ui-muted: #475569;
+  --ui-accent: #0F766E;
+  --ui-accent-ink: #FFFFFF;
+  --ui-accent-soft: #CCFBF1;
+  --ui-status-bg: #FEE2E2;
+  --ui-status-ink: #991B1B;
+  --font-display: 'DM Sans', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, monospace;
+}
+
+[data-theme="carbon-signal"] {
+  /* 05 · Carbon Signal (Dark) — Ink/Canvas 18.07:1 AAA · Btn 8.78:1 AAA */
+  --ui-canvas: #111113;
+  --ui-surface: #1C1C20;
+  --ui-border: #2E2E34;
+  --ui-ink: #FAFAFA;
+  --ui-muted: #A1A1AA;
+  --ui-accent: #F59E0B;
+  --ui-accent-ink: #111113;
+  --ui-accent-soft: #3B2F13;
+  --ui-status-bg: #2E1065;
+  --ui-status-ink: #C4B5FD;
+  --font-display: 'Syne', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+[data-theme="botanical-modern"] {
+  /* 06 · Botanical Modern (Light) — Ink/Canvas 14.56:1 AAA · Btn 7.75:1 AAA */
+  --ui-canvas: #F3F6F2;
+  --ui-surface: #FFFFFF;
+  --ui-border: #D8E3D6;
+  --ui-ink: #14261C;
+  --ui-muted: #425B4B;
+  --ui-accent: #1B5E3A;
+  --ui-accent-ink: #FFFFFF;
+  --ui-accent-soft: #DCFCE7;
+  --ui-status-bg: #FEF3C7;
+  --ui-status-ink: #92400E;
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}

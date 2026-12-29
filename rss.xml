@@ -5,8 +5,17 @@
     <link>https://smesh.dev/blog/</link>
     <description>Practical engineering guides from Haider Ali at Smesh.dev covering launch readiness, 14-day MVPs, AI enquiry replies, WhatsApp lead bots, internal ops consoles, and vertical video ads — each with inline diagrams and free downloadable templates.</description>
     <language>en-us</language>
-    <lastBuildDate>Tue, 29 Dec 2026 08:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 08:00:00 GMT</lastBuildDate>
     <atom:link href="https://smesh.dev/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>6 WCAG-Verified SaaS UI Color &amp; Font Systems (Free Hex, CSS &amp; Figma Kit)</title>
+      <link>https://smesh.dev/blog/saas-ui-color-type-systems/</link>
+      <guid isPermaLink="true">https://smesh.dev/blog/saas-ui-color-type-systems/</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 GMT</pubDate>
+      <category>Web Apps &amp; SaaS</category>
+      <description>Six SaaS UI color and font systems with verified WCAG 2.1 AA/AAA contrast ratios, free Google Fonts, and copy-paste CSS, Tailwind, and Figma JSON downloads.</description>
+      <author>hello@smesh.dev (Haider Ali)</author>
+    </item>
     <item>
       <title>SaaS Sprawl vs. One Custom Internal Tool: What to Keep, Cut, and Build</title>
       <link>https://smesh.dev/blog/saas-sprawl-vs-custom-internal-tool/</link>
