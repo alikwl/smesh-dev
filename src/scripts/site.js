@@ -224,14 +224,26 @@ function initBrief() {
 }
 
 
+// Rendered only by JS after a submit, so success/fallback text is not part of the static page HTML.
+const LEAD_PANELS_HTML = "<div class=\"success-screen\" data-lead-success hidden tabindex=\"-1\"> <div class=\"success-mascot\"> <figure class=\"mascot-companion mascot-sm mascot-align-start mascot-theme-dark mascot-layout-row\" data-mascot=\"celebrating\" data-motion=\"bob\"> <picture class=\"mascot-figure\"> <source srcset=\"/images/mascot/mascot-celebrating.avif\" type=\"image/avif\"> <img src=\"/images/mascot/mascot-celebrating.webp\" alt=\"Smesh.dev studio mascot cheering with both arms raised\" width=\"640\" height=\"640\" loading=\"lazy\" decoding=\"async\"> </picture> <figcaption class=\"mascot-bubble\"> <span class=\"mascot-bubble-label\">Studio mascot</span> <span class=\"mascot-bubble-text\">Brief received. Small celebration, then Haider reads it properly.</span> </figcaption> </figure> </div> <p class=\"kicker\">Brief received</p> <h2>Your brief is with <em>Haider.</em></h2> <p class=\"muted\">Confirmation ID: <strong data-lead-id></strong></p> <p class=\"muted\">Quick replies, directly from Haider.</p> <div class=\"cta-row\" style=\"margin-top:1.2rem;\"> <a class=\"btn btn-primary\" href=\"https://calendly.com/oxixxa/30min\" target=\"_blank\" rel=\"noopener noreferrer\">Book the free 30-min scoping call</a> <a class=\"btn btn-navy\" href=\"https://wa.me/923422222752\" target=\"_blank\" rel=\"noopener noreferrer\">Ping on WhatsApp</a> </div> </div> <div class=\"fallback-screen\" data-lead-fallback hidden tabindex=\"-1\"> <p class=\"kicker\">Send it directly</p> <h2>The form could not reach the inbox <em>just now.</em></h2> <p class=\"muted\">Your brief is still here. Send it on WhatsApp or by email so it is not lost.</p> <div class=\"cta-row\" style=\"margin-top:1.2rem;\"> <a class=\"btn btn-primary\" data-fallback-wa href=\"https://wa.me/923422222752\" target=\"_blank\" rel=\"noopener noreferrer\">Send on WhatsApp</a> <a class=\"btn btn-navy\" data-fallback-mail href=\"mailto:hello@smesh.dev\">Email hello@smesh.dev</a> </div> </div>";
+
 function initLeadForms() {
   document.querySelectorAll('[data-lead-form]').forEach((form) => {
     const shell = form.closest('[data-lead-shell]');
     const started = form.querySelector('[data-started-at]');
     const status = form.querySelector('[data-lead-status]');
     const submit = form.querySelector('[data-lead-submit]');
-    const success = shell?.querySelector('[data-lead-success]');
-    const fallback = shell?.querySelector('[data-lead-fallback]');
+    // Success and fallback panels are created by JS only when a submit finishes.
+    let success = null;
+    let fallback = null;
+    const mountPanels = () => {
+      if (success || fallback || !shell) return;
+      const tpl = document.createElement('template');
+      tpl.innerHTML = LEAD_PANELS_HTML;
+      shell.appendChild(tpl.content.cloneNode(true));
+      success = shell.querySelector('[data-lead-success]');
+      fallback = shell.querySelector('[data-lead-fallback]');
+    };
     if (started) started.value = String(Date.now());
 
     const setError = (key, message) => {
@@ -267,6 +279,7 @@ function initLeadForms() {
     ].join('\n');
 
     const showFallback = (data) => {
+      mountPanels();
       const text = briefText(data);
       const wa = fallback?.querySelector('[data-fallback-wa]');
       const mail = fallback?.querySelector('[data-fallback-mail]');
@@ -320,6 +333,7 @@ function initLeadForms() {
         const payload = await response.json().catch(() => ({}));
         if (!response.ok || !payload.ok) throw new Error(payload.error || 'Lead endpoint rejected the brief.');
         form.hidden = true;
+        mountPanels();
         if (success) {
           const idNode = success.querySelector('[data-lead-id]');
           if (idNode) idNode.textContent = payload.id || 'received';

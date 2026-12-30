@@ -291,7 +291,7 @@ Landscape (Website embed / YouTube / LinkedIn)
           },
           {
             type: 'p',
-            text: 'For the strict JSON triage schema and fail-closed grounding policy behind Lane 1 and Lane 2, read [What an AI should reply to enquiries — and when a human takes over](/blog/ai-customer-enquiry-replies-human-handoff/). If you are still selling from a lean starter link, begin with [a one-page WhatsApp shop](/blog/one-page-shop-whatsapp-ordering/) — or explore our [AI Automation & WhatsApp Bots service](/services/ai-automation-whatsapp-bots/).',
+            text: 'For the strict JSON triage schema and fail-closed grounding policy behind Lane 1 and Lane 2, read [What an AI should reply to enquiries — and when a human takes over](/blog/ai-customer-enquiry-replies-human-handoff/). If you are still selling from a lean starter link, begin with [a one-page WhatsApp shop](/blog/one-page-shop-whatsapp-ordering/) — or explore our [AI Enquiry Assistant service](/services/ai-enquiry-assistant/).',
           },
           {
             type: 'p',
@@ -328,7 +328,7 @@ Landscape (Website embed / YouTube / LinkedIn)
             label: 'Compact owner handoff summary',
             lang: 'text',
             code: `NEW QUALIFIED LEAD — WhatsApp
-Name / Number:  [Contact name · +92 ...]
+Name / Number:  [Contact name · phone]
 Topic:          MVP Sprint (Web app with login + dashboard)
 Key details:    Needs v1 before launch event; has wireframes ready
 Urgency:        High · wants a scoping call this week
@@ -394,8 +394,8 @@ Quick action:   [Open chat]  [Mark booked]  [Snooze]`,
       },
     ],
     service: {
-      href: '/services/ai-automation-whatsapp-bots/',
-      label: 'AI Automation & WhatsApp Bots',
+      href: '/services/ai-enquiry-assistant/',
+      label: 'AI Enquiry Assistant',
       pitch: 'Need a reliable WhatsApp assistant with strict fact grounding, human pause controls, and structured owner alerts — in code you own?',
     },
     demo: {

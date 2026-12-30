@@ -6,7 +6,7 @@ This workflow audits and optimizes the site's pages for standard indexing and ge
 
 1. **Schema Check**:
    - Verify every page has a valid JSON-LD structure using the `<Schema />` component.
-   - Confirm Entity linking is pointing to Haider Ali and BismillahTC Digital Services.
+   - Confirm Entity linking is pointing to Haider Ali and the independent studio Smesh.dev.
 
 2. **Generative Answer Summary**:
    - Ensure target pages contain a structured text block at the top containing a direct answer/summary.

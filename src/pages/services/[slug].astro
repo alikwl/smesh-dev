@@ -12,7 +12,7 @@ const serviceExplainerMap: Record<string, ExplainerId> = {
   'mvp-sprints': 'mvp-launch',
   'video-creation': 'video-ads',
   'auto-lead-handling': 'lead-handling',
-  'ai-automation-whatsapp-bots': 'whatsapp-bot',
+  'ai-enquiry-assistant': 'whatsapp-bot',
 };
 import { services } from '../../data/services';
 import { contact } from '../../data/site';
@@ -291,7 +291,7 @@ const schema = [
       <p class="muted">Free scoping call. You leave with a clear next step. {contact.responseTime}.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
-        <a class="btn btn-cream" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsappDisplay}</a>
+        <a class="btn btn-cream" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">{contact.whatsappDisplay}</a>
         <a class="btn btn-ghost btn-ghost-light" href="/contact/">Send a project brief</a>
       </div>
     </div>

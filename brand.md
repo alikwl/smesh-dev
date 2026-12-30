@@ -117,8 +117,8 @@ These are generated likenesses, not documentary photographs. Haider should confi
 
 ## Contact and conversion
 
-- WhatsApp: +92 342 222 2752 — `https://wa.me/923422222752`
-- Public email: `ali.kwl@live.com`
+- WhatsApp: show only the label "WhatsApp" (button links to `https://wa.me/923422222752`; never print the +92 number)
+- Public email: `hello@smesh.dev`
 - Booking: `https://calendly.com/oxixxa/30min` — free 30-minute scoping call
 - Response promise: replies within 4 business hours (PKT / UTC+5)
 - Lead notifications go to `oxixxa@gmail.com` through the Cloudflare Worker. That inbox is not a public address.

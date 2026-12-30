@@ -13,7 +13,7 @@ Use this skill when:
 
 ## Principles
 1. **Generative Engine Friendliness**: Every page needs a structured summary at the top to assist AI engines.
-2. **Author & Organization Entities**: Embed schema referencing the founder (Haider Ali) and parent agency (BismillahTC Digital Services) to build E-E-A-T trust factors.
+2. **Author & Organization Entities**: Embed schema referencing the founder (Haider Ali) and the independent studio Smesh.dev to build E-E-A-T trust factors.
 3. **Structured Schemas**: Integrate JSON-LD schemas directly onto the page dynamically based on content.
 
 ## Task Checklist

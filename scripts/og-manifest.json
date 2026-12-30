@@ -60,7 +60,7 @@
     "alt": "WhatsApp assistants that keep enquiries moving. — Smesh.dev"
   },
   "work": {
-    "kicker": "Work · Representative builds",
+    "kicker": "Work · Concept samples",
     "title": "Showcases that explain the system, not a slogan.",
     "theme": "navy",
     "alt": "Showcases that explain the system, not a slogan. — Smesh.dev"
@@ -226,5 +226,11 @@
     "title": "This page is not in the repository.",
     "theme": "navy",
     "alt": "This page is not in the repository. — Smesh.dev"
+  },
+  "services-ai-enquiry-assistant": {
+    "kicker": "Service · AI Enquiry Assistant",
+    "title": "An AI enquiry assistant that keeps enquiries moving.",
+    "theme": "cream",
+    "alt": "An AI enquiry assistant that keeps enquiries moving. — Smesh.dev"
   }
 }

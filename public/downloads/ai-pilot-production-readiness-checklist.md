@@ -57,5 +57,5 @@ Free to use, adapt, and keep — 100% yours.
 Need help moving an AI pilot into production?
 - Website & brief form: https://smesh.dev/contact/
 - Email: hello@smesh.dev
-- WhatsApp: https://wa.me/923422222752
+- WhatsApp / contact: https://smesh.dev/contact/
 - Book a 30-min call: https://calendly.com/oxixxa/30min

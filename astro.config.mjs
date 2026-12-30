@@ -42,6 +42,15 @@ export default defineConfig({
         if (page.includes('/404')) return false;
         const pathname = new URL(page).pathname;
         const legacyRedirects = new Set([
+  '/services/ai-automation-whatsapp-bots/',
+  '/blog/10-n8n-automation-workflows-for-founders-2026/',
+  '/blog/n8n-automation-ideas-for-founders/',
+  '/blog/n8n-ai-powered-email-automation-rag/',
+  '/resources/n8n-ai-powered-email-automation-rag/',
+  '/resources/supabase-vector-store-kit/',
+  '/resources/n8n-whatsapp-order-workflow/',
+  '/services/n8n-self-hosted-maintenance/',
+  '/projects/marketio/',
   '/about_backup/',
   '/blog/business-website-checklist-pakistan/',
   '/blog/how-i-built-smesh-dev-using-ai-vibe-coding/',

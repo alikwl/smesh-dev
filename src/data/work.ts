@@ -2,7 +2,7 @@ export const showcases = [
   {
     id: 'saas-ops',
     title: 'Multi-Tenant SaaS & Ops Console',
-    label: 'Representative build',
+    label: 'Concept sample',
     summary:
       'A customer workspace plus an operator console sharing one Postgres model, tenant isolation, and typed contracts from UI to database.',
     video: '/media/studio-reel.mp4',
@@ -35,7 +35,7 @@ export const showcases = [
   {
     id: 'rag-product',
     title: 'Grounded AI Product & RAG Pipeline',
-    label: 'Representative build',
+    label: 'Concept sample',
     summary:
       'An AI product that answers from approved sources, cites evidence, and refuses when retrieval cannot support the claim.',
     video: '/media/ai-pipeline.mp4',
@@ -101,7 +101,7 @@ export const showcases = [
   {
     id: 'mvp-launch',
     title: '14-Day Launch MVP',
-    label: 'Representative build',
+    label: 'Concept sample',
     summary:
       'A first release with auth, the core workflow, production error states, and a repository the founder owns on day 14.',
     video: '/media/sprint-progress.mp4',

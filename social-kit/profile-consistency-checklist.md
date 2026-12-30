@@ -17,8 +17,8 @@ Locked positioning used everywhere:
 | Studio display name | Smesh.dev |
 | Title / headline core | Founder & Product Engineer @ Smesh.dev |
 | Website link | https://smesh.dev |
-| Public email | ali.kwl@live.com |
-| WhatsApp | +92 342 222 2752 (https://wa.me/923422222752) |
+| Public email | hello@smesh.dev |
+| WhatsApp | Label "WhatsApp" only (links to https://wa.me/923422222752; never print the number) |
 | Booking | https://calendly.com/oxixxa/30min (free 30-minute scoping call) |
 | Location | Khanewal, Pakistan (PKT, UTC+5) |
 
@@ -57,7 +57,7 @@ Character counts are shown in brackets. Limits are the commonly published limits
   ```
   Founder & Product Engineer @ Smesh.dev | Web Apps, AI Products, Custom Tools, MVPs | 100% code ownership.
   ```
-- **Website / contact info:** https://smesh.dev · ali.kwl@live.com
+- **Website / contact info:** https://smesh.dev · hello@smesh.dev
 - **Featured link (optional):** https://calendly.com/oxixxa/30min
 - **Avatar:** personal headshot (see specs). **Banner:** 1584 × 396 branded banner.
 - **About (opening lines):**
@@ -119,7 +119,7 @@ Character counts are shown in brackets. Limits are the commonly published limits
   Free call ↓
   ```
 - **Link:** https://smesh.dev
-- **Contact buttons:** email ali.kwl@live.com · WhatsApp +92 342 222 2752
+- **Contact buttons:** email hello@smesh.dev · WhatsApp (label only, no number)
 - **Avatar:** studio hexagon logo on navy.
 
 ### Threads — @haidr_aly and @smesh.dev
@@ -145,7 +145,7 @@ Threads can share the Instagram profile or keep its own bio. Use the matching In
 - [ ] Promise "100% code ownership. You work directly with the engineer." appears on every profile (shortened only where the character limit forces it).
 - [ ] "8+ years" kept wherever there is room.
 - [ ] Link points to https://smesh.dev on every profile.
-- [ ] Public contact is only ali.kwl@live.com, WhatsApp +92 342 222 2752, and https://calendly.com/oxixxa/30min.
+- [ ] Public contact is only hello@smesh.dev, WhatsApp (label only, no number), and https://calendly.com/oxixxa/30min.
 - [ ] Same personal headshot on all personal profiles; same hexagon logo avatar on all studio profiles.
 - [ ] Banners use only cream, navy, and crimson, with the locked fonts and the hexagonal S logo.
 - [ ] No client logos, testimonials, reviews, ratings, or result numbers that cannot be shown.

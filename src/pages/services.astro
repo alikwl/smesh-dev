@@ -43,7 +43,7 @@ const breadcrumb = {
 
 const groups = [
   { id: 'Build', title: 'Build the product', em: 'you own.', copy: 'Web apps, AI products, internal consoles, and first releases, handed over as a repository.' },
-  { id: 'Grow', title: 'Grow with video and', em: 'automation.', copy: 'Short videos, automatic lead handling, and WhatsApp assistants that keep enquiries moving.' },
+  { id: 'Grow', title: 'Grow with video and', em: 'AI assistants.', copy: 'Short videos, lead handling, and AI enquiry assistants that keep enquiries moving.' },
 ] as const;
 ---
 
@@ -68,7 +68,7 @@ const groups = [
           <p class="lede">Pick the problem closest to yours. Every service page shows the problem, the outcome, deliverables, process, timeline, starting price, and a simulated demo.</p>
           <div class="answer-block">
             <span class="answer-label">Short answer</span>
-            <p>Smesh.dev offers seven services: Web Apps &amp; SaaS, AI Products &amp; Agents, Ops Consoles &amp; Custom Tools, MVP Sprints, Video Creation, Auto Lead Handling, and AI Automation &amp; WhatsApp Bots. Each page lists a starting price and timeline, and the final price is fixed in a written quote after a free scoping call.</p>
+            <p>Smesh.dev offers seven services: Web Apps &amp; SaaS, AI Products &amp; Agents, Ops Consoles &amp; Custom Tools, MVP Sprints, Video Creation, Auto Lead Handling, and AI Enquiry Assistant. Each page lists a starting price and timeline, and the final price is fixed in a written quote after a free scoping call.</p>
           </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
@@ -170,7 +170,7 @@ const groups = [
       <p class="muted">{contact.responseTime}.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
-        <a class="btn btn-cream" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">WhatsApp {contact.whatsappDisplay}</a>
+        <a class="btn btn-cream" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">{contact.whatsappDisplay}</a>
         <a class="btn btn-ghost btn-ghost-light" href="/contact/">Send a project brief</a>
       </div>
     </div>

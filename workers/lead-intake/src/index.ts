@@ -152,7 +152,22 @@ export default {
     }
 
     if (request.method === "GET" && (url.pathname === "/" || url.pathname === "/health")) {
-      return json(request, env, 200, { ok: true, service: "smesh-lead-intake" });
+      let storage = false;
+      try {
+        if (env.LEADS_KV) {
+          await env.LEADS_KV.get("health:probe");
+          storage = true;
+        }
+      } catch {
+        storage = false;
+      }
+      const email = Boolean(env.SEND_EMAIL && typeof env.SEND_EMAIL.send === "function");
+      const ok = storage && email;
+      return json(request, env, ok ? 200 : 503, {
+        ok,
+        service: "smesh-lead-intake",
+        bindings: { storage, email },
+      });
     }
 
     if (request.method === "GET" && url.pathname === "/api/leads") {
@@ -213,11 +228,12 @@ export default {
 
     const id = crypto.randomUUID();
     const createdAt = new Date().toISOString();
+    const leadKey = "lead:" + createdAt + ":" + id;
     const test = lead.name.toLowerCase().includes("test") || lead.brief.toLowerCase().includes("[test]");
-    const record = { id, createdAt, ...lead, ip, test };
+    const record: Record<string, unknown> = { id, createdAt, ...lead, ip, test, emailNotification: "pending" };
 
     try {
-      await env.LEADS_KV.put("lead:" + createdAt + ":" + id, JSON.stringify(record));
+      await env.LEADS_KV.put(leadKey, JSON.stringify(record));
     } catch {
       return json(request, env, 500, { ok: false, error: "Could not save the lead." });
     }
@@ -250,6 +266,18 @@ export default {
     } catch (error) {
       emailed = false;
       emailError = error instanceof Error ? error.message.slice(0, 180) : "email failed";
+    }
+
+    // Record the notification outcome on the stored lead so a failed email is never silent.
+    try {
+      record.emailNotification = emailed ? "sent" : "failed";
+      if (!emailed) {
+        record.emailError = emailError;
+        record.emailFailedAt = new Date().toISOString();
+      }
+      await env.LEADS_KV.put(leadKey, JSON.stringify(record));
+    } catch {
+      // The lead itself is already stored; do not fail the visitor's submission.
     }
 
     return json(request, env, 200, { ok: true, id, emailed, ...(emailed ? {} : { emailError }) });

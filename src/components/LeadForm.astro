@@ -1,6 +1,5 @@
 ---
 import { contact, packages } from '../data/site';
-import Mascot from './Mascot.astro';
 
 interface Props {
   id?: string;
@@ -70,27 +69,4 @@ const endpoint = import.meta.env.PUBLIC_LEAD_API_URL || 'https://smesh-lead-inta
     <p class="form-status" data-lead-status role="status" aria-live="polite"></p>
   </form>
 
-  <div class="success-screen" data-lead-success hidden tabindex="-1">
-    <div class="success-mascot">
-      <Mascot pose="celebrating" size="sm" theme="dark" caption="Brief received. Small celebration, then Haider reads it properly." animate="bob" />
-    </div>
-    <p class="kicker">Brief received</p>
-    <h2>Your brief is with <em>Haider.</em></h2>
-    <p class="muted">Confirmation ID: <strong data-lead-id></strong></p>
-    <p class="muted">{contact.responseTime}.</p>
-    <div class="cta-row" style="margin-top:1.2rem;">
-      <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book the free 30-min scoping call</a>
-      <a class="btn btn-navy" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Ping on WhatsApp</a>
-    </div>
-  </div>
-
-  <div class="fallback-screen" data-lead-fallback hidden tabindex="-1">
-    <p class="kicker">Send it directly</p>
-    <h2>The form could not reach the inbox <em>just now.</em></h2>
-    <p class="muted">Your brief is still here. Send it on WhatsApp or by email so it is not lost.</p>
-    <div class="cta-row" style="margin-top:1.2rem;">
-      <a class="btn btn-primary" data-fallback-wa href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
-      <a class="btn btn-navy" data-fallback-mail href={'mailto:' + contact.email}>Email {contact.email}</a>
-    </div>
-  </div>
 </div>

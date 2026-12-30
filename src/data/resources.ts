@@ -741,7 +741,7 @@ export const blogOutlines: BlogOutline[] = [
       'What a useful owner alert should contain',
       'Keeping a human handoff for edge cases',
     ],
-    service: { href: '/services/ai-automation-whatsapp-bots/', label: 'AI Automation & WhatsApp Bots' },
+    service: { href: '/services/ai-enquiry-assistant/', label: 'AI Enquiry Assistant' },
     demo: { href: '/demos/#auto-lead-walkthrough', label: 'Auto lead-handling walkthrough' },
   },
   {

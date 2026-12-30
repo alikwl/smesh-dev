@@ -110,7 +110,7 @@ export const demoVideos: DemoVideo[] = [
     posterVertical: '/media/demos/auto-lead-walkthrough-vertical.webp',
     posterLandscape: '/media/demos/auto-lead-walkthrough-landscape.webp',
     duration: '21s',
-    services: ['auto-lead-handling', 'ai-automation-whatsapp-bots'],
+    services: ['auto-lead-handling', 'ai-enquiry-assistant'],
     transcript: [
       'An enquiry arrives on your site or on WhatsApp.',
       'If nobody answers quickly, that lead goes cold.',

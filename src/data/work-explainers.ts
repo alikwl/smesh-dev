@@ -20,7 +20,7 @@ export interface ExplainerBeat {
 export interface WorkExplainer {
   id: ExplainerId;
   windowTitle: string;
-  badge: 'Representative build' | 'Architecture demo' | 'Concept sample';
+  badge: 'Concept sample' | 'Architecture demo' | 'Concept sample';
   mascot?: {
     src: string;
     alt: string;
@@ -51,7 +51,7 @@ export const workExplainers: Record<ExplainerId, WorkExplainer> = {
   'saas-ops': {
     id: 'saas-ops',
     windowTitle: 'smesh://saas-ops-console',
-    badge: 'Representative build',
+    badge: 'Concept sample',
     mascot: {
       src: '/images/mascot/mascot-working.webp',
       alt: 'Smesh.dev 3D clay mascot building a multi-tenant workspace',
@@ -122,7 +122,7 @@ export const workExplainers: Record<ExplainerId, WorkExplainer> = {
   'rag-product': {
     id: 'rag-product',
     windowTitle: 'smesh://grounded-ai-rag',
-    badge: 'Representative build',
+    badge: 'Concept sample',
     mascot: {
       src: '/images/mascot/mascot-thinking.webp',
       alt: 'Smesh.dev 3D clay mascot inspecting grounded AI citations',
@@ -264,7 +264,7 @@ export const workExplainers: Record<ExplainerId, WorkExplainer> = {
   'mvp-launch': {
     id: 'mvp-launch',
     windowTitle: 'smesh://14-day-mvp-sprint',
-    badge: 'Representative build',
+    badge: 'Concept sample',
     mascot: {
       src: '/images/mascot/mascot-celebrating.webp',
       alt: 'Smesh.dev 3D clay mascot celebrating a Day 14 MVP handoff',

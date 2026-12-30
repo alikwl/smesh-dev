@@ -63,7 +63,7 @@ https://your-domain.com/landing-page/?utm_source=instagram&utm_medium=paid_socia
 ```
 
 ## 8. Send Your Brief
-- WhatsApp: https://wa.me/923422222752
+- WhatsApp / contact: https://smesh.dev/contact/
 - Free 30-Min Scoping Call: https://calendly.com/oxixxa/30min
 - Email: hello@smesh.dev
 - Studio: https://smesh.dev/services/animated-ads/

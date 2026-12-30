@@ -25,7 +25,7 @@ export const site = {
 } as const;
 
 export const contact = {
-  whatsappDisplay: '+92 342 222 2752',
+  whatsappDisplay: 'WhatsApp',
   whatsappUrl: 'https://wa.me/923422222752',
   email: 'hello@smesh.dev',
   bookingUrl: 'https://calendly.com/oxixxa/30min',
@@ -48,7 +48,7 @@ export const packages = [
   },
   {
     id: 'lead-bot',
-    name: 'AI Automation & WhatsApp Lead Bot',
+    name: 'AI Enquiry Assistant',
     price: '$1,200',
     timeline: '1–2 weeks',
     audience: 'Businesses that lose enquiries because replies are slow or manual.',

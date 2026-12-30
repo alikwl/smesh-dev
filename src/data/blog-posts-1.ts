@@ -472,7 +472,7 @@ One order action and where to tap or message — 9 to 12 words.`,
           {
             type: 'ul',
             items: [
-              'Show the exact currency and unit (for example, "Rs 1,800 · 250g jar"), never "DM for price."',
+              'Show the exact currency and unit (for example, "$18 · 250g jar"), never "DM for price."',
               'Use one honest line describing the product rather than vague hype.',
               'State delivery timing and coverage once in a clear strip right below the grid (plus shipping fee if flat-rate).',
               'Keep aspect ratios identical across all photos with explicit width and height attributes so the page never jumps as images load on mobile.',
@@ -504,7 +504,7 @@ One order action and where to tap or message — 9 to 12 words.`,
             label: 'Pre-filled WhatsApp order link pattern (HTML)',
             lang: 'html',
             code: `<a
-  href="https://wa.me/923000000000?text=Hi%2C%20I%20would%20like%20to%20order%20Oudh%20Candle%20(Rs%201%2C800).%20Qty%3A%201"
+  href="https://wa.me/923000000000?text=Hi%2C%20I%20would%20like%20to%20order%20Oudh%20Candle%20(%2418).%20Qty%3A%201"
   target="_blank"
   rel="noopener noreferrer"
 >
@@ -680,7 +680,7 @@ One order action and where to tap or message — 9 to 12 words.`,
           },
           {
             type: 'p',
-            text: 'Once your core slice is running in staging, do not skip launch hardening: run every check in [The Demo-to-Production Gap](/blog/demo-to-production-gap/) before inviting real customers. If you are building specifically for an internal team, start with [what an internal operations console should replace first](/blog/internal-ops-console-what-to-replace-first/) — or explore our [MVP Sprints](/services/mvp-sprints/) and [representative work](/work/).',
+            text: 'Once your core slice is running in staging, do not skip launch hardening: run every check in [The Demo-to-Production Gap](/blog/demo-to-production-gap/) before inviting real customers. If you are building specifically for an internal team, start with [what an internal operations console should replace first](/blog/internal-ops-console-what-to-replace-first/) — or explore our [MVP Sprints](/services/mvp-sprints/) and [concept samples](/work/).',
           },
           {
             type: 'p',
