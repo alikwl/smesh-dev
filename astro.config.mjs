@@ -1,8 +1,10 @@
 import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import sitemap from '@astrojs/sitemap';
+import pruneCss from './scripts/prune-css.mjs';
 
 const blogUpdatedMap = {
+  '/': '2026-12-30',
   '/about/': '2026-12-29',
   '/ai-usage-rights/': '2026-12-29',
   '/blog/': '2026-12-29',
@@ -34,9 +36,10 @@ export default defineConfig({
   site: 'https://smesh.dev',
   trailingSlash: 'always',
   output: 'static',
-  build: { inlineStylesheets: 'always' },
+  build: { inlineStylesheets: 'never' },
   integrations: [
     tailwind(),
+    pruneCss(),
     sitemap({
       filter: (page) => {
         if (page.includes('/404')) return false;
