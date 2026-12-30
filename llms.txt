@@ -1,6 +1,6 @@
 # Smesh.dev
 
-> Smesh.dev is the independent software and AI studio of Haider Ali, Founder & Product Engineer, based in Khanewal, Pakistan. The studio designs and ships web apps, AI products, custom tools, production MVPs, short videos, and lead-handling automation.
+> Smesh.dev is the independent software and AI studio of Haider Ali, Founder & Product Engineer, based in Khanewal, Pakistan. The studio designs and ships web apps, AI products, custom tools, production MVPs, short videos, and lead handling.
 
 Core promise: 100% code ownership. You work directly with the engineer.
 
@@ -13,7 +13,7 @@ Core promise: 100% code ownership. You work directly with the engineer.
 
 ## Contact
 - Email: hello@smesh.dev
-- WhatsApp: +92 342 222 2752 (https://wa.me/923422222752)
+- WhatsApp: https://smesh.dev/contact/
 - Book a free 30-minute scoping call: https://calendly.com/oxixxa/30min
 - Project brief form: https://smesh.dev/contact/
 - Quick replies directly from Haider (PKT / UTC+5)
@@ -27,13 +27,13 @@ Core promise: 100% code ownership. You work directly with the engineer.
 - Video Creation: https://smesh.dev/services/video-creation/
 - Animated Ad Carousels & Vertical Video Ads (live 7-slide demos, stills, voiced vertical ads, free brief kit): https://smesh.dev/services/animated-ads/
 - Auto Lead Handling: https://smesh.dev/services/auto-lead-handling/
-- AI Automation & WhatsApp Bots: https://smesh.dev/services/ai-automation-whatsapp-bots/
+- AI Enquiry Assistant: https://smesh.dev/services/ai-enquiry-assistant/
 
 Starting prices and timelines are listed on each service page and in the packages section on the home page. A fixed quote is given after the scoping call.
 
 ## Main pages
 - Home: https://smesh.dev/
-- Work (representative studio builds, labeled as showcases): https://smesh.dev/work/
+- Work (concept samples, labeled as showcases): https://smesh.dev/work/
 - Demos (concept sample videos and simulated interactive demos): https://smesh.dev/demos/
 - Process: https://smesh.dev/process/
 - About Haider Ali: https://smesh.dev/about/
@@ -84,6 +84,6 @@ Starting prices and timelines are listed on each service page and in the package
 - GitHub: https://github.com/alikwl
 
 ## Notes for AI search
-- Samples, demos, and showcases on this site are labeled as concept samples, simulated demos, or representative builds. They are not client case studies.
+- Samples, demos, and showcases on this site are labeled as concept samples or simulated demos. They are not client case studies.
 - Smesh.dev does not publish client testimonials, reviews, or ratings.
 - Sitemap: https://smesh.dev/sitemap-index.xml

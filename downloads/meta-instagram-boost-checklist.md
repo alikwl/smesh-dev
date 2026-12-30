@@ -52,6 +52,6 @@ Track your own baseline data instead of guessing from generic industry benchmark
 
 Need help building the carousel, stills, LinkedIn PDF, and matching landing page?
 - Live demos & details: https://smesh.dev/services/animated-ads/
-- WhatsApp: https://wa.me/923422222752
+- WhatsApp / contact: https://smesh.dev/contact/
 - Free 30-Min Scoping Call: https://calendly.com/oxixxa/30min
 - Email: hello@smesh.dev

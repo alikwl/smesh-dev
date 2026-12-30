@@ -6,7 +6,7 @@
  */
 
 export function buildWhatsAppOrderUrl({
-  phoneE164Digits, // Digits only, country code included. Example: "923422222752"
+  phoneE164Digits, // Digits only, country code included. Example: "15551234567" (placeholder)
   productName,
   variant = "",
   quantity = 1,
@@ -35,10 +35,10 @@ export function buildWhatsAppOrderUrl({
 
 // Example usage:
 // const href = buildWhatsAppOrderUrl({
-//   phoneE164Digits: "923422222752",
+//   phoneE164Digits: "15551234567",
 //   productName: "Cedar & Amber Jar Candle",
 //   variant: "250g Glass Jar",
 //   quantity: 2,
-//   unitPriceLabel: "PKR 2,400 each",
+//   unitPriceLabel: "$24 each",
 //   city: "Lahore",
 // });
