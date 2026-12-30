@@ -227,6 +227,18 @@ function initBrief() {
 // Rendered only by JS after a submit, so success/fallback text is not part of the static page HTML.
 const LEAD_PANELS_HTML = "<div class=\"success-screen\" data-lead-success hidden tabindex=\"-1\"> <div class=\"success-mascot\"> <figure class=\"mascot-companion mascot-sm mascot-align-start mascot-theme-dark mascot-layout-row\" data-mascot=\"celebrating\" data-motion=\"bob\"> <picture class=\"mascot-figure\"> <source srcset=\"/images/mascot/mascot-celebrating.avif\" type=\"image/avif\"> <img src=\"/images/mascot/mascot-celebrating.webp\" alt=\"Smesh.dev studio mascot cheering with both arms raised\" width=\"640\" height=\"640\" loading=\"lazy\" decoding=\"async\"> </picture> <figcaption class=\"mascot-bubble\"> <span class=\"mascot-bubble-label\">Studio mascot</span> <span class=\"mascot-bubble-text\">Brief received. Small celebration, then Haider reads it properly.</span> </figcaption> </figure> </div> <p class=\"kicker\">Brief received</p> <h2>Your brief is with <em>Haider.</em></h2> <p class=\"muted\">Confirmation ID: <strong data-lead-id></strong></p> <p class=\"muted\">Quick replies, directly from Haider.</p> <div class=\"cta-row\" style=\"margin-top:1.2rem;\"> <a class=\"btn btn-primary\" href=\"https://calendly.com/oxixxa/30min\" target=\"_blank\" rel=\"noopener noreferrer\">Book the free 30-min scoping call</a> <a class=\"btn btn-navy\" href=\"https://wa.me/923422222752\" target=\"_blank\" rel=\"noopener noreferrer\">Ping on WhatsApp</a> </div> </div> <div class=\"fallback-screen\" data-lead-fallback hidden tabindex=\"-1\"> <p class=\"kicker\">Send it directly</p> <h2>The form could not reach the inbox <em>just now.</em></h2> <p class=\"muted\">Your brief is still here. Send it on WhatsApp or by email so it is not lost.</p> <div class=\"cta-row\" style=\"margin-top:1.2rem;\"> <a class=\"btn btn-primary\" data-fallback-wa href=\"https://wa.me/923422222752\" target=\"_blank\" rel=\"noopener noreferrer\">Send on WhatsApp</a> <a class=\"btn btn-navy\" data-fallback-mail href=\"mailto:hello@smesh.dev\">Email hello@smesh.dev</a> </div> </div>";
 
+function preselectLeadService() {
+  var slug = '';
+  try { slug = new URLSearchParams(window.location.search).get('service') || ''; } catch (e) { slug = ''; }
+  if (!slug) return;
+  document.querySelectorAll('[data-lead-form] select[name="package"]').forEach(function (select) {
+    var option = Array.prototype.find.call(select.options, function (o) {
+      return o.getAttribute('data-service-slug') === slug;
+    });
+    if (option) select.value = option.value;
+  });
+}
+
 function initLeadForms() {
   document.querySelectorAll('[data-lead-form]').forEach((form) => {
     const shell = form.closest('[data-lead-shell]');
@@ -363,6 +375,7 @@ initExclusive('[data-phase]', '[data-phase-panel]');
 initFaq();
 initCounters();
 initBrief();
+preselectLeadService();
 initLeadForms();
 
 // Decorative loops: start them only when they scroll into view, so the initial load

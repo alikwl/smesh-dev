@@ -1,6 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { services } from '../data/services';
+import { fixedServices } from '../data/fixed-services';
+import { fixedServices } from '../data/fixed-services';
 import { contact } from '../data/site';
 import Mascot from '../components/Mascot.astro';
 
@@ -49,7 +51,7 @@ const groups = [
 
 <BaseLayout
   title="Services — Web Apps, AI, Video & Bots | Smesh.dev"
-  description="Seven Smesh.dev services: web apps, AI agents, ops consoles, 14-day MVPs, short video ads, auto lead handling, and custom WhatsApp bots you own."
+  description="Smesh.dev services: web apps, AI agents, ops consoles, MVP sprints, video ads, lead handling, AI enquiry assistants, and fixed-price fixes you own."
   path="/services"
   schema={[collectionSchema, ...serviceSchema, animatedAdsService, breadcrumb]}
 >
@@ -64,11 +66,11 @@ const groups = [
       <div class="svc-hero-grid">
         <div data-reveal>
           <p class="kicker"><span class="live-dot"></span> Services</p>
-          <h1>Seven services. Each one ends with something you <em>own.</em></h1>
+          <h1>Services to build, launch, and fix. Each ends with code you <em>own.</em></h1>
           <p class="lede">Pick the problem closest to yours. Every service page shows the problem, the outcome, deliverables, process, timeline, starting price, and a simulated demo.</p>
           <div class="answer-block">
             <span class="answer-label">Short answer</span>
-            <p>Smesh.dev offers seven services: Web Apps &amp; SaaS, AI Products &amp; Agents, Ops Consoles &amp; Custom Tools, MVP Sprints, Video Creation, Auto Lead Handling, and AI Enquiry Assistant. Each page lists a starting price and timeline, and the final price is fixed in a written quote after a free scoping call.</p>
+            <p>Smesh.dev offers Web Apps &amp; SaaS, AI Products &amp; Agents, Ops Consoles &amp; Custom Tools, MVP Sprints, Video Creation, Auto Lead Handling, and AI Enquiry Assistant, plus five fixed-price fixes: Vibe-Code Rescue, Stripe Webhook &amp; Billing Fix, Custom MCP Server Setup, AI-Built Site Google Indexing Fix, and Email Deliverability &amp; DNS Fix. Each page lists its price and timeline.</p>
           </div>
           <div class="hero-actions">
             <a class="btn btn-primary" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
@@ -150,6 +152,40 @@ const groups = [
       </div>
     </section>
   ))}
+
+
+  <section class="section hub-group" id="fix" aria-labelledby="group-fix">
+    <div class="shell">
+      <div class="section-head hub-head" data-reveal>
+        <p class="kicker">Fix</p>
+        <h2 id="group-fix">Fixed-price fixes for problems that are <em>blocking you.</em></h2>
+        <p class="muted">Focused repairs with a fixed USD price and turnaround. Each fix ends with the code in your repository and a written report.</p>
+      </div>
+      <div class="hub-grid">
+        {fixedServices.map((service, index) => (
+          <article class:list={['hub-card', { 'hub-card-feature': index === 0 }]} data-reveal>
+            <div class="hub-card-copy">
+              <p class="kicker">{service.kicker}</p>
+              <h3><a href={`/services/${service.slug}/`}>{service.title}</a></h3>
+              <p class="muted">{service.summary}</p>
+              <dl class="hub-meta">
+                <div><dt>Turnaround</dt><dd>{service.timeline}</dd></div>
+                <div><dt>Fixed price</dt><dd>{service.price}</dd></div>
+              </dl>
+              <a class="btn btn-navy" href={`/services/${service.slug}/`}>Explore {service.shortTitle}</a>
+            </div>
+            <div class="hub-card-visual" aria-hidden="true">
+              <span class="concept-badge">Concept sample</span>
+              <strong>{service.compare.after.title}: {service.pickerLabel}</strong>
+              <ul>
+                {service.compare.after.lines.map((l) => <li>{l}</li>)}
+              </ul>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
 
 
   <section class="section mascot-band" aria-label="Studio mascot at work">

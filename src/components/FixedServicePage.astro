@@ -1,0 +1,254 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { fixedServices } from '../data/fixed-services';
+import { services } from '../data/services';
+import type { FixedService } from '../data/fixed-services';
+import { contact } from '../data/site';
+
+interface Props { service: FixedService }
+const { service } = Astro.props;
+
+
+const url = `https://smesh.dev/services/${service.slug}/`;
+const contactHref = `/contact/?service=${service.slug}`;
+const others = [
+  ...fixedServices.filter((s) => s.slug !== service.slug).map((s) => ({ href: `/services/${s.slug}/`, title: s.title, price: s.price })),
+  ...services.map((s) => ({ href: `/services/${s.slug}/`, title: s.title, price: s.price })),
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: service.title,
+    description: service.metaDescription,
+    serviceType: service.title,
+    provider: { '@id': 'https://smesh.dev/#organization' },
+    offers: {
+      '@type': 'AggregateOffer',
+      priceCurrency: 'USD',
+      lowPrice: service.lowPrice,
+      highPrice: service.highPrice,
+      offerCount: service.tiers.length,
+      offers: service.tiers.map((t) => ({
+        '@type': 'Offer',
+        name: `${service.title} — ${t.name}`,
+        priceCurrency: 'USD',
+        price: t.price.replace(/[^0-9.]/g, ''),
+        description: `${t.price}, ${t.time}. ${t.note}`,
+        url,
+      })),
+    },
+    areaServed: 'Worldwide',
+    url,
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://smesh.dev/' },
+      { '@type': 'ListItem', position: 2, name: 'Services', item: 'https://smesh.dev/services/' },
+      { '@type': 'ListItem', position: 3, name: service.title, item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: service.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.question,
+      acceptedAnswer: { '@type': 'Answer', text: f.answer },
+    })),
+  },
+];
+---
+
+<BaseLayout title={service.seoTitle} description={service.metaDescription} path={`/services/${service.slug}`} schema={schema}>
+  <section class="svc-hero">
+    <div class="shell">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          <li><a href="/services/">Services</a></li>
+          <li aria-current="page">{service.title}</li>
+        </ol>
+      </nav>
+      <div class="svc-hero-grid">
+        <div data-reveal>
+          <p class="kicker"><span class="live-dot"></span> {service.kicker}</p>
+          <h1>{service.headline} <em>{service.headlineEm}</em></h1>
+          <p class="lede">{service.summary}</p>
+          <div class="answer-block">
+            <span class="answer-label">Short answer</span>
+            <p>{service.title} from Smesh.dev: {service.price}, delivered in {service.timeline}. The price is fixed in writing before work starts. You keep 100% of the code and work directly with Haider Ali.</p>
+          </div>
+          <div class="svc-facts fx-facts">
+            <div><span>Turnaround</span><strong>{service.timeline}</strong></div>
+            <div><span>Fixed price</span><strong>{service.price}</strong></div>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary fx-cta" href={contactHref}>Start fix <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="#pricing">See prices and turnaround</a>
+          </div>
+        </div>
+
+        <div class="svc-stage fx-stage" data-reveal aria-label={`${service.title} before and after, concept sample`}>
+          <div class="svc-stage-glow" aria-hidden="true"></div>
+          <div class="fx-compare">
+            <div class="fx-code fx-code-before">
+              <div class="stage-bar"><span></span><span></span><span></span><em>before</em></div>
+              <span class="concept-badge">Concept sample</span>
+              <strong class="stage-title">{service.compare.before.title}</strong>
+              <ul class="fx-lines">
+                {service.compare.before.lines.map((l) => <li><span class="fx-mark fx-mark-bad" aria-hidden="true">✕</span><code>{l}</code></li>)}
+              </ul>
+            </div>
+            <div class="fx-code fx-code-after">
+              <div class="stage-bar"><span></span><span></span><span></span><em>after</em></div>
+              <span class="concept-badge">Concept sample</span>
+              <strong class="stage-title">{service.compare.after.title}</strong>
+              <ul class="fx-lines">
+                {service.compare.after.lines.map((l) => <li><span class="fx-mark fx-mark-good" aria-hidden="true">✓</span><code>{l}</code></li>)}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-problem" aria-labelledby="problem-title">
+    <div class="shell svc-two">
+      <article class="svc-panel svc-panel-problem" data-reveal>
+        <p class="kicker">The problem</p>
+        <h2 id="problem-title">{service.problem.title}</h2>
+        <p>{service.problem.body}</p>
+        <ul class="pain-list">
+          {service.problem.pains.map((p) => <li>{p}</li>)}
+        </ul>
+      </article>
+      <article class="svc-panel svc-panel-outcome" data-reveal>
+        <p class="kicker">What you get at the end</p>
+        <h2>{service.slug === 'email-deliverability-fix' ? 'Correct DNS records, plus a' : 'Fixed code in your repo, plus a'} <em>written report.</em></h2>
+        <p>{service.slug === 'email-deliverability-fix' ? 'You receive the corrected DNS records and a written report of what was wrong, what changed, and how the email was tested.' : 'Every fix ends with the changes in your own repository and a written report of what was wrong, what changed, and how it was tested.'}</p>
+        <ul class="deliverable-list">
+          {service.handoff.map((h) => <li>{h}</li>)}
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" aria-labelledby="who-title">
+    <div class="shell svc-who">
+      <div data-reveal>
+        <p class="kicker">Who it's for</p>
+        <h2 id="who-title">Built for teams like <em>these.</em></h2>
+        <ul class="who-list">
+          {service.audience.map((a, i) => <li><span>0{i + 1}</span>{a}</li>)}
+        </ul>
+      </div>
+      <div class="svc-deliver" data-reveal>
+        <p class="kicker">What's included</p>
+        <h2>The fix, <em>item by item.</em></h2>
+        <ul class="deliverable-list deliver-grid">
+          {service.included.map((d) => <li>{d}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section svc-process" aria-labelledby="process-title">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="kicker">How it works</p>
+        <h2 id="process-title">Three clear steps, start to <em>handoff.</em></h2>
+      </div>
+      <ol class="step-flow fx-steps">
+        {service.steps.map((step, i) => (
+          <li class:list={['step-card', { 'step-card-dark': i === service.steps.length - 1 }]} data-reveal>
+            <span class="step-num">0{i + 1}</span>
+            <h3>{step.title}</h3>
+            <p>{step.body}</p>
+            <div class="step-ui">{step.ui}</div>
+            {i < service.steps.length - 1 && <span class="step-link" aria-hidden="true"></span>}
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="pricing" aria-labelledby="pricing-title">
+    <div class="shell">
+      <div class="section-head" data-reveal>
+        <p class="kicker">Price and turnaround</p>
+        <h2 id="pricing-title">Fixed prices, <em>in USD.</em></h2>
+        <p class="muted">The price is confirmed in writing before work starts. 100% code ownership. You work directly with the engineer.</p>
+      </div>
+      <div class="fx-tiers" data-reveal>
+        {service.tiers.map((t, i) => (
+          <article class:list={['fx-tier', { 'fx-tier-accent': i === 0 }]}>
+            <p class="kicker">{t.name}</p>
+            <p class="fx-tier-price">{t.price}</p>
+            <p class="fx-tier-time">{t.time}</p>
+            <p class="fx-tier-note">{t.note}</p>
+          </article>
+        ))}
+        <article class="fx-tier fx-tier-dark">
+          <p class="kicker">Ownership</p>
+          <p class="fx-tier-price">100% yours</p>
+          <p class="fx-tier-time">8+ years building software</p>
+          <p class="fx-tier-note">Repository, report, and handover included. Start with the contact form; no payment is taken on this site.</p>
+          <a class="btn btn-primary fx-cta" href={contactHref}>Start fix <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" aria-labelledby="faq-title">
+    <div class="shell faq-wrap">
+      <div data-reveal>
+        <p class="kicker">FAQ</p>
+        <h2 id="faq-title">{service.title} <em>questions.</em></h2>
+      </div>
+      <div class="faq-list" data-reveal>
+        {service.faqs.map((f) => (
+          <details class="faq-detail">
+            <summary><h3>{f.question}</h3></summary>
+            <p>{f.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" aria-labelledby="related-title">
+    <div class="shell">
+      <p class="kicker" id="related-title">Related services</p>
+      <ul class="more-list fx-related">
+        {service.related.map((r) => <li><a href={r.href}>{r.label}<span aria-hidden="true">→</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;" aria-labelledby="more-title">
+    <div class="shell">
+      <p class="kicker" id="more-title">Other services</p>
+      <ul class="more-list">
+        {others.map((o) => <li><a href={o.href}>{o.title}<span>{o.price}</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="shell cta-inner" data-reveal>
+      <p class="kicker">Next step</p>
+      <h2>Tell me what's broken. Get a <em>fixed price.</em></h2>
+      <p class="muted">Send a short brief with the service already selected. {contact.responseTime}.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href={contactHref}>Start fix</a>
+        <a class="btn btn-cream" href={contact.whatsappUrl} target="_blank" rel="noopener noreferrer">{contact.whatsappDisplay}</a>
+        <a class="btn btn-ghost btn-ghost-light" href={contact.bookingUrl} target="_blank" rel="noopener noreferrer">Book a Free 30-Min Scoping Call</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

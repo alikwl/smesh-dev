@@ -1,5 +1,6 @@
 ---
 import { contact, packages } from '../data/site';
+import { fixedServices } from '../data/fixed-services';
 
 interface Props {
   id?: string;
@@ -44,6 +45,11 @@ const endpoint = import.meta.env.PUBLIC_LEAD_API_URL || 'https://smesh-lead-inta
           {packages.map((item) => (
             <option value={item.name}>{item.name}</option>
           ))}
+          <optgroup label="Fixed-price fixes">
+            {fixedServices.map((item) => (
+              <option value={item.title} data-service-slug={item.slug}>{item.title}</option>
+            ))}
+          </optgroup>
           <option value="Not sure yet">Not sure yet</option>
         </select>
         <span class="error" data-error="package"></span>

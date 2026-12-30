@@ -232,5 +232,35 @@
     "title": "An AI enquiry assistant that keeps enquiries moving.",
     "theme": "cream",
     "alt": "An AI enquiry assistant that keeps enquiries moving. — Smesh.dev"
+  },
+  "services-vibe-code-rescue": {
+    "kicker": "Fixed-price fix · Vibe-Code Rescue",
+    "title": "Your AI-built app is stuck in bug loops. Get it unstuck.",
+    "theme": "cream",
+    "alt": "Your AI-built app is stuck in bug loops. Get it unstuck. — Smesh.dev"
+  },
+  "services-stripe-webhook-fix": {
+    "kicker": "Fixed-price fix · Stripe Webhook & Billing",
+    "title": "Stripe says paid, but your app disagrees.",
+    "theme": "navy",
+    "alt": "Stripe says paid, but your app disagrees. — Smesh.dev"
+  },
+  "services-mcp-server-setup": {
+    "kicker": "Fixed-price fix · Custom MCP Server Setup",
+    "title": "Connect Claude or ChatGPT to your data, safely.",
+    "theme": "cream",
+    "alt": "Connect Claude or ChatGPT to your data, safely. — Smesh.dev"
+  },
+  "services-ai-site-indexing-fix": {
+    "kicker": "Fixed-price fix · Google Indexing Fix",
+    "title": "Your AI-built site is live, but Google cannot see it.",
+    "theme": "navy",
+    "alt": "Your AI-built site is live, but Google cannot see it. — Smesh.dev"
+  },
+  "services-email-deliverability-fix": {
+    "kicker": "Fixed-price fix · Email & DNS",
+    "title": "Your emails land in spam. Fix the DNS.",
+    "theme": "cream",
+    "alt": "Your emails land in spam. Fix the DNS. — Smesh.dev"
   }
 }

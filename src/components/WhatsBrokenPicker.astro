@@ -1,0 +1,115 @@
+---
+import { fixedServices } from '../data/fixed-services';
+
+const panels = [
+  {
+    slug: '',
+    kicker: 'Fixed-price fixes',
+    title: 'Five fixes, each with a fixed price',
+    note: 'Choose a problem to see its price and turnaround, or open any card to read the full service page.',
+    price: '$79–$2,500',
+    time: '24 hrs–7 days',
+    page: '/services/',
+    link: 'See all services',
+    start: '/contact/',
+  },
+  ...fixedServices.map((s) => ({
+    slug: s.slug,
+    kicker: 'Selected fix',
+    title: s.title,
+    note: s.pickerNote,
+    price: s.price,
+    time: s.timeline,
+    page: '/services/' + s.slug + '/',
+    link: 'Read the service page',
+    start: '/contact/?service=' + s.slug,
+  })),
+];
+---
+
+<section class="wb section" id="whats-broken" aria-labelledby="wb-title" data-wb>
+  <div class="shell wb-grid">
+    <div class="wb-head">
+      <p class="kicker"><span class="live-dot"></span> Fixed-price fixes</p>
+      <h2 id="wb-title">What's <em>broken?</em></h2>
+      <p class="muted wb-sub">Pick the problem closest to yours. Each fix has a fixed USD price, a clear turnaround, and ends with the code in your repository.</p>
+    </div>
+
+    <ul class="wb-cards" aria-label="Common problems">
+      {fixedServices.map((s, i) => (
+        <li>
+          <a class="wb-card" href={'/services/' + s.slug + '/'} data-wb-card data-slug={s.slug}>
+            <span class="wb-num" aria-hidden="true">0{i + 1}</span>
+            <span class="wb-label">{s.pickerLabel}</span>
+            <span class="wb-note">{s.pickerNote}</span>
+            <span class="wb-go" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="wb-stack" id="wb-details" data-wb-detail aria-live="polite" aria-atomic="false">
+      {panels.map((panel, i) => (
+        <div class="wb-detail" data-wb-panel={panel.slug} data-active={i === 0 ? 'true' : 'false'} inert={i !== 0} aria-hidden={i === 0 ? undefined : 'true'}>
+          <div class="wb-detail-copy">
+            <p class="wb-detail-kicker">{panel.kicker}</p>
+            <p class="wb-detail-title">{panel.title}</p>
+            <p class="wb-detail-note">{panel.note}</p>
+          </div>
+          <dl class="wb-facts">
+            <div><dt>Price</dt><dd data-wb-price>{panel.price}</dd></div>
+            <div><dt>Turnaround</dt><dd data-wb-time>{panel.time}</dd></div>
+          </dl>
+          <div class="wb-actions">
+            <a class="btn btn-primary wb-start" href={panel.start} data-wb-start>Start fix <span aria-hidden="true">→</span></a>
+            <a class="text-link wb-more" href={panel.page} data-wb-page>{panel.link}</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-wb]');
+  if (root) {
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-wb-card]'));
+    const cards: HTMLButtonElement[] = links.map((link) => {
+      // Without JS the cards stay links to the service pages; with JS they become toggle buttons.
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = link.className;
+      button.setAttribute('data-wb-card', '');
+      button.setAttribute('data-slug', link.dataset.slug || '');
+      button.setAttribute('aria-pressed', 'false');
+      button.setAttribute('aria-controls', 'wb-details');
+      while (link.firstChild) button.appendChild(link.firstChild);
+      link.replaceWith(button);
+      return button;
+    });
+    const panels = Array.from(root.querySelectorAll<HTMLElement>('[data-wb-panel]'));
+    const select = (card: HTMLButtonElement) => {
+      cards.forEach((c) => c.setAttribute('aria-pressed', String(c === card)));
+      panels.forEach((panel) => {
+        const active = panel.dataset.wbPanel === card.dataset.slug;
+        panel.setAttribute('data-active', String(active));
+        panel.toggleAttribute('inert', !active);
+        if (active) panel.removeAttribute('aria-hidden');
+        else panel.setAttribute('aria-hidden', 'true');
+      });
+      root.classList.add('wb-has-selection');
+    };
+    cards.forEach((card, i) => {
+      card.addEventListener('click', () => select(card));
+      card.addEventListener('keydown', (e) => {
+        if (['ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp'].includes(e.key)) {
+          e.preventDefault();
+          const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : -1;
+          const next = cards[(i + dir + cards.length) % cards.length];
+          next.focus();
+          select(next);
+        }
+      });
+    });
+  }
+</script>

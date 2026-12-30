@@ -1,6 +1,7 @@
 ---
 import { site, contact } from '../data/site';
 import { services } from '../data/services';
+import { fixedServices } from '../data/fixed-services';
 import Mascot from './Mascot.astro';
 
 const studio = [
@@ -41,6 +42,9 @@ const socials = [
         <ul>
           <li><a href="/services/animated-ads/">Animated Ad Carousels &amp; Vertical Video Ads</a></li>
           {services.map((service) => (
+            <li><a href={`/services/${service.slug}/`}>{service.title}</a></li>
+          ))}
+          {fixedServices.map((service) => (
             <li><a href={`/services/${service.slug}/`}>{service.title}</a></li>
           ))}
         </ul>

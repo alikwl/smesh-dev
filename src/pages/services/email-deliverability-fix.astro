@@ -1,0 +1,8 @@
+---
+import FixedServicePage from '../../components/FixedServicePage.astro';
+import { fixedServices } from '../../data/fixed-services';
+
+const service = fixedServices.find((s) => s.slug === 'email-deliverability-fix')!;
+---
+
+<FixedServicePage service={service} />

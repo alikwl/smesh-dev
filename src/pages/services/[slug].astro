@@ -16,12 +16,22 @@ const serviceExplainerMap: Record<string, ExplainerId> = {
 };
 import { services } from '../../data/services';
 import { contact } from '../../data/site';
+import { fixedServices } from '../../data/fixed-services';
+
 
 export function getStaticPaths() {
   return services.map((service) => ({ params: { slug: service.slug }, props: { service } }));
 }
 
 const { service } = Astro.props;
+const relatedFixMap: Record<string, string[]> = {
+  'web-apps-saas': ['vibe-code-rescue', 'stripe-webhook-fix', 'ai-site-indexing-fix'],
+  'ai-products-agents': ['mcp-server-setup', 'vibe-code-rescue'],
+  'mvp-sprints': ['vibe-code-rescue', 'stripe-webhook-fix', 'email-deliverability-fix'],
+  'ops-consoles-custom-tools': ['mcp-server-setup'],
+  'auto-lead-handling': ['email-deliverability-fix'],
+};
+const relatedFixes = (relatedFixMap[service.slug] ?? []).map((slug) => fixedServices.find((f) => f.slug === slug)!);
 const url = `https://smesh.dev/services/${service.slug}/`;
 const others = services.filter((s) => s.slug !== service.slug);
 
@@ -274,6 +284,17 @@ const schema = [
       </div>
     </div>
   </section>
+
+  {relatedFixes.length > 0 && (
+    <section class="section" style="padding-top:0;" aria-labelledby="fixes-title">
+      <div class="shell">
+        <p class="kicker" id="fixes-title">Fixed-price fixes</p>
+        <ul class="more-list">
+          {relatedFixes.map((f) => <li><a href={`/services/${f.slug}/`}>{f.title}<span>{f.price}</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
 
   <section class="section" style="padding-top:0;" aria-labelledby="more-title">
     <div class="shell">

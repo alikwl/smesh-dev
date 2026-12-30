@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Mascot from '../components/Mascot.astro';
+import WhatsBrokenPicker from '../components/WhatsBrokenPicker.astro';
 import WorkMotionExplainer from '../components/WorkMotionExplainer.astro';
 import type { ExplainerId } from '../data/work-explainers';
 import '../styles/home-studio.css';
@@ -257,6 +258,8 @@ const skills = [
       </div>
     </div>
   </section>
+
+  <WhatsBrokenPicker />
 
   <section class="answer-strip" aria-label="Short answer">
     <div class="shell">
